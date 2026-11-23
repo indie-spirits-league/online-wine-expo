@@ -135,15 +135,37 @@
       "<div><h1>" + esc(v.name) + '</h1><p class="vendor-en">' + esc(v.nameEn) + "</p><p>" + esc(v.intro) + "</p></div>";
 
     var list = PRODUCTS.filter(function (p) { return p.vendor === id; });
-    $("[data-product-grid]").innerHTML = list.map(function (p) {
-      var inCart = cart[p.id] ? '<span class="in-cart-dot">已加入 ' + cart[p.id] + "</span>" : "";
-      return '<button class="product-card" type="button" data-product="' + esc(p.id) + '">' +
-        '<div class="product-img">' + productImg(p) + '<span class="product-tag">' + esc(p.type) + "</span>" + inCart + "</div>" +
-        '<div class="product-info"><h3>' + esc(p.name) + "</h3>" +
-        '<p class="product-en">' + esc(p.nameEn) + "</p>" +
-        '<div class="price-row">' + priceHtml(p) + "</div></div>" +
-        "</button>";
-    }).join("") || '<p style="grid-column:1/-1;text-align:center;color:var(--muted)">酒款即將上架，敬請期待。</p>';
+    var grid = $("[data-product-grid]");
+    var detail = currentProduct && productById[currentProduct] && productById[currentProduct].vendor === id;
+    grid.className = detail ? "product-detail" : "product-grid";
+    if (!list.length) {
+      grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:var(--muted)">酒款即將上架，敬請期待。</p>';
+    } else if (!detail) {
+      grid.innerHTML = list.map(function (p) {
+        var inCart = cart[p.id] ? '<span class="in-cart-dot">已加入 ' + cart[p.id] + "</span>" : "";
+        return '<button class="product-card" type="button" data-product="' + esc(p.id) + '">' +
+          '<div class="product-img">' + productImg(p) + '<span class="product-tag">' + esc(p.type) + "</span>" + inCart + "</div>" +
+          '<div class="product-info"><h3>' + esc(p.name) + "</h3>" +
+          '<p class="product-en">' + esc(p.nameEn) + "</p>" +
+          '<div class="price-row">' + priceHtml(p) + "</div></div>" +
+          "</button>";
+      }).join("");
+    } else {
+      selected[id] = currentProduct;
+      var thumbs = list.map(function (p) {
+        var on = p.id === selected[id] ? " is-on" : "";
+        var inCart = cart[p.id] ? '<span class="sc-dot">' + cart[p.id] + "</span>" : "";
+        return '<button class="sc-thumb' + on + '" type="button" data-sc="' + esc(p.id) + '" aria-label="' + esc(p.name) + '">' +
+          '<span class="sc-timg">' + productImg(p, "") + inCart + "</span>" +
+          '<span class="sc-tname">' + esc(p.name) + "</span>" +
+          '<span class="sc-tprice">' + money(p.expoPrice) + "</span>" +
+          "</button>";
+      }).join("");
+      grid.innerHTML = '<a class="sc-back" href="#/v/' + esc(id) + '">← 返回所有酒款</a>' +
+        '<div class="showcase"><div class="sc-main" data-sc-main></div>' +
+        '<div class="sc-strip"><p class="sc-count">共 ' + list.length + ' 款・點選切換</p><div class="sc-thumbs">' + thumbs + "</div></div></div>";
+      buildProduct(productById[selected[id]], $("[data-sc-main]"), true);
+    }
 
     var i = VENDORS.indexOf(v);
     var prev = VENDORS[(i - 1 + VENDORS.length) % VENDORS.length];
@@ -155,22 +177,39 @@
 
   document.addEventListener("click", function (e) {
     var card = e.target.closest("[data-product]");
-    if (card) openProduct(card.getAttribute("data-product"));
+    if (card) {
+      var pp = productById[card.getAttribute("data-product")];
+      if (pp) location.hash = "#/v/" + pp.vendor + "/p/" + pp.id;
+    }
+  });
+
+  var selected = {};
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest("[data-sc]");
+    if (!t || !currentVendor) return;
+    selected[currentVendor] = t.getAttribute("data-sc");
+    currentProduct = selected[currentVendor];
+    if (history.replaceState) history.replaceState(null, "", "#/v/" + currentVendor + "/p/" + currentProduct);
+    $$(".sc-thumb").forEach(function (b) { b.classList.toggle("is-on", b === t); });
+    var main = $("[data-sc-main]");
+    buildProduct(productById[selected[currentVendor]], main, true);
+    main.classList.remove("sc-swap"); void main.offsetWidth; main.classList.add("sc-swap");
+    if (window.innerWidth < 768) {
+      var y = main.getBoundingClientRect().top + window.pageYOffset - 80;
+      if (main.getBoundingClientRect().top < 60) window.scrollTo({ top: y, behavior: "smooth" });
+    }
   });
 
   // ---------- 酒品介紹 pop up ----------
-  function openProduct(id) {
-    var p = productById[id];
-    if (!p) return;
+  function buildProduct(p, body, inline) {
     var v = vendorById[p.vendor] || {};
     var qty = 1;
-    var body = $("[data-product-body]");
     var specs = [["類型", p.type], ["產地", p.origin], ["容量", p.volume], ["酒精濃度", p.abv]]
       .filter(function (s) { return s[1]; })
       .map(function (s) { return "<div><dt>" + s[0] + "</dt><dd>" + esc(s[1]) + "</dd></div>"; }).join("");
     var notes = (p.notes || []).map(function (n) { return "<span>" + esc(n) + "</span>"; }).join("");
 
-    body.innerHTML = '<div class="pm">' +
+    body.innerHTML = '<div class="pm' + (inline ? " pm-inline" : "") + '">' +
       '<div class="pm-media">' + productImg(p) + "</div>" +
       '<div class="pm-body">' +
         '<p class="pm-vendor">' + esc(v.name) + "</p>" +
@@ -198,11 +237,16 @@
     $("[data-add]", body).addEventListener("click", function () {
       cart[p.id] = Math.min(99, (cart[p.id] || 0) + qty);
       saveCart();
-      closeOverlay("product");
+      if (!inline) closeOverlay("product");
       if (currentVendor) renderVendor(currentVendor);
       toast("已加入詢價單：" + p.name + " × " + qty);
     });
+  }
 
+  function openProduct(id) {
+    var p = productById[id];
+    if (!p) return;
+    buildProduct(p, $("[data-product-body]"), false);
     var o = openOverlay("product");
     $(".sheet", o).scrollTop = 0;
   }
@@ -405,22 +449,31 @@
   var scrollBtn = $("[data-scroll-vendors]");
   if (scrollBtn) scrollBtn.addEventListener("click", scrollToVendors);
 
+  var currentProduct = null;
   function route() {
-    var m = location.hash.match(/^#\/v\/([\w-]+)/);
+    var m = location.hash.match(/^#\/v\/([\w-]+)(?:\/p\/([\w-]+))?/);
     var home = $("#view-home"), vendor = $("#view-vendor");
     closeOverlay("product");
     if (m && vendorById[m[1]]) {
-      var from = currentVendor;
+      var from = currentVendor, fromProduct = currentProduct;
       currentVendor = m[1];
+      currentProduct = (m[2] && productById[m[2]] && productById[m[2]].vendor === m[1]) ? m[2] : null;
       renderVendor(currentVendor);
       if (from !== currentVendor) { $$(".rv", $("#view-vendor")).forEach(function (el) { el.classList.toggle("rv", false); el.classList.toggle("is-in", false); }); }
       setTimeout(reveal, 0);
       home.hidden = true; vendor.hidden = false;
-      document.title = vendorById[currentVendor].name + "｜" + C.brand + " " + C.title;
-      window.scrollTo(0, 0);
+      var pName = currentProduct ? productById[currentProduct].name + "｜" : "";
+      document.title = pName + vendorById[currentVendor].name + "｜" + C.brand + " " + C.title;
+      if (from !== currentVendor) {
+        window.scrollTo(0, 0);
+      } else {
+        var g = $("[data-product-grid]");
+        var top = g.getBoundingClientRect().top + window.pageYOffset - 84;
+        if (currentProduct || fromProduct) window.scrollTo(0, Math.max(0, top));
+      }
     } else {
       var wasVendor = !!currentVendor;
-      currentVendor = null;
+      currentVendor = null; currentProduct = null;
       home.hidden = false; vendor.hidden = true;
       document.title = C.brand + "｜" + C.title;
       if (wasVendor) setTimeout(function () { var el = $("#vendors"); window.scrollTo(0, el.getBoundingClientRect().top + window.pageYOffset - 72); }, 0);
@@ -450,7 +503,7 @@
       revealIO.unobserve(e.target);
     });
   }, { rootMargin: "0px 0px -6% 0px", threshold: 0.12 }) : null;
-  var REVEAL_SEL = ".section-head, .vendor-card, .product-card, .vendor-nav, .vendor-hero-inner, .footer .wrap > *";
+  var REVEAL_SEL = ".section-head, .vendor-card, .product-card, .product-row, .showcase, .vendor-nav, .vendor-hero-inner, .footer .wrap > *";
   function reveal() {
     if (!revealIO) return;
     $$(REVEAL_SEL).forEach(function (el) {
