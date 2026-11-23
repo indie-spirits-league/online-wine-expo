@@ -1,0 +1,103 @@
+/* =========================================================
+   網站設定與酒品資料
+   ---------------------------------------------------------
+   ※ 目前的廠商與酒款都是「範例資料」，之後換成真實資料。
+   ※ 照片：把檔案放進 images/products/，檔名對應下面的 image 欄位
+     （例如 p01.jpg）。沒有照片時會自動顯示酒瓶示意圖。
+   ※ 廠商 Logo：放進 images/vendors/（例如 v1.png）。
+   ========================================================= */
+
+window.EXPO_CONFIG = {
+  brand: "小酒商聯盟",
+  title: "羊年新春線上酒展",
+  serviceHours: "週一至週五 09:00–21:00",
+  // Google 後台網址（Apps Script 部署後貼在這裡）。留空 = 示範模式，不會真的送出。
+  appsScriptUrl: ""
+};
+
+window.EXPO_VENDORS = [
+  {
+    id: "v1",
+    name: "鳳林國際有限公司",
+    nameEn: "Fonlin International Co., Ltd.",
+    logo: "images/vendors/v1.png",
+    intro: "秘魯烈酒專門代理，引進 Pisco Portón、La Caravedo 皮斯可與 London to Lima 琴酒，把南美風味帶進台灣。"
+  },
+  {
+    id: "v2",
+    name: "布法羅洋行有限公司",
+    nameEn: "BFLO & Co., Ltd.",
+    logo: "images/vendors/v2.jpg",
+    intro: "2014 年成立，代理澳洲 Four Pillars 四柱琴酒等世界各地的優質烈酒與飲品，長期供應餐廳、飯店與酒吧。"
+  },
+  {
+    id: "v3",
+    name: "英勃特有限公司",
+    nameEn: "Importer Co., Ltd.",
+    logo: "images/vendors/v3.png",
+    intro: "2012 年成立的專業酒類代理商，引進 Hayman's 海曼琴酒、Planteray 普雷森蘭姆酒、Giffard 吉法香甜酒等國際品牌，推動台灣調酒文化。"
+  },
+  {
+    id: "v4",
+    name: "台樹股份有限公司",
+    nameEn: "TAIRUS Corporation",
+    logo: "images/vendors/v4.png",
+    intro: "1993 年創立，深耕俄羅斯貿易三十多年，引進道地俄羅斯伏特加與西伯利亞天然特色食品。"
+  }
+];
+
+window.EXPO_PRODUCTS = [
+  // ── 鳳林國際（資料來源：LINE 詢價頁）──
+  { id: "f01", vendor: "v1", name: "波頓皮斯可・義大利葡萄（綠）", nameEn: "Pisco Portón Italia", type: "皮斯可", origin: "秘魯", volume: "750ml", abv: "43%", price: 1480, expoPrice: 1480, image: "images/products/porton.jpg",
+    desc: "Mosto Verde 半發酵皮斯可，以尚未完全發酵的葡萄汁蒸餾，香氣飽滿、口感圓潤。適合常溫純飲，或搭配氣泡做成長飲。", notes: ["葡萄柚", "柑橘", "白花"], flavor: "Italia 品種花香明亮，帶葡萄柚、柑橘與白花香氣。" },
+  { id: "f02", vendor: "v1", name: "波頓皮斯可・特濃情葡萄（橘）", nameEn: "Pisco Portón Torontel", type: "皮斯可", origin: "秘魯", volume: "750ml", abv: "43%", price: 1480, expoPrice: 1480, image: "images/products/porton.jpg",
+    desc: "Mosto Verde 半發酵皮斯可，以尚未完全發酵的葡萄汁蒸餾，香氣飽滿、口感圓潤。純飲或氣泡長飲都能展現它的香氣。", notes: ["熱帶水果", "花香", "圓潤"], flavor: "Torontel 是香氣最濃郁的品種之一，熱帶水果與花香奔放。" },
+  { id: "f03", vendor: "v1", name: "波頓皮斯可・綜合葡萄（銀）", nameEn: "Pisco Portón Acholado", type: "皮斯可", origin: "秘魯", volume: "750ml", abv: "43%", price: 1480, expoPrice: 1480, image: "images/products/porton.jpg",
+    desc: "Mosto Verde 半發酵皮斯可，以尚未完全發酵的葡萄汁蒸餾，香氣飽滿、口感圓潤。Acholado 多品種混釀，純飲、Pisco Sour 或 Capitán 等經典調酒都很適合。", notes: ["花果香", "圓潤", "平衡"], flavor: "兼具結構與花果香氣，口感圓潤平衡。" },
+  { id: "f04", vendor: "v1", name: "加勒維多皮斯可・特濃情葡萄（黃）", nameEn: "Pisco La Caravedo Torontel", type: "皮斯可", origin: "秘魯", volume: "750ml", abv: "41%", price: 880, expoPrice: 880, image: "images/products/caravedo-torontel.jpg",
+    desc: "Puro 全發酵皮斯可，以完全發酵的葡萄汁蒸餾，香氣明亮奔放。香氣在氣泡中最能展現，適合 Chilcano 等長飲調酒。", notes: ["熱帶水果", "花香"], flavor: "Torontel 品種熱帶水果與花香濃郁。" },
+  { id: "f05", vendor: "v1", name: "加勒維多皮斯可・酷班妲葡萄（紅）", nameEn: "Pisco La Caravedo Quebranta", type: "皮斯可", origin: "秘魯", volume: "750ml", abv: "41%", price: 880, expoPrice: 880, image: "images/products/caravedo-quebranta.jpg",
+    desc: "Puro 全發酵皮斯可，以完全發酵的葡萄汁蒸餾，香氣明亮奔放。Quebranta 是秘魯最具代表性的品種，撐得住 Pisco Sour 這類酸甜調酒。", notes: ["青香蕉", "堅果", "泥土"], flavor: "結構紮實，帶青香蕉、堅果與泥土調性。" },
+  { id: "f07", vendor: "v1", name: "亞馬遜琴酒", nameEn: "Amazonian Gin", type: "琴酒", origin: "秘魯", volume: "700ml", abv: "41%", price: 1180, expoPrice: 1180, image: "images/products/fonlin-amazonian.jpg",
+    desc: "秘魯製作，加入卡姆果、燈籠果、印加果等亞馬遜水果以及堅果。", notes: ["卡姆果", "燈籠果", "印加果"], flavor: "熱帶果香明亮。" },
+  { id: "f08", vendor: "v1", name: "印加人琴酒", nameEn: "GIN'CA Peruvian Gin", type: "琴酒", origin: "秘魯", volume: "700ml", abv: "40%", price: 980, expoPrice: 980, image: "images/products/fonlin-ginca.jpg",
+    desc: "結合秘魯三種氣候的植物，這是秘魯第一瓶精緻琴酒。", notes: ["安地斯草本", "柑橘", "甘蔗"], flavor: "安地斯的草本、沿海的柑橘、熱帶雨林的甘蔗。" },
+  { id: "f09", vendor: "v1", name: "秘魯村丘族苦精", nameEn: "Amargo Chuncho Bitters", type: "苦精", origin: "秘魯", volume: "75ml", abv: "40%", price: 480, expoPrice: 480, image: "images/products/fonlin-chuncho.jpg",
+    desc: "秘魯經典苦精，Pisco Sour 的傳統必備材料。", notes: ["八角", "肉桂"], flavor: "聞起來甜甜的，味道卻有八角與肉桂香。" },
+
+  // ── 南緯葡萄酒窖 ──
+  { id: "p06", vendor: "v2", name: "安地斯 卡本內蘇維濃 2021", nameEn: "Andes Cabernet Sauvignon 2021", type: "紅酒", origin: "智利 麥坡谷", volume: "750ml", abv: "14%", price: 1280, expoPrice: 990, image: "images/products/p06.jpg",
+    desc: "黑醋栗與雪松香氣，單寧細緻，搭配紅燒肉、烤肉都很合適。", notes: ["黑醋栗", "雪松", "可可"] },
+  { id: "p07", vendor: "v2", name: "門多薩 馬爾貝克 2022", nameEn: "Mendoza Malbec 2022", type: "紅酒", origin: "阿根廷 門多薩", volume: "750ml", abv: "13.5%", price: 1080, expoPrice: 850, image: "images/products/p07.jpg",
+    desc: "李子與紫羅蘭香氣，口感圓潤飽滿，是聚餐時大家都會喜歡的紅酒。", notes: ["李子", "紫羅蘭"] },
+  { id: "p08", vendor: "v2", name: "海角 白梢楠 2023", nameEn: "Cape Chenin Blanc 2023", type: "白酒", origin: "南非 斯泰倫博斯", volume: "750ml", abv: "13%", price: 980, expoPrice: 760, image: "images/products/p08.jpg",
+    desc: "鳳梨與蜂蜜香氣，酸度清爽，搭配海鮮與白肉料理。", notes: ["鳳梨", "蜂蜜", "柑橘"] },
+  { id: "p09", vendor: "v2", name: "巴羅莎 希哈 2020", nameEn: "Barossa Shiraz 2020", type: "紅酒", origin: "澳洲 巴羅莎谷", volume: "750ml", abv: "14.5%", price: 1680, expoPrice: 1350, image: "images/products/p09.jpg",
+    desc: "濃郁的黑莓與黑胡椒香，酒體厚實，適合搭配燉煮與燒烤。", notes: ["黑莓", "黑胡椒", "香草"] },
+  { id: "p10", vendor: "v2", name: "南十字 氣泡酒", nameEn: "Southern Cross Brut", type: "氣泡酒", origin: "澳洲 塔斯馬尼亞", volume: "750ml", abv: "12%", price: 1380, expoPrice: 1080, image: "images/products/p10.jpg",
+    desc: "細緻氣泡、青蘋果與烤麵包香氣，除夕舉杯的好選擇。", notes: ["青蘋果", "烤麵包"] },
+
+  // ── 北海岸烈酒 ──
+  { id: "p11", vendor: "v3", name: "高地 12年 單一麥芽威士忌", nameEn: "Highland 12 Year Single Malt", type: "威士忌", origin: "蘇格蘭 高地", volume: "700ml", abv: "40%", price: 2280, expoPrice: 1880, image: "images/products/p11.jpg",
+    desc: "蜂蜜、香草與淡淡橡木香，口感平順，送禮自飲兩相宜。", notes: ["蜂蜜", "香草", "橡木"] },
+  { id: "p12", vendor: "v3", name: "島嶼 泥煤威士忌", nameEn: "Island Peated Whisky", type: "威士忌", origin: "蘇格蘭 艾雷島", volume: "700ml", abv: "46%", price: 2680, expoPrice: 2200, image: "images/products/p12.jpg",
+    desc: "明顯的煙燻泥煤味，帶海鹽與柑橘，喜歡重口味的朋友不能錯過。", notes: ["泥煤", "海鹽", "柑橘"] },
+  { id: "p13", vendor: "v3", name: "海霧 倫敦琴酒", nameEn: "Sea Mist London Dry Gin", type: "琴酒", origin: "英國 倫敦", volume: "700ml", abv: "43%", price: 1380, expoPrice: 1080, image: "images/products/p13.jpg",
+    desc: "杜松子為主，帶柑橘與香料，做琴通寧清爽又好喝。", notes: ["杜松子", "檸檬皮", "芫荽籽"] },
+  { id: "p14", vendor: "v3", name: "加勒比 陳年蘭姆酒", nameEn: "Caribbean Aged Rum", type: "蘭姆酒", origin: "巴貝多", volume: "700ml", abv: "40%", price: 1580, expoPrice: 1280, image: "images/products/p14.jpg",
+    desc: "焦糖、香蕉與香料氣息，可純飲，也適合調製經典調酒。", notes: ["焦糖", "香蕉", "肉桂"] },
+  { id: "p15", vendor: "v3", name: "金門 高粱 58度", nameEn: "Kinmen Kaoliang 58%", type: "高粱酒", origin: "台灣 金門", volume: "600ml", abv: "58%", price: 780, expoPrice: 650, image: "images/products/p15.jpg",
+    desc: "香氣純正、入喉暢快，過年團圓桌上的經典。", notes: ["高粱", "穀物"] },
+
+  // ── 麥田精釀 ──
+  { id: "p16", vendor: "v4", name: "春日 小麥啤酒（6入）", nameEn: "Spring Day Wheat Beer ×6", type: "精釀啤酒", origin: "台灣 宜蘭", volume: "330ml × 6", abv: "5%", price: 780, expoPrice: 620, image: "images/products/p16.jpg",
+    desc: "香蕉與丁香香氣，口感綿密，冰涼暢飲最對味。", notes: ["香蕉", "丁香"] },
+  { id: "p17", vendor: "v4", name: "金橘 IPA（6入）", nameEn: "Kumquat IPA ×6", type: "精釀啤酒", origin: "台灣 宜蘭", volume: "330ml × 6", abv: "6.2%", price: 900, expoPrice: 720, image: "images/products/p17.jpg",
+    desc: "加入宜蘭金棗，柑橘香氣與啤酒花苦韻平衡，年節限定風味。", notes: ["金棗", "柑橘", "啤酒花"] },
+  { id: "p18", vendor: "v4", name: "黑糖 司陶特（6入）", nameEn: "Brown Sugar Stout ×6", type: "精釀啤酒", origin: "台灣 台中", volume: "330ml × 6", abv: "7%", price: 960, expoPrice: 780, image: "images/products/p18.jpg",
+    desc: "咖啡、黑巧克力與黑糖香，口感滑順，適合慢慢品嚐。", notes: ["咖啡", "黑巧克力", "黑糖"] },
+  { id: "p19", vendor: "v4", name: "蘋果西打 氣泡蘋果酒", nameEn: "Orchard Hard Cider", type: "蘋果酒", origin: "台灣 台中", volume: "500ml", abv: "4.5%", price: 380, expoPrice: 300, image: "images/products/p19.jpg",
+    desc: "新鮮蘋果發酵，酸甜清爽、氣泡細緻，低酒精度好入口。", notes: ["蘋果", "梨"] },
+  { id: "p20", vendor: "v4", name: "新春 綜合禮盒（12入）", nameEn: "New Year Gift Box ×12", type: "禮盒", origin: "台灣", volume: "330ml × 12", abv: "4.5–7%", price: 1880, expoPrice: 1480, image: "images/products/p20.jpg",
+    desc: "四種人氣酒款各三瓶，附新春禮盒包裝，拜年送禮最方便。", notes: ["綜合", "禮盒"] }
+];
