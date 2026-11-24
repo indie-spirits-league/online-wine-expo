@@ -21,6 +21,9 @@ window.EXPO_VENDORS = [
     name: "鳳林國際有限公司",
     nameEn: "Fonlin International Co., Ltd.",
     logo: "images/vendors/v1.png",
+    // 主推酒款：卡片上方會顯示這款酒的照片（填酒款 id，留空就用插畫）
+    featured: "f01",
+    featuredLabel: "Pisco Portón 波頓皮斯可",
     intro: "秘魯烈酒專門代理，引進 Pisco Portón、La Caravedo 皮斯可與 London to Lima 琴酒，把南美風味帶進台灣。"
   },
   {

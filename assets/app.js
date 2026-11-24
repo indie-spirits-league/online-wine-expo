@@ -111,6 +111,20 @@
   });
 
   // ---------- 首頁：廠商列表 ----------
+  function vcTop(v, motifs) {
+    var fp = v.featured && productById[v.featured];
+    if (!fp || !fp.image) return '<div class="vc-top">' + motifs + vendorLogo(v) + "</div>";
+    var label = v.featuredLabel || fp.name;
+    return '<div class="vc-top has-feature">' +
+      '<img class="vc-feature" src="' + esc(fp.image) + '" alt="' + esc(label) + '" loading="lazy">' +
+      '<span class="vc-frame" aria-hidden="true">' +
+        ['tl', 'tr', 'bl', 'br'].map(function (c) { return '<svg class="vf-c vf-' + c + '" viewBox="0 0 120 120"><use href="#hero-corner"/></svg>'; }).join('') +
+      '</span>' +
+      '<img class="vc-orn vc-orn-cloud" src="images/ornaments/cloud.png" alt="" aria-hidden="true">' +
+      '<img class="vc-orn vc-orn-plum" src="images/ornaments/plum.png" alt="" aria-hidden="true">' +
+      '<img class="vc-orn vc-orn-spark" src="images/ornaments/sparkle.png" alt="" aria-hidden="true">' +
+      vendorLogo(v) + "</div>";
+  }
   function renderVendors() {
     var VC_MOTIFS = [["m3", "m6"], ["m7", "m4"], ["m1", "m2"], ["m9", "m6"]];
     $("[data-vendor-grid]").innerHTML = VENDORS.map(function (v, i) {
@@ -119,7 +133,7 @@
         '<svg class="vc-m vc-m2" viewBox="0 0 100 100" aria-hidden="true"><use href="#' + mm[1] + '"/></svg>';
       var count = PRODUCTS.filter(function (p) { return p.vendor === v.id; }).length;
       return '<a class="vendor-card" href="#/v/' + esc(v.id) + '">' +
-        '<div class="vc-top">' + motifs + vendorLogo(v) + '</div><div class="vc-body">' +
+        vcTop(v, motifs) + '<div class="vc-body">' +
         "<h3>" + esc(v.name) + "</h3>" +
         '<p class="vendor-en">' + esc(v.nameEn) + "</p>" +
         '<p class="vendor-intro">' + esc(v.intro) + "</p>" +
@@ -531,6 +545,16 @@
         ticking = false;
       });
     }, { passive: true });
+  }
+
+  // 主推酒照片：手機上捲到卡片中間時淡入（電腦用滑鼠移上去）
+  function watchFeatures() {
+    var touch = window.matchMedia && window.matchMedia("(hover: none)").matches;
+    if (!touch || !("IntersectionObserver" in window)) return;
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { e.target.classList.toggle("show-feature", e.isIntersecting); });
+    }, { rootMargin: "-30% 0px -30% 0px", threshold: 0 });
+    $$(".vendor-card").forEach(function (c) { if ($(".has-feature", c)) io.observe(c); });
   }
 
   // ---------- 啟動 ----------

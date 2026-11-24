@@ -827,3 +827,184 @@ main#app::before { display: none; }
 .fo-m { flex: none; color: #DDAE62; }
 .fo-main { width: 44px; height: 44px; filter: drop-shadow(0 2px 3px rgba(40,4,4,.35)); }
 .fo-s { width: 16px; height: 16px; opacity: .8; }
+
+/* ---------- 主視覺：改用手繪插畫背景（Gemini 生成） ---------- */
+.hero {
+  background:
+    url("../images/hero-left.jpg") left top / auto calc(100% - 40px) no-repeat,
+    url("../images/hero-right.jpg") right top / auto calc(100% - 40px) no-repeat,
+    #8F211F;
+}
+.hero .motif-deco, .hero .lantern, .hero-frame { display: none; }
+.hero-glow { background: radial-gradient(closest-side, rgba(255,214,140,.16), rgba(255,214,140,.05) 55%, rgba(255,214,140,0)); }
+.hero-inner { padding-top: 72px; padding-bottom: 130px; }
+@media (min-width: 768px) { .hero-inner { min-height: 640px; align-content: center; } }
+@media (max-width: 767px) {
+  .hero {
+    background:
+      url("../images/hero-m-top.jpg") center top / 100% auto no-repeat,
+      url("../images/hero-m-bottom.jpg") center bottom 30px / 100% auto no-repeat,
+      #8B1718;
+  }
+  .hero-inner { padding-top: 120px; padding-bottom: 170px; }
+}
+
+/* ================= 全站統一：手繪金箔插畫風 ================= */
+:root { --wine-900: #7E1A19; --wine-800: #8F211F; --wine-700: #A32C28; --red: #9A2522; --red-dark: #7E1A19; }
+.topbar { background: #7E1A19; }
+.footer { background: #7E1A19; }
+
+/* 廠商頁頁首：跟首頁同一張插畫 */
+.vendor-hero {
+  background:
+    url("../images/hero-left.jpg") left top / auto 100% no-repeat,
+    url("../images/hero-right.jpg") right top / auto 100% no-repeat,
+    #8F211F;
+}
+.vendor-hero::before, .vendor-hero::after, .vh-deco { display: none !important; }
+.vendor-hero .wrap { padding-left: clamp(16px, 12vw, 170px); padding-right: clamp(16px, 12vw, 170px); }
+@media (max-width: 767px) {
+  .vendor-hero { background: url("../images/hero-m-top.jpg") center top / 100% auto no-repeat, #8B1718; padding-top: 70px; }
+  .vendor-hero .wrap { padding-left: 20px; padding-right: 20px; }
+}
+
+/* 首頁廠商卡片頂部：素紅底＋一個手繪金飾 */
+.vendor-card:nth-child(n) .vc-top { background: radial-gradient(120% 140% at 20% 0%, #A32C28, #8F211F 60%, #7E1A19) !important; }
+.vendor-card:nth-child(n) .vc-top::before {
+  display: block !important; content: "" !important; position: absolute; inset: auto 10px 6px auto !important;
+  width: 96px !important; height: 84px !important; border-radius: 0 !important; opacity: 1 !important;
+  background: url("../images/ornaments/cloud.png") right center / contain no-repeat !important;
+}
+.vendor-card:nth-child(4n+2) .vc-top::before { background-image: url("../images/ornaments/plum.png") !important; }
+.vendor-card:nth-child(4n+3) .vc-top::before { background-image: url("../images/ornaments/lantern.png") !important; width: 60px !important; height: 86px !important; inset: 2px 18px auto auto !important; }
+.vendor-card:nth-child(4n+4) .vc-top::before { background-image: url("../images/ornaments/knot.png") !important; width: 60px !important; height: 86px !important; inset: 2px 18px auto auto !important; }
+
+/* 標題分隔、區塊標題、頁尾、年齡確認：改用手繪金飾 */
+.knot-img { width: 64px; height: auto; flex: none; }
+.pill-orn { width: 22px; height: 22px; object-fit: contain; }
+.fo-main { width: 46px; height: 46px; object-fit: contain; filter: drop-shadow(0 2px 3px rgba(40,4,4,.35)); }
+.fo-s { width: 22px; height: 22px; object-fit: contain; opacity: .9; }
+.age-knot { display: block; width: 80px; height: auto; margin: 0 auto; }
+.overlay-age { background: url("../images/hero-desktop.png") center / cover no-repeat, #8F211F !important; }
+.overlay-age .deco { display: none; }
+@media (max-width: 767px) { .overlay-age { background-image: url("../images/hero-mobile.png") !important; } }
+
+/* 酒款詳細頁返回連結、價格等紅色一致 */
+.sc-thumb.is-on .sc-timg { outline-color: #9A2522; }
+@media (max-width: 767px) {
+  .vendor-hero { padding-top: 128px; }
+  .overlay-age { background: url("../images/hero-m-top.jpg") center top / 100% auto no-repeat, url("../images/hero-m-bottom.jpg") center bottom / 100% auto no-repeat, #8B1718 !important; }
+}
+@media (min-width: 768px) {
+  .overlay-age { background: url("../images/hero-left.jpg") left center / auto 100% no-repeat, url("../images/hero-right.jpg") right center / auto 100% no-repeat, #8F211F !important; }
+}
+@media (max-width: 767px) { .vendor-hero .back-link { background: rgba(126,26,25,.85); padding: 4px 12px; border-radius: 999px; } }
+
+/* ---------- 廠商卡片：統一設計（每張相同） ---------- */
+.vendor-card:nth-child(n) .vc-top::before {
+  background-image: url("../images/ornaments/cloud.png") !important;
+  width: 110px !important; height: 60px !important; inset: auto 14px 14px auto !important;
+}
+.vendor-card:nth-child(n) .vc-top::after {
+  display: block !important; content: "" !important; position: absolute; inset: 12px 130px auto auto !important;
+  width: 30px; height: 30px; background: url("../images/ornaments/sparkle.png") center / contain no-repeat !important; opacity: .9;
+}
+
+/* ---------- 廠商頁頁首：內容置中，放在插畫中間的空白處 ---------- */
+.vendor-hero { padding: 26px 0 110px; }
+.vendor-hero .wrap { display: flex; flex-direction: column; align-items: center; text-align: center; max-width: 680px; margin: 0 auto; }
+.vendor-hero .back-link { align-self: center; font-size: 13px; letter-spacing: .08em; opacity: .9; }
+.vendor-hero-inner { flex-direction: column !important; align-items: center !important; gap: 12px; margin-top: 18px; }
+.vendor-hero-inner .vendor-logo { width: 84px; height: 84px; box-shadow: 0 0 0 4px rgba(226,184,102,.35), 0 8px 18px rgba(40,4,4,.35); }
+.vendor-hero-inner h1 { text-shadow: 0 2px 6px rgba(40,4,4,.45); }
+.vendor-hero-inner p { margin-left: auto; margin-right: auto; max-width: 34em; text-shadow: 0 1px 4px rgba(40,4,4,.5); }
+.vendor-hero-inner > div { display: flex; flex-direction: column; align-items: center; }
+@media (min-width: 768px) {
+  .vendor-hero { min-height: 430px; display: flex; align-items: center; }
+  .vendor-hero .wrap { padding-left: 24px; padding-right: 24px; }
+}
+@media (max-width: 767px) {
+  .vendor-hero { padding-top: 168px; padding-bottom: 90px; }
+  .vendor-hero .wrap { padding-left: 24px; padding-right: 24px; }
+  .vendor-hero .back-link { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); z-index: 3; }
+  .vendor-hero-inner h1 { font-size: 26px; }
+}
+@media (max-width: 767px) {
+  .vendor-hero { padding-top: 150px; }
+  .vendor-hero .back-link { position: static; transform: none; margin-bottom: 4px; }
+}
+
+/* ---------- 廠商卡片頂部：放入手繪插畫（燈籠、祥雲、梅花），不再空空的 ---------- */
+.vendor-card:nth-child(n) .vc-top {
+  height: 118px;
+  background: url("../images/hero-m-top.jpg") center 0 / 100% auto no-repeat, #8B1718 !important;
+}
+.vendor-card:nth-child(n) .vc-top::before, .vendor-card:nth-child(n) .vc-top::after { display: none !important; }
+
+/* ---------- 廠商卡片：logo 與名稱置中，並放大 ---------- */
+.vendor-card .vc-top { height: 128px; }
+.vendor-card .vc-top .vendor-logo { left: 50% !important; transform: translateX(-50%); bottom: -44px; width: 92px; height: 92px; }
+.vendor-card .vc-body { align-items: center; text-align: center; padding-top: 58px; }
+.vendor-card h3 { font-size: 23px; letter-spacing: .04em; }
+.vendor-card .vendor-en { font-size: 13px; }
+.vendor-card .vendor-intro { text-align: center; font-size: 15px; }
+.vendor-card .vendor-more { width: 100%; font-size: 15px; }
+@media (max-width: 599px) { .vendor-card h3 { font-size: 24px; } }
+@media (min-width: 1024px) { .vendor-card h3 { font-size: 21px; white-space: nowrap; letter-spacing: .02em; } }
+
+/* ---------- logo 全部放大 ---------- */
+.vendor-logo img { width: 86%; height: 86%; }
+.vendor-card .vc-top { height: 136px; }
+.vendor-card .vc-top .vendor-logo { width: 112px; height: 112px; bottom: -54px; }
+.vendor-card .vc-body { padding-top: 68px; }
+.vendor-hero-inner .vendor-logo { width: 116px; height: 116px; }
+@media (max-width: 767px) { .vendor-hero-inner .vendor-logo { width: 104px; height: 104px; } }
+
+/* ---------- 廠商卡片：主推酒款照片 ---------- */
+.vendor-card .vc-top.has-feature { background: #3a0d0c !important; overflow: visible; }
+.vc-top.has-feature .vc-feature {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%;
+  border-radius: inherit; transition: transform .6s ease;
+}
+.vc-top.has-feature { border-top-left-radius: var(--radius); border-top-right-radius: var(--radius); }
+.vendor-card { overflow: hidden; }
+.vc-top.has-feature::after {
+  display: block !important; content: "" !important; position: absolute; inset: 0 !important; width: auto !important; height: auto !important;
+  background: linear-gradient(180deg, rgba(60,8,8,0) 45%, rgba(60,8,8,.55) 100%) !important; opacity: 1 !important; pointer-events: none;
+}
+.vendor-card:hover .vc-feature { transform: scale(1.06); }
+.vc-badge {
+  position: absolute; z-index: 2; top: 12px; left: 12px; display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 10px 4px 4px; border-radius: 999px; background: rgba(126,26,25,.88); color: #F6DFA6;
+  font-size: 12px; letter-spacing: .04em; box-shadow: 0 4px 10px rgba(0,0,0,.25); max-width: calc(100% - 24px);
+}
+.vc-badge b { font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vc-badge { font-weight: 700; }
+.vc-badge::before { content: ""; }
+.vc-badge { padding-left: 10px; }
+.vc-top.has-feature .vendor-logo { z-index: 3; }
+.vendor-card:nth-child(n) .vc-top { height: 168px; }
+
+/* ---------- 主推酒照片：加上金框與手繪金飾 ---------- */
+.vc-top.has-feature .vc-frame {
+  position: absolute; inset: 8px; z-index: 1; pointer-events: none; border-radius: 10px;
+  border: 1px solid rgba(240,205,130,.85); box-shadow: inset 0 0 0 3px rgba(126,26,25,.35), inset 0 0 0 4px rgba(240,205,130,.4);
+}
+.vc-top.has-feature::after { background: linear-gradient(180deg, rgba(60,8,8,.15) 0%, rgba(60,8,8,0) 30%, rgba(60,8,8,0) 50%, rgba(60,8,8,.6) 100%) !important; }
+.vc-orn { position: absolute; z-index: 2; pointer-events: none; filter: drop-shadow(0 2px 3px rgba(40,4,4,.45)); }
+.vc-orn-cloud { width: 92px; right: -6px; bottom: 6px; }
+.vc-orn-plum { width: 78px; left: -4px; bottom: 2px; transform: scaleX(-1); }
+.vc-orn-spark { width: 30px; right: 18px; top: 14px; opacity: .95; }
+.vc-top.has-feature .vc-badge { z-index: 3; top: 16px; left: 16px; }
+/* 主推照片裝飾精簡：只留金框＋一朵祥雲 */
+.vc-orn-plum, .vc-orn-spark { display: none; }
+.vc-orn-cloud { width: 84px; right: 2px; bottom: 10px; }
+/* 主推照片：拿掉祥雲，金框改成細線＋四角如意紋 */
+.vc-orn-cloud { display: none; }
+.vc-top.has-feature .vc-frame { inset: 10px; border: 1px solid rgba(240,205,130,.55); box-shadow: none; border-radius: 4px; }
+.vf-c { position: absolute; width: 34px; height: 34px; color: #F0CD82; filter: drop-shadow(0 1px 2px rgba(40,4,4,.5)); }
+.vf-tl { left: -5px; top: -5px; }
+.vf-tr { right: -5px; top: -5px; transform: scaleX(-1); }
+.vf-bl { left: -5px; bottom: -5px; transform: scaleY(-1); }
+.vf-br { right: -5px; bottom: -5px; transform: scale(-1, -1); }
+.vc-top.has-feature .vc-badge { top: 20px; left: 22px; }
