@@ -1008,3 +1008,33 @@ main#app::before { display: none; }
 .vf-bl { left: -5px; bottom: -5px; transform: scaleY(-1); }
 .vf-br { right: -5px; bottom: -5px; transform: scale(-1, -1); }
 .vc-top.has-feature .vc-badge { top: 20px; left: 22px; }
+
+/* ---------- 「酒香羊溢」：手繪斗方底牌＋毛筆金字 ---------- */
+.hero .diamonds { gap: 2px; margin: 4px 0 18px; }
+.hero .diamonds i, .hero .diamonds i + i {
+  width: 92px; height: 92px; margin: 0; transform: none; border: 0; border-radius: 0;
+  background: url("../images/ornaments/tile.png") center / contain no-repeat;
+  box-shadow: none; filter: drop-shadow(0 6px 10px rgba(40,4,4,.45));
+}
+.hero .diamonds i::before, .hero .diamonds i::after { display: none; }
+.hero .diamonds b {
+  transform: none; font-family: "Ma Shan Zheng", var(--serif); font-weight: 400; font-size: 40px; line-height: 1;
+  background: linear-gradient(180deg, #FFF1C9 0%, #F2CE80 45%, #D49A45 70%, #F6DA9C 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 1px 0 rgba(90,10,10,.6)) drop-shadow(0 3px 4px rgba(40,4,4,.35));
+  margin-top: -2px;
+}
+@media (min-width: 768px) {
+  .hero .diamonds i, .hero .diamonds i + i { width: 112px; height: 112px; }
+  .hero .diamonds b { font-size: 50px; }
+  .hero .diamonds { gap: 4px; }
+}
+@media (max-width: 380px) {
+  .hero .diamonds i, .hero .diamonds i + i { width: 80px; height: 80px; }
+  .hero .diamonds b { font-size: 34px; }
+}
+/* 斗方字改用與「線上酒展」相同的明體金字 */
+.hero .diamonds b { font-family: var(--serif); font-weight: 900; font-size: 32px; margin-top: 0; letter-spacing: 0;
+  background: linear-gradient(180deg, #FFF6DC 0%, #F1D08A 38%, #D9A452 62%, #F3D597 100%); -webkit-background-clip: text; background-clip: text; }
+@media (min-width: 768px) { .hero .diamonds b { font-size: 40px; } }
+@media (max-width: 380px) { .hero .diamonds b { font-size: 28px; } }
