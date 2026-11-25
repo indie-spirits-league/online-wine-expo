@@ -125,6 +125,14 @@
       '<img class="vc-orn vc-orn-spark" src="images/ornaments/sparkle.png" alt="" aria-hidden="true">' +
       vendorLogo(v) + "</div>";
   }
+  function renderHeroVendors() {
+    var box = $("[data-hero-vendors]");
+    if (!box) return;
+    box.innerHTML = VENDORS.map(function (v) {
+      return '<a class="hv-item" href="#/v/' + esc(v.id) + '" title="' + esc(v.name) + '">' + vendorLogo(v) +
+        '<span class="hv-name">' + esc(v.name.replace(/(股份)?有限公司$/, "")) + "</span></a>";
+    }).join("");
+  }
   function renderVendors() {
     var VC_MOTIFS = [["m3", "m6"], ["m7", "m4"], ["m1", "m2"], ["m9", "m6"]];
     $("[data-vendor-grid]").innerHTML = VENDORS.map(function (v, i) {
@@ -560,6 +568,7 @@
   // ---------- 啟動 ----------
   $$("[data-service-hours]").forEach(function (el) { el.textContent = C.serviceHours || ""; });
   renderVendors();
+  renderHeroVendors();
   updateBadges(false);
   route();
   reveal();

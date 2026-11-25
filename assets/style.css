@@ -1038,3 +1038,37 @@ main#app::before { display: none; }
   background: linear-gradient(180deg, #FFF6DC 0%, #F1D08A 38%, #D9A452 62%, #F3D597 100%); -webkit-background-clip: text; background-clip: text; }
 @media (min-width: 768px) { .hero .diamonds b { font-size: 40px; } }
 @media (max-width: 380px) { .hero .diamonds b { font-size: 28px; } }
+
+/* ---------- 主視覺：參展酒商 logo 列 ---------- */
+.hero-vendors { margin: 4px 0 6px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.hv-title { margin: 0; display: flex; align-items: center; gap: 10px; font-family: var(--serif); font-size: 13px; letter-spacing: .4em; color: #F2D597; }
+.hv-title::before, .hv-title::after { content: ""; width: 34px; height: 1px; background: linear-gradient(90deg, rgba(242,213,151,0), #F2D597); }
+.hv-title::after { background: linear-gradient(90deg, #F2D597, rgba(242,213,151,0)); }
+.hv-list { display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; }
+.hv-item { display: flex; flex-direction: column; align-items: center; gap: 6px; text-decoration: none; transition: transform .25s ease; }
+.hv-item:hover { transform: translateY(-3px); }
+.hv-item .vendor-logo { width: 72px; height: 72px; box-shadow: 0 0 0 3px rgba(226,184,102,.35), 0 6px 14px rgba(40,4,4,.4); }
+.hv-name { font-size: 12px; color: rgba(247,238,223,.9); letter-spacing: .04em; white-space: nowrap; }
+.hero .steps { margin-top: 22px; }
+@media (max-width: 767px) {
+  .hv-list { gap: 10px; flex-wrap: nowrap; }
+  .hv-item .vendor-logo { width: 62px; height: 62px; }
+  .hv-name { font-size: 11px; }
+}
+
+/* ---------- 主視覺說明文字放大 ---------- */
+.hero-lead { font-size: 18px; line-height: 1.75; max-width: 30em; }
+.hero .steps li { font-size: 15px; padding: 12px 6px; }
+.hero .steps span { font-size: 16px; }
+.hv-name { font-size: 14px; }
+@media (min-width: 768px) { .hero-lead { font-size: 20px; } .hero .steps li { font-size: 16px; } }
+@media (max-width: 380px) { .hero-lead { font-size: 17px; } .hero .steps li { font-size: 14px; } .hv-name { font-size: 12px; } }
+@media (min-width: 768px) { .hero-lead { max-width: 36em; } }
+
+/* ---------- 「小酒商聯盟」放大 ---------- */
+.logo-text { font-size: 22px; letter-spacing: .08em; }
+.logo-text small { font-size: 13px; margin-top: 4px; }
+.topbar-inner { min-height: 64px; }
+.hero .eyebrow { font-size: 15px; }
+@media (min-width: 768px) { .logo-text { font-size: 24px; } .hero .eyebrow { font-size: 17px; } }
+@media (max-width: 767px) { .hero .eyebrow { letter-spacing: .14em; } }
