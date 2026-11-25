@@ -1082,3 +1082,343 @@ main#app::before { display: none; }
   .hero-lead br { display: inline; }
   .hero-lead { white-space: nowrap; font-size: min(17px, calc((100vw - 64px) / 23.2)); line-height: 1.9; letter-spacing: 0; }
 }
+
+/* ---------- 年節出貨公告 ---------- */
+.ship-notice { display: flex; align-items: center; gap: 10px; text-align: left; }
+.ship-notice p { margin: 0; }
+.sn-tag { flex: none; font-size: 12px; font-weight: 700; letter-spacing: .1em; padding: 3px 10px; border-radius: 999px; }
+.sn-l { display: inline; }
+.ship-hero { margin: 0 auto 14px; padding: 8px 16px 8px 8px; border-radius: 999px; background: rgba(60,8,8,.35); border: 1px solid rgba(242,213,151,.55); color: #F7EEDF; font-size: 14px; max-width: max-content; }
+.ship-hero .sn-tag { background: linear-gradient(180deg, #F6DA9C, #D9A452); color: #7E1A19; }
+.ship-hero b { color: #F6DA9C; }
+.ship-cart { margin: 8px 0 4px; padding: 10px 12px; border-radius: 10px; background: #FFF4E2; border: 1px solid #F0D7A8; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
+.ship-cart .sn-tag { background: var(--red); color: #fff; }
+.ship-cart b { color: var(--red); }
+@media (max-width: 767px) {
+  .ship-hero { border-radius: 14px; padding: 8px 12px; font-size: 13px; flex-direction: column; gap: 4px; text-align: center; white-space: normal; }
+  .ship-hero .sn-l { display: block; }
+}
+.ship-notice b { white-space: nowrap; }
+.ship-hero .sn-l { display: block; }
+.ship-hero { border-radius: 16px; padding: 8px 18px 8px 10px; }
+.ship-hero.is-period { flex-direction: row; align-items: center; border-radius: 999px; padding: 6px 18px 6px 6px; font-size: 16px; letter-spacing: .04em; }
+@media (max-width: 767px) { .ship-hero.is-period { flex-direction: row; font-size: 14px; padding: 6px 14px 6px 6px; } }
+@media (max-width: 767px) { .hero-lead { font-size: min(17px, calc((100vw - 64px) / 19.5)); } }
+
+/* ---------- 「線上酒展」輔助年份 2027 ---------- */
+.hero-main { position: relative; display: inline-block; filter: none; background: none; -webkit-background-clip: border-box; background-clip: border-box; color: inherit; }
+.hm-t {
+  background: linear-gradient(180deg, #FFF6DC 0%, #F1D08A 38%, #D9A452 62%, #F3D597 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 2px 0 rgba(90,10,10,.35)) drop-shadow(0 10px 18px rgba(60,6,6,.25));
+}
+.hero-year {
+  position: absolute; left: 100%; top: 50%; transform: translate(10px, -50%);
+  writing-mode: vertical-rl; font-family: var(--serif); font-weight: 700; font-size: .2em; letter-spacing: .22em;
+  color: #F2D597; padding: 6px 0; border-top: 1px solid rgba(242,213,151,.7); border-bottom: 1px solid rgba(242,213,151,.7);
+  text-shadow: 0 1px 2px rgba(40,4,4,.5);
+}
+@media (max-width: 767px) { .hero-year { font-size: .22em; transform: translate(6px, -50%); } }
+.hero-year { text-orientation: upright; letter-spacing: 0; line-height: 1.05; }
+
+/* ---------- 標題：2027 春節（小）＋ 線上酒展（大） ---------- */
+.hero-year { display: none; }
+.hero-pre {
+  display: flex; align-items: center; justify-content: center; gap: 14px; margin: 4px 0 -2px;
+  font-family: var(--serif); font-weight: 900; font-size: clamp(22px, 5.6vw, 34px); letter-spacing: .3em; text-indent: .3em;
+  background: linear-gradient(180deg, #FFF6DC 0%, #F1D08A 45%, #D9A452 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.hero-pre::before, .hero-pre::after { content: ""; width: 42px; height: 1px; background: linear-gradient(90deg, rgba(242,213,151,0), #F2D597); }
+.hero-pre::after { background: linear-gradient(90deg, #F2D597, rgba(242,213,151,0)); }
+.hero-title { display: flex; flex-direction: column; align-items: center; }
+
+/* ---------- 「小酒商聯盟」融入標題組 ---------- */
+.hero .eyebrow {
+  margin: 0 0 6px; font-family: var(--serif); font-weight: 900; font-size: clamp(18px, 4.8vw, 26px);
+  letter-spacing: .55em; text-indent: .55em; line-height: 1.2;
+  background: linear-gradient(180deg, #FFF6DC 0%, #F1D08A 45%, #D9A452 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 1px 0 rgba(90,10,10,.35));
+}
+.hero-pre { margin-top: 0; }
+.hero-pre::before, .hero-pre::after { width: 56px; }
+
+/* ---------- 組合價 ---------- */
+.price-deal { display: inline-block; margin-left: 2px; padding: 1px 8px; border-radius: 999px; font-size: 12px; font-weight: 700; color: #7E1A19; background: linear-gradient(180deg, #F6DA9C, #E2B866); white-space: nowrap; }
+.pm-price .price-deal { font-size: 13px; }
+.cart-discount { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; color: var(--red); margin: 6px 0 -2px; }
+/* 酒名下方註記（例：酒廠關閉・最後庫存） */
+.p-tagline { margin: 2px 0 2px; font-size: 13px; font-weight: 700; color: var(--red); letter-spacing: .02em; }
+.pm-body .p-tagline { font-size: 14px; margin: 4px 0 0; }
+
+/* ---------- 商品卡：每行一行、上下對齊 ---------- */
+.product-info { display: grid; grid-template-rows: auto auto 1fr; gap: 0; }
+.product-info h3.fit1 { white-space: nowrap; overflow: hidden; text-overflow: clip; line-height: 1.4; }
+.product-info .product-en { margin: 2px 0 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.product-info .price-row { flex-wrap: nowrap; white-space: nowrap; align-self: end; margin-top: 0; }
+.product-info .p-tagline { display: none; }
+/* 照片上的小標：最後庫存、組合價 */
+.pi-badges { position: absolute; left: 10px; right: 10px; bottom: 10px; z-index: 2; display: flex; flex-wrap: wrap; gap: 6px; pointer-events: none; }
+.pi-note, .pi-deal { font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 999px; white-space: nowrap; box-shadow: 0 2px 6px rgba(0,0,0,.25); }
+.pi-note { background: var(--red); color: #fff; }
+.pi-deal { background: linear-gradient(180deg, #F6DA9C, #E2B866); color: #7E1A19; }
+@media (max-width: 767px) { .pi-badges { left: 8px; right: 8px; bottom: 8px; gap: 4px; } .pi-note, .pi-deal { font-size: 11px; padding: 2px 7px; } .product-info .price-new { font-size: 16px; } .product-info .price-old { font-size: 12px; } }
+
+/* 商品卡：品牌名一行、品種一行（沒有品種就留白），所有卡片高度一致 */
+.product-info .p-variant { margin: 1px 0 0; font-size: 14px; font-weight: 700; color: var(--red-dark); white-space: nowrap; overflow: hidden; line-height: 1.4; }
+.product-info { grid-template-rows: auto auto auto 1fr; }
+@media (max-width: 767px) {
+  .product-info h3.fit1 { font-size: 15px; }
+  .product-info .p-variant { font-size: 13px; }
+  .product-info .price-new { font-size: 15px; }
+  .product-info .price-old { font-size: 11px; }
+  .product-info .price-row { gap: 2px 6px; }
+}
+
+/* ---------- 酒款詳細頁整理 ---------- */
+.pm-name { display: flex; flex-direction: column; gap: 2px; margin: 2px 0 0; }
+.pn-brand { font-size: 28px; font-weight: 900; line-height: 1.25; }
+.pn-variant { font-size: 18px; font-weight: 700; color: var(--red-dark); line-height: 1.35; }
+.pm-body .p-tagline { margin: 6px 0 0; display: inline-block; align-self: flex-start; font-size: 13px; padding: 2px 10px; border-radius: 999px; background: var(--red); color: #fff; }
+.pm-body .pm-en { margin: 6px 0 14px; }
+.pm-inline .pm-price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; }
+.pm-inline .pm-price .price-deal { margin-left: 0; }
+.sc-tname { display: flex; flex-direction: column; gap: 0; -webkit-line-clamp: unset; }
+.sc-tname .st-b, .sc-tname .st-v { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sc-tname .st-b { font-size: 12px; font-weight: 700; color: var(--ink); }
+.sc-tname .st-v { font-size: 11px; color: var(--red-dark); }
+.sc-thumb.is-on .st-b { color: var(--red); }
+@media (max-width: 767px) {
+  .pn-brand { font-size: 24px; }
+  .pn-variant { font-size: 16px; }
+}
+
+/* ---------- 贈品活動 ---------- */
+.vendor-promos { display: flex; flex-direction: column; gap: 10px; margin: 0 0 22px; }
+.vendor-promo {
+  display: flex; align-items: center; gap: 12px; padding: 12px 18px; border-radius: 14px;
+  background: linear-gradient(90deg, #8F211F, #A32C28); color: #FFF4DC; box-shadow: 0 8px 18px -12px rgba(90,20,15,.6);
+  border: 1px solid rgba(240,205,130,.6);
+}
+.vendor-promo p { margin: 0; font-size: 16px; font-weight: 700; letter-spacing: .04em; }
+.vp-orn { width: 34px; height: 34px; flex: none; }
+.vp-tag { flex: none; font-size: 12px; font-weight: 700; padding: 2px 10px; border-radius: 999px; background: linear-gradient(180deg, #F6DA9C, #D9A452); color: #7E1A19; }
+.pi-gift { background: #fff; color: #8F211F; border: 1px solid #E2B866; }
+.price-gift { background: #fff; color: #8F211F; border: 1px solid #E2B866; }
+.cart-gift { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; color: #8F211F; font-weight: 700; margin: 6px 0 -2px; }
+@media (max-width: 767px) { .vendor-promo { padding: 10px 12px; gap: 8px; } .vendor-promo p { font-size: 14px; } .vp-orn { width: 28px; height: 28px; } }
+.vendor-promos:empty { display: none; }
+/* 贈品小圖 */
+.gift-wrap { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.gift-img { width: 40px; height: 40px; object-fit: cover; object-position: 50% 60%; border-radius: 50%; background: #fff; border: 2px solid #E2B866; box-shadow: 0 2px 6px rgba(80,20,10,.2); }
+
+/* ---------- 贈品放在詳細頁商品圖上 ---------- */
+.pm-gift {
+  position: absolute; left: 14px; bottom: 14px; z-index: 2; display: flex; align-items: center; gap: 10px;
+  padding: 6px 6px 6px 14px; border-radius: 999px; background: rgba(255,250,240,.94);
+  border: 1px solid #E2B866; box-shadow: 0 6px 16px rgba(40,4,4,.28); max-width: calc(100% - 28px);
+}
+.pg-text { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; color: #8F211F; white-space: nowrap; }
+.pg-text b { font-size: 12px; padding: 1px 8px; border-radius: 999px; background: linear-gradient(180deg, #F6DA9C, #D9A452); color: #7E1A19; }
+.pg-img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; object-position: 50% 60%; background: #fff; border: 2px solid #E2B866; flex: none; }
+@media (max-width: 767px) {
+  .pm-gift { left: 10px; bottom: 10px; padding: 4px 4px 4px 10px; gap: 6px; }
+  .pg-text { font-size: 12px; gap: 6px; }
+  .pg-text b { font-size: 11px; padding: 1px 6px; }
+  .pg-img { width: 42px; height: 42px; }
+}
+.pm-media .pm-gift img.pg-img { position: static; inset: auto; width: 52px; height: 52px; padding: 0; object-fit: cover; transform: none; filter: none; }
+@media (max-width: 767px) { .pm-media .pm-gift img.pg-img { width: 42px; height: 42px; } }
+/* 贈品：不用膠囊底框，圖片不加框 */
+.pm-gift { background: none; border: 0; box-shadow: none; padding: 0; gap: 10px; }
+.pg-text { color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.7), 0 0 10px rgba(0,0,0,.45); font-size: 15px; }
+.pm-media .pm-gift img.pg-img { border: 0; box-shadow: none; }
+@media (max-width: 767px) { .pg-text { font-size: 13px; } }
+
+/* ---------- 贈品：春聯直條小籤＋去背羊駝鑰匙圈，掛在照片右上角 ---------- */
+.pm-gift { display: none; }
+.pm-gift2 { position: absolute; z-index: 2; right: 18px; top: 0; display: flex; align-items: flex-start; gap: 6px; pointer-events: none; }
+.pg2-tag {
+  margin-top: 18px; display: block; padding: 10px 7px;
+  writing-mode: vertical-rl; font-family: var(--serif); font-weight: 900; letter-spacing: .12em;
+  background: linear-gradient(180deg, #A32C28, #8F211F); color: #F6DA9C; border: 1px solid #E2B866;
+  outline: 1px solid rgba(226,184,102,.5); outline-offset: -5px; border-radius: 3px;
+  box-shadow: 0 8px 16px rgba(40,4,4,.35);
+}
+.pg2-tag span { display: block; font-size: 15px; line-height: 1.15; }
+.pg2-tag span + span { margin-right: 4px; }
+.pg2-tag span:first-child { font-size: 12px; color: #fff; opacity: .9; }
+.pm-media .pm-gift2 img.pg2-img {
+  position: static; inset: auto; width: 74px; height: auto; padding: 0; object-fit: contain; transform: rotate(6deg); transform-origin: 50% 0;
+  filter: drop-shadow(0 8px 10px rgba(0,0,0,.35)); animation: llama-swing 4s ease-in-out infinite;
+}
+@keyframes llama-swing { 0%, 100% { transform: rotate(6deg); } 50% { transform: rotate(-4deg); } }
+@media (max-width: 767px) {
+  .pm-gift2 { right: 10px; }
+  .pg2-tag { margin-top: 12px; padding: 8px 5px; }
+  .pg2-tag span { font-size: 13px; }
+  .pg2-tag span:first-child { font-size: 11px; }
+  .pm-media .pm-gift2 img.pg2-img { width: 56px; }
+}
+@media (prefers-reduced-motion: reduce) { .pm-media .pm-gift2 img.pg2-img { animation: none; } }
+
+/* ---------- 贈品：放在商品資訊區（文字＋圓圖） ---------- */
+.pm-gift2 { display: none; }
+.pm-giftrow { display: flex; align-items: center; gap: 12px; margin: 4px 0 14px; }
+.gr-img { width: 56px; height: 56px; flex: none; border-radius: 50%; object-fit: cover; object-position: 50% 62%; background: #fff; }
+.gr-text { margin: 0; display: flex; flex-direction: column; gap: 2px; }
+.gr-title { font-size: 15px; font-weight: 700; color: var(--red-dark); }
+.gr-sub { font-size: 13px; color: var(--muted); }
+@media (max-width: 767px) { .gr-img { width: 48px; height: 48px; } .gr-title { font-size: 14px; } .gr-sub { font-size: 12px; } }
+
+/* 贈品資訊放在「鳳林國際有限公司」同一行的右邊 */
+.pm-toprow { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 4px; }
+.pm-toprow .pm-vendor { margin: 0; }
+.pm-toprow .pm-giftrow { margin: 0; gap: 8px; flex-direction: row-reverse; text-align: right; }
+.pm-toprow .gr-text { align-items: flex-end; }
+.pm-toprow .gr-img { width: 44px; height: 44px; }
+.pm-toprow .gr-title { font-size: 13px; }
+.pm-toprow .gr-sub { font-size: 11px; }
+@media (max-width: 767px) {
+  .pm-toprow { align-items: flex-start; }
+  .pm-toprow .gr-img { width: 38px; height: 38px; }
+  .pm-toprow .gr-title { font-size: 12px; }
+  .pm-toprow .gr-sub { display: none; }
+}
+.pm-toprow .pm-vendor, .pm-toprow .gr-title, .pm-toprow .gr-sub { white-space: nowrap; }
+.pm-toprow .pm-vendor { flex: none; }
+.pm-toprow .pm-giftrow { min-width: 0; }
+@media (max-width: 767px) {
+  .pm-toprow { align-items: center; gap: 8px; }
+  .pm-toprow .pm-vendor { font-size: 12px; }
+  .pm-toprow .gr-title { font-size: 11px; }
+  .pm-toprow .pm-giftrow { gap: 6px; }
+  .pm-toprow .gr-img { width: 34px; height: 34px; }
+}
+
+/* ================= 商品頁文字大小整理（好閱讀） ================= */
+.pm-body { font-size: 16px; line-height: 1.8; }
+.pm-toprow { margin-bottom: 10px; }
+.pm-body .pm-vendor, .pm-toprow .pm-vendor { font-size: 14px; letter-spacing: .12em; }
+.pn-brand { font-size: 32px; line-height: 1.2; }
+.pn-variant { font-size: 19px; margin-top: 2px; }
+.pm-body .pm-en { font-size: 15px; margin: 6px 0 20px; letter-spacing: .02em; }
+.pm-body .p-tagline { font-size: 14px; }
+.specs { padding: 16px 18px; gap: 12px 20px; margin-bottom: 22px; }
+.specs dt { font-size: 13px; letter-spacing: .06em; }
+.specs dd { font-size: 17px; font-weight: 700; line-height: 1.4; }
+.pm-desc { font-size: 16px; line-height: 1.85; margin: 0 0 18px; color: var(--ink); }
+.flavor { margin-bottom: 20px; padding-top: 16px; }
+.flavor-title { font-size: 15px; margin-bottom: 8px; }
+.flavor-text { font-size: 16px; line-height: 1.75; margin-bottom: 12px; }
+.pm-body .notes span { font-size: 14px; padding: 4px 12px; }
+.pm-price .price-label { font-size: 13px; padding: 1px 8px; }
+.pm-price .price-old { font-size: 16px; }
+.pm-price .price-new { font-size: 32px; }
+.pm-price .price-deal { font-size: 14px; padding: 3px 10px; }
+.pm-toprow .gr-title { font-size: 14px; }
+.pm-toprow .gr-sub { font-size: 12px; }
+.pm-actions .stepper output { font-size: 18px; }
+.pm-actions .btn { font-size: 17px; }
+.sc-count { font-size: 14px; }
+.sc-tname .st-b { font-size: 14px; }
+.sc-tname .st-v { font-size: 12px; }
+.sc-tprice { font-size: 14px; }
+.sc-back { font-size: 15px; }
+@media (max-width: 767px) {
+  .pm-body { font-size: 15px; }
+  .pm-toprow .pm-vendor { font-size: 13px; }
+  .pm-toprow .gr-title { font-size: 12px; }
+  .pn-brand { font-size: 27px; }
+  .pn-variant { font-size: 17px; }
+  .pm-body .pm-en { font-size: 14px; }
+  .specs dd { font-size: 16px; }
+  .pm-desc, .flavor-text { font-size: 16px; }
+  .pm-body .notes span { font-size: 13px; }
+  .pm-price .price-new { font-size: 28px; }
+  .pm-price .price-old { font-size: 15px; }
+  .sc-tname .st-b { font-size: 13px; }
+}
+
+/* 送羊駝贈品：更明顯 */
+.pm-toprow { align-items: center; }
+.pm-toprow .gr-img { width: 68px; height: 68px; box-shadow: 0 4px 12px rgba(80,20,10,.18); }
+.pm-toprow .gr-title { font-size: 17px; font-weight: 900; color: var(--red); letter-spacing: .02em; }
+.pm-toprow .gr-sub { font-size: 13px; color: var(--ink-2); }
+@media (max-width: 767px) {
+  .pm-toprow { flex-wrap: wrap; row-gap: 8px; }
+  .pm-toprow .pm-giftrow { width: 100%; flex-direction: row; justify-content: flex-start; text-align: left; padding: 8px 0; border-top: 1px dashed var(--line); border-bottom: 1px dashed var(--line); }
+  .pm-toprow .gr-text { align-items: flex-start; }
+  .pm-toprow .gr-img { width: 56px; height: 56px; }
+  .pm-toprow .gr-title { font-size: 16px; }
+  .pm-toprow .gr-sub { display: block; font-size: 12px; }
+}
+/* 手機：贈品放在右上角，獨立一欄，不擠到商品名稱 */
+@media (max-width: 767px) {
+  .pm-body { position: relative; }
+  .pm-toprow { flex-wrap: nowrap; }
+  .pm-toprow .pm-giftrow {
+    position: absolute; right: 18px; top: 20px; width: 104px; padding: 0; border: 0;
+    flex-direction: column; align-items: center; text-align: center; gap: 4px;
+  }
+  .pm-toprow .gr-text { align-items: center; }
+  .pm-toprow .gr-img { width: 64px; height: 64px; }
+  .pm-toprow .gr-title { font-size: 13px; white-space: normal; line-height: 1.35; }
+  .pm-toprow .gr-sub { display: none; }
+  .pm-body .pm-toprow .pm-vendor, .pm-body .pm-name, .pm-body .pm-en { padding-right: 112px; }
+}
+
+/* 贈品：外框區隔＋文字對齊 */
+.pm-toprow .pm-giftrow {
+  padding: 8px 14px 8px 8px; border: 1px solid #E2B866; border-radius: 14px;
+  background: #FFF8EA;
+}
+.gr-title .gt-a, .gr-title .gt-b { display: inline; }
+@media (max-width: 767px) {
+  .pm-toprow .pm-giftrow {
+    width: 108px; padding: 10px 6px 10px; border: 1px solid #E2B866; border-radius: 14px; background: #FFF8EA;
+  }
+  .pm-toprow .gr-title { line-height: 1.4; }
+  .gr-title .gt-a, .gr-title .gt-b { display: block; }
+  .pm-body .pm-toprow .pm-vendor, .pm-body .pm-name, .pm-body .pm-en { padding-right: 118px; }
+}
+
+/* 贈品：從商品圖延伸下來的紅色吊牌，羊駝頭去背放在黃棕色圓底上 */
+.pm-body { position: relative; }
+.pm-toprow { padding-right: 132px; min-height: 0; }
+.pm-toprow .pm-giftrow {
+  position: absolute; z-index: 3; top: 0; right: 24px; width: 116px; margin: 0;
+  display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px;
+  padding: 12px 8px 16px; border: 0; border-radius: 0 0 14px 14px;
+  background: linear-gradient(180deg, #8F211F, #A32C28);
+  box-shadow: 0 10px 18px -10px rgba(60,8,6,.55);
+}
+.pm-toprow .pm-giftrow::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px;
+  background: linear-gradient(90deg, #D9A452, #F6DA9C, #D9A452);
+}
+.pm-toprow .gr-circle {
+  width: 70px; height: 70px; border-radius: 50%; flex: none; display: grid; place-items: center; overflow: hidden;
+  background: radial-gradient(circle at 50% 38%, #E3B56A, #B97E3A); box-shadow: inset 0 0 0 2px rgba(246,218,156,.7);
+}
+.pm-toprow .gr-circle img.gr-img {
+  width: 92%; height: 92%; object-fit: contain; border-radius: 0; background: none; margin-top: 8%;
+  filter: drop-shadow(0 2px 3px rgba(60,20,0,.35));
+}
+.pm-toprow .gr-text { align-items: center; }
+.pm-toprow .gr-title { color: #FFF4DC; font-size: 14px; font-weight: 700; line-height: 1.4; white-space: normal; }
+.pm-toprow .gr-title .gt-a, .pm-toprow .gr-title .gt-b { display: block; }
+.pm-toprow .gr-title .gt-b { color: #F6DA9C; }
+.pm-toprow .gr-sub { display: none; }
+.pm-body .pm-toprow .pm-vendor, .pm-body .pm-name, .pm-body .pm-en { padding-right: 132px; }
+.pm-body .pm-toprow .pm-vendor { padding-right: 0; }
+@media (max-width: 767px) {
+  .pm-toprow .pm-giftrow { right: 16px; width: 106px; padding: 10px 6px 14px; }
+  .pm-toprow .gr-circle { width: 62px; height: 62px; }
+  .pm-toprow .gr-title { font-size: 13px; }
+  .pm-toprow { padding-right: 118px; }
+  .pm-body .pm-name, .pm-body .pm-en { padding-right: 118px; }
+}
+/* 贈品圓圖改回原本的羊駝頭照片（不去背），填滿圓框 */
+.pm-toprow .gr-circle img.gr-img {
+  width: 100%; height: 100%; margin: 0; object-fit: cover; object-position: 50% 62%; filter: none; background: #fff;
+}

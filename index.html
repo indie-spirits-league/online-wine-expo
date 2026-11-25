@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/style.css?v=110">
+  <link rel="stylesheet" href="assets/style.css?v=146">
 </head>
 <body>
 
@@ -39,15 +39,14 @@
 
         <div class="wrap hero-inner">
           <div class="hero-text">
-            <p class="eyebrow">小酒商聯盟 · 2027 丁未羊年</p>
+            <p class="eyebrow">小酒商聯盟</p>
             <h1 class="hero-title">
-              <span class="diamonds" aria-hidden="true"><i><b>酒</b></i><i><b>香</b></i><i><b>羊</b></i><i><b>溢</b></i></span>
-              <span class="sr-only">酒香羊溢</span>
-              <span class="hero-main">線上酒展</span>
+              <span class="sr-only">2027春節線上酒展</span>
+              <span class="hero-pre" aria-hidden="true">2027 春節</span><span class="hero-main" aria-hidden="true"><span class="hm-t">線上酒展</span></span>
             </h1>
             <div class="knot" aria-hidden="true"><img class="knot-img" src="images/ornaments/cloud.png" alt=""></div>
-            <p class="tagline">三陽開泰・福酒迎春</p>
-            <p class="hero-lead"><span class="ll">錯過現場也沒關係，</span><span class="ll">酒展價格延續到線上。</span><br><span class="ll">挑選喜歡的酒款加入詢價單，</span><span class="ll">我們會盡快與您聯繫。</span></p>
+            <p class="hero-lead"><span class="ll">錯過現場也沒關係，</span><span class="ll">酒展價格延續到線上。</span></p>
+            <div data-ship-hero></div>
             <div class="hero-vendors" aria-label="參展酒商"><p class="hv-title">參展酒商</p><div class="hv-list" data-hero-vendors></div></div>
             <ol class="steps">
               <li><span>01</span>挑選酒款</li>
@@ -80,6 +79,7 @@
         <svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 44 C 240 4 480 4 720 34 S 1200 70 1440 24 V80 H0 Z"/></svg>
       </div>
       <section class="section wrap">
+        <div class="vendor-promos" data-vendor-promos></div>
         <div class="product-grid" data-product-grid></div>
         <div class="vendor-nav" data-vendor-nav></div>
       </section>
@@ -203,7 +203,7 @@
 
   <div class="toast" data-toast role="status" aria-live="polite"></div>
 
-  <script src="assets/data.js?v=110"></script>
-  <script src="assets/app.js?v=110"></script>
+  <script src="assets/data.js?v=146"></script>
+  <script src="assets/app.js?v=146"></script>
 </body>
 </html>

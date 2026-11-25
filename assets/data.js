@@ -12,7 +12,16 @@ window.EXPO_CONFIG = {
   title: "羊年新春線上酒展",
   serviceHours: "週一至週五 09:00–21:00",
   // Google 後台網址（Apps Script 部署後貼在這裡）。留空 = 示範模式，不會真的送出。
-  appsScriptUrl: ""
+  appsScriptUrl: "",
+  // 活動期間（顯示在首頁和詢價單；留空就不顯示）
+  period: "2027/1/4（一）～ 2/20（六・元宵）",
+  // 年節出貨公告（目前不顯示；之後要顯示再填日期，並把 showShipping 改成 true）
+  showShipping: false,
+  shipping: {
+    inquiryDeadline: "1/22（五）",   // 年前詢價截止
+    lastShip: "1/26（二）",          // 年前最後出貨
+    resume: "2/11（四）"             // 年後恢復出貨
+  }
 };
 
 window.EXPO_VENDORS = [
@@ -23,6 +32,8 @@ window.EXPO_VENDORS = [
     logo: "images/vendors/v1.png",
     // 主推酒款：卡片上方會顯示這款酒的照片（填酒款 id，留空就用插畫）
     featured: "f01",
+    // 廠商頁上方的活動公告（可以放多則）
+    promos: [],
     featuredLabel: "Pisco Portón 波頓皮斯可",
     intro: "秘魯烈酒專門代理，引進 Pisco Portón、La Caravedo 皮斯可與 London to Lima 琴酒，把南美風味帶進台灣。"
   },
@@ -51,21 +62,21 @@ window.EXPO_VENDORS = [
 
 window.EXPO_PRODUCTS = [
   // ── 鳳林國際（資料來源：LINE 詢價頁）──
-  { id: "f01", vendor: "v1", name: "波頓皮斯可・義大利葡萄（綠）", nameEn: "Pisco Portón Italia", type: "皮斯可", origin: "秘魯", volume: "750ml", abv: "43%", price: 1480, expoPrice: 1480, image: "images/products/porton.jpg",
+  { id: "f01", vendor: "v1", name: "波頓皮斯可・義大利葡萄（綠）", nameEn: "Pisco Portón Italia", type: "皮斯可", origin: "秘魯", volume: "750ml", abv: "43%", price: 1480, expoPrice: 1280, gift: { group: "porton", qty: 2, item: "羊駝頭鑰匙圈", label: "任選 2 瓶送羊駝頭鑰匙圈", image: "images/ornaments/llama-head.png", cutout: "images/ornaments/llama-cut.png" }, image: "images/products/porton.jpg",
     desc: "Mosto Verde 半發酵皮斯可，以尚未完全發酵的葡萄汁蒸餾，香氣飽滿、口感圓潤。適合常溫純飲，或搭配氣泡做成長飲。", notes: ["葡萄柚", "柑橘", "白花"], flavor: "Italia 品種花香明亮，帶葡萄柚、柑橘與白花香氣。" },
-  { id: "f02", vendor: "v1", name: "波頓皮斯可・特濃情葡萄（橘）", nameEn: "Pisco Portón Torontel", type: "皮斯可", origin: "秘魯", volume: "750ml", abv: "43%", price: 1480, expoPrice: 1480, image: "images/products/porton.jpg",
+  { id: "f02", vendor: "v1", name: "波頓皮斯可・特濃情葡萄（橘）", nameEn: "Pisco Portón Torontel", type: "皮斯可", origin: "秘魯", volume: "750ml", abv: "43%", price: 1480, expoPrice: 1280, gift: { group: "porton", qty: 2, item: "羊駝頭鑰匙圈", label: "任選 2 瓶送羊駝頭鑰匙圈", image: "images/ornaments/llama-head.png", cutout: "images/ornaments/llama-cut.png" }, image: "images/products/porton.jpg",
     desc: "Mosto Verde 半發酵皮斯可，以尚未完全發酵的葡萄汁蒸餾，香氣飽滿、口感圓潤。純飲或氣泡長飲都能展現它的香氣。", notes: ["熱帶水果", "花香", "圓潤"], flavor: "Torontel 是香氣最濃郁的品種之一，熱帶水果與花香奔放。" },
-  { id: "f03", vendor: "v1", name: "波頓皮斯可・綜合葡萄（銀）", nameEn: "Pisco Portón Acholado", type: "皮斯可", origin: "秘魯", volume: "750ml", abv: "43%", price: 1480, expoPrice: 1480, image: "images/products/porton.jpg",
+  { id: "f03", vendor: "v1", name: "波頓皮斯可・綜合葡萄（銀）", nameEn: "Pisco Portón Acholado", type: "皮斯可", origin: "秘魯", volume: "750ml", abv: "43%", price: 1480, expoPrice: 1280, gift: { group: "porton", qty: 2, item: "羊駝頭鑰匙圈", label: "任選 2 瓶送羊駝頭鑰匙圈", image: "images/ornaments/llama-head.png", cutout: "images/ornaments/llama-cut.png" }, image: "images/products/porton.jpg",
     desc: "Mosto Verde 半發酵皮斯可，以尚未完全發酵的葡萄汁蒸餾，香氣飽滿、口感圓潤。Acholado 多品種混釀，純飲、Pisco Sour 或 Capitán 等經典調酒都很適合。", notes: ["花果香", "圓潤", "平衡"], flavor: "兼具結構與花果香氣，口感圓潤平衡。" },
-  { id: "f04", vendor: "v1", name: "加勒維多皮斯可・特濃情葡萄（黃）", nameEn: "Pisco La Caravedo Torontel", type: "皮斯可", origin: "秘魯", volume: "750ml", abv: "41%", price: 880, expoPrice: 880, image: "images/products/caravedo-torontel.jpg",
+  { id: "f04", vendor: "v1", name: "加勒維多皮斯可・特濃情葡萄（黃）", nameEn: "Pisco La Caravedo Torontel", type: "皮斯可", origin: "秘魯", volume: "750ml", abv: "41%", price: 880, expoPrice: 780, deal: { group: "caravedo", qty: 2, price: 1500, label: "任選 2 瓶 NT$1,500" }, image: "images/products/caravedo-torontel.jpg",
     desc: "Puro 全發酵皮斯可，以完全發酵的葡萄汁蒸餾，香氣明亮奔放。香氣在氣泡中最能展現，適合 Chilcano 等長飲調酒。", notes: ["熱帶水果", "花香"], flavor: "Torontel 品種熱帶水果與花香濃郁。" },
-  { id: "f05", vendor: "v1", name: "加勒維多皮斯可・酷班妲葡萄（紅）", nameEn: "Pisco La Caravedo Quebranta", type: "皮斯可", origin: "秘魯", volume: "750ml", abv: "41%", price: 880, expoPrice: 880, image: "images/products/caravedo-quebranta.jpg",
+  { id: "f05", vendor: "v1", name: "加勒維多皮斯可・酷班妲葡萄（紅）", nameEn: "Pisco La Caravedo Quebranta", type: "皮斯可", origin: "秘魯", volume: "750ml", abv: "41%", price: 880, expoPrice: 780, deal: { group: "caravedo", qty: 2, price: 1500, label: "任選 2 瓶 NT$1,500" }, image: "images/products/caravedo-quebranta.jpg",
     desc: "Puro 全發酵皮斯可，以完全發酵的葡萄汁蒸餾，香氣明亮奔放。Quebranta 是秘魯最具代表性的品種，撐得住 Pisco Sour 這類酸甜調酒。", notes: ["青香蕉", "堅果", "泥土"], flavor: "結構紮實，帶青香蕉、堅果與泥土調性。" },
-  { id: "f07", vendor: "v1", name: "亞馬遜琴酒", nameEn: "Amazonian Gin", type: "琴酒", origin: "秘魯", volume: "700ml", abv: "41%", price: 1180, expoPrice: 1180, image: "images/products/fonlin-amazonian.jpg",
+  { id: "f07", vendor: "v1", name: "亞馬遜琴酒", nameEn: "Amazonian Gin", type: "琴酒", origin: "秘魯", volume: "700ml", abv: "41%", price: 1180, expoPrice: 1080, tagline: "（酒廠關閉・最後庫存）", image: "images/products/fonlin-amazonian.jpg",
     desc: "秘魯製作，加入卡姆果、燈籠果、印加果等亞馬遜水果以及堅果。", notes: ["卡姆果", "燈籠果", "印加果"], flavor: "熱帶果香明亮。" },
-  { id: "f08", vendor: "v1", name: "印加人琴酒", nameEn: "GIN'CA Peruvian Gin", type: "琴酒", origin: "秘魯", volume: "700ml", abv: "40%", price: 980, expoPrice: 980, image: "images/products/fonlin-ginca.jpg",
+  { id: "f08", vendor: "v1", name: "印加人琴酒", nameEn: "GIN'CA Peruvian Gin", type: "琴酒", origin: "秘魯", volume: "700ml", abv: "40%", price: 1080, expoPrice: 980, tagline: "（酒廠關閉・最後庫存）", image: "images/products/fonlin-ginca.jpg",
     desc: "結合秘魯三種氣候的植物，這是秘魯第一瓶精緻琴酒。", notes: ["安地斯草本", "柑橘", "甘蔗"], flavor: "安地斯的草本、沿海的柑橘、熱帶雨林的甘蔗。" },
-  { id: "f09", vendor: "v1", name: "秘魯村丘族苦精", nameEn: "Amargo Chuncho Bitters", type: "苦精", origin: "秘魯", volume: "75ml", abv: "40%", price: 480, expoPrice: 480, image: "images/products/fonlin-chuncho.jpg",
+  { id: "f09", vendor: "v1", name: "秘魯村丘族苦精", nameEn: "Amargo Chuncho Bitters", type: "苦精", origin: "秘魯", volume: "75ml", abv: "40%", price: 480, expoPrice: 420, image: "images/products/fonlin-chuncho.jpg",
     desc: "秘魯經典苦精，Pisco Sour 的傳統必備材料。", notes: ["八角", "肉桂"], flavor: "聞起來甜甜的，味道卻有八角與肉桂香。" },
 
   // ── 南緯葡萄酒窖 ──

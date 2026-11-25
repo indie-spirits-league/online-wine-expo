@@ -43,9 +43,12 @@
     if (!v.logo) return '<div class="vendor-logo">' + initial + "</div>";
     return '<div class="vendor-logo"><img src="' + esc(v.logo) + '" alt="" loading="lazy" onerror="this.parentNode.textContent=\'' + initial + '\'"></div>';
   }
-  function priceHtml(p) {
+  function priceHtml(p, noDeal, noGift) {
     var old = p.price && p.price > p.expoPrice ? '<span class="price-old">' + money(p.price) + "</span>" : "";
-    return old + '<span class="price-new">' + money(p.expoPrice) + "</span>";
+    var deal = (p.deal && !noDeal) ? '<span class="price-deal">' + esc(p.deal.label) + "</span>" : "";
+    if (p.gift && !noDeal && !noGift) deal += '<span class="gift-wrap"><span class="price-deal price-gift">' + esc(p.gift.label) + "</span>" +
+      (p.gift.image ? '<img class="gift-img" src="' + esc(p.gift.image) + '" alt="' + esc(p.gift.item) + '" title="' + esc(p.gift.item) + '">' : "") + "</span>";
+    return old + '<span class="price-new">' + money(p.expoPrice) + "</span>" + deal;
   }
 
   // ---------- 詢價單資料 ----------
@@ -55,9 +58,33 @@
   function saveCart() { store.set("expo-cart", cart); updateBadges(true); }
   function cartIds() { return Object.keys(cart).filter(function (id) { return productById[id]; }); }
   function cartTotals() {
-    var kinds = 0, bottles = 0, sum = 0;
-    cartIds().forEach(function (id) { kinds++; bottles += cart[id]; sum += cart[id] * productById[id].expoPrice; });
-    return { kinds: kinds, bottles: bottles, sum: sum };
+    var kinds = 0, bottles = 0, gross = 0, groups = {};
+    cartIds().forEach(function (id) {
+      var p = productById[id], q = cart[id];
+      kinds++; bottles += q; gross += q * p.expoPrice;
+      if (p.deal) {
+        var g = groups[p.deal.group] || (groups[p.deal.group] = { deal: p.deal, qty: 0, unit: p.expoPrice });
+        g.qty += q;
+      }
+    });
+    // 組合價：同一組的酒任選，每湊滿 deal.qty 瓶就用組合價計算
+    var discount = 0;
+    Object.keys(groups).forEach(function (k) {
+      var g = groups[k], sets = Math.floor(g.qty / g.deal.qty);
+      discount += sets * (g.deal.qty * g.unit - g.deal.price);
+    });
+    var giftGroups = {}, gifts = [];
+    cartIds().forEach(function (id) {
+      var p = productById[id];
+      if (!p.gift) return;
+      var gg = giftGroups[p.gift.group] || (giftGroups[p.gift.group] = { gift: p.gift, qty: 0 });
+      gg.qty += cart[id];
+    });
+    Object.keys(giftGroups).forEach(function (k) {
+      var gg = giftGroups[k], n = Math.floor(gg.qty / gg.gift.qty);
+      if (n > 0) gifts.push({ item: gg.gift.item, count: n });
+    });
+    return { kinds: kinds, bottles: bottles, gross: gross, discount: discount, sum: gross - discount, gifts: gifts };
   }
   function updateBadges(bump) {
     var n = cartTotals().kinds;
@@ -125,6 +152,18 @@
       '<img class="vc-orn vc-orn-spark" src="images/ornaments/sparkle.png" alt="" aria-hidden="true">' +
       vendorLogo(v) + "</div>";
   }
+  function shipNoticeHtml(where) {
+    if (!C.showShipping) {
+      if (!C.period) return "";
+      return '<div class="ship-notice ship-' + where + ' is-period"><span class="sn-tag">活動期間</span><p><span class="sn-l"><b>' + esc(C.period) + "</b></span></p></div>";
+    }
+    var sh = C.shipping || {};
+    if (!sh.inquiryDeadline) return "";
+    var main = "年前到貨：請於 <b>" + esc(sh.inquiryDeadline) + "</b> 前送出詢價，<b>" + esc(sh.lastShip) + "</b> 前出貨";
+    var after = sh.resume ? "之後的詢價將於 <b>" + esc(sh.resume) + "</b> 起陸續出貨" : "";
+    return '<div class="ship-notice ship-' + where + '"><span class="sn-tag">年節出貨</span><p><span class="sn-l">' + main + '。</span>' +
+      (after ? '<span class="sn-l">' + after + "。</span>" : "") + "</p></div>";
+  }
   function renderHeroVendors() {
     var box = $("[data-hero-vendors]");
     if (!box) return;
@@ -151,12 +190,33 @@
   }
 
   // ---------- 廠商頁：酒品列表 ----------
+  function splitName(n) {
+    var i = n.indexOf("・");
+    return i > 0 ? [n.slice(0, i), n.slice(i + 1)] : [n, ""];
+  }
+  function fitOneLine(scope) {
+    ["h3.fit1", ".p-variant.fit1"].forEach(function (sel) {
+      var els = $$(sel, scope), best = Infinity;
+      els.forEach(function (el) { el.style.fontSize = ""; });
+      els.forEach(function (el) {
+        var size = parseFloat(getComputedStyle(el).fontSize);
+        while (el.scrollWidth > el.clientWidth + 1 && size > 11) { size -= 0.5; el.style.fontSize = size + "px"; }
+        best = Math.min(best, size);
+      });
+      if (isFinite(best)) els.forEach(function (el) { el.style.fontSize = best + "px"; });
+    });
+  }
+  window.addEventListener("resize", function () { fitOneLine(document); });
   function renderVendor(id) {
     var v = vendorById[id];
     $("[data-vendor-head]").innerHTML = vendorLogo(v) +
       "<div><h1>" + esc(v.name) + '</h1><p class="vendor-en">' + esc(v.nameEn) + "</p><p>" + esc(v.intro) + "</p></div>";
 
     var list = PRODUCTS.filter(function (p) { return p.vendor === id; });
+    var promoBox = $("[data-vendor-promos]");
+    if (promoBox) promoBox.innerHTML = (v.promos || []).map(function (t) {
+      return '<div class="vendor-promo"><img class="vp-orn" src="images/ornaments/medallion.png" alt=""><span class="vp-tag">好禮</span><p>' + esc(t) + "</p></div>";
+    }).join("");
     var grid = $("[data-product-grid]");
     var detail = currentProduct && productById[currentProduct] && productById[currentProduct].vendor === id;
     grid.className = detail ? "product-detail" : "product-grid";
@@ -166,10 +226,16 @@
       grid.innerHTML = list.map(function (p) {
         var inCart = cart[p.id] ? '<span class="in-cart-dot">已加入 ' + cart[p.id] + "</span>" : "";
         return '<button class="product-card" type="button" data-product="' + esc(p.id) + '">' +
-          '<div class="product-img">' + productImg(p) + '<span class="product-tag">' + esc(p.type) + "</span>" + inCart + "</div>" +
-          '<div class="product-info"><h3>' + esc(p.name) + "</h3>" +
+          '<div class="product-img">' + productImg(p) + '<span class="product-tag">' + esc(p.type) + "</span>" + inCart +
+            ((p.deal || p.tagline || p.gift) ? '<span class="pi-badges">' +
+              (p.tagline ? '<span class="pi-note">' + esc(p.tagline.replace(/^（|）$/g, "")) + "</span>" : "") +
+              (p.deal ? '<span class="pi-deal">' + esc(p.deal.label) + "</span>" : "") +
+              (p.gift ? '<span class="pi-deal pi-gift">' + esc(p.gift.label) + "</span>" : "") + "</span>" : "") +
+          "</div>" +
+          '<div class="product-info"><h3 class="fit1">' + esc(splitName(p.name)[0]) + "</h3>" +
+          '<p class="p-variant fit1">' + (splitName(p.name)[1] ? esc(splitName(p.name)[1]) : "&nbsp;") + "</p>" +
           '<p class="product-en">' + esc(p.nameEn) + "</p>" +
-          '<div class="price-row">' + priceHtml(p) + "</div></div>" +
+          '<div class="price-row">' + priceHtml(p, true) + "</div></div>" +
           "</button>";
       }).join("");
     } else {
@@ -179,7 +245,7 @@
         var inCart = cart[p.id] ? '<span class="sc-dot">' + cart[p.id] + "</span>" : "";
         return '<button class="sc-thumb' + on + '" type="button" data-sc="' + esc(p.id) + '" aria-label="' + esc(p.name) + '">' +
           '<span class="sc-timg">' + productImg(p, "") + inCart + "</span>" +
-          '<span class="sc-tname">' + esc(p.name) + "</span>" +
+          '<span class="sc-tname"><span class="st-b">' + esc(splitName(p.name)[0]) + '</span><span class="st-v">' + (splitName(p.name)[1] ? esc(splitName(p.name)[1]) : "&nbsp;") + "</span></span>" +
           '<span class="sc-tprice">' + money(p.expoPrice) + "</span>" +
           "</button>";
       }).join("");
@@ -232,15 +298,22 @@
     var notes = (p.notes || []).map(function (n) { return "<span>" + esc(n) + "</span>"; }).join("");
 
     body.innerHTML = '<div class="pm' + (inline ? " pm-inline" : "") + '">' +
-      '<div class="pm-media">' + productImg(p) + "</div>" +
+      '<div class="pm-media">' + productImg(p) +
+      "</div>" +
       '<div class="pm-body">' +
-        '<p class="pm-vendor">' + esc(v.name) + "</p>" +
-        "<h3>" + esc(p.name) + "</h3>" +
+        '<div class="pm-toprow"><p class="pm-vendor">' + esc(v.name) + "</p>" +
+        (p.gift ? '<div class="pm-giftrow">' +
+          (p.gift.badge || p.gift.image ? '<span class="gr-circle"><img class="gr-img" src="' + esc(p.gift.badge || p.gift.image) + '" alt="' + esc(p.gift.item) + '"></span>' : "") +
+          '<p class="gr-text"><span class="gr-title"><span class="gt-a">任選 ' + p.gift.qty + ' 瓶送</span><span class="gt-b">' + esc(p.gift.item) + '</span></span><span class="gr-sub">波頓皮斯可三款可混搭，每 ' + p.gift.qty + " 瓶送 1 個</span></p></div>" : "") +
+        "</div>" +
+        '<h3 class="pm-name"><span class="pn-brand">' + esc(splitName(p.name)[0]) + "</span>" +
+          (splitName(p.name)[1] ? '<span class="pn-variant">' + esc(splitName(p.name)[1]) + "</span>" : "") + "</h3>" +
+        (p.tagline ? '<p class="p-tagline">' + esc(p.tagline.replace(/^（|）$/g, "")) + "</p>" : "") +
         '<p class="pm-en">' + esc(p.nameEn) + "</p>" +
         (specs ? '<dl class="specs">' + specs + "</dl>" : "") +
         (p.desc ? '<p class="pm-desc">' + esc(p.desc) + "</p>" : "") +
         ((notes || p.flavor) ? '<div class="flavor"><p class="flavor-title">風味</p>' + (p.flavor ? '<p class="flavor-text">' + esc(p.flavor) + "</p>" : "") + (notes ? '<div class="notes">' + notes + "</div>" : "") + "</div>" : "") +
-        '<div class="pm-buy"><div class="pm-price">' + (p.price > p.expoPrice ? '<span class="price-label">酒展價</span>' : "") + priceHtml(p) + "</div>" +
+        '<div class="pm-buy"><div class="pm-price">' + (p.price > p.expoPrice ? '<span class="price-label">酒展價</span>' : "") + priceHtml(p, false, true) + "</div>" +
         '<div class="pm-actions">' +
           '<div class="stepper"><button type="button" data-q="-1" aria-label="減少" disabled>−</button><output>1</output><button type="button" data-q="1" aria-label="增加">+</button></div>' +
           '<button class="btn btn-primary" type="button" data-add>加入詢價單</button>' +
@@ -260,7 +333,7 @@
       cart[p.id] = Math.min(99, (cart[p.id] || 0) + qty);
       saveCart();
       if (!inline) closeOverlay("product");
-      if (currentVendor) renderVendor(currentVendor);
+      if (currentVendor) { renderVendor(currentVendor); fitOneLine($("#view-vendor")); }
       toast("已加入詢價單：" + p.name + " × " + qty);
     });
   }
@@ -309,8 +382,11 @@
     body.innerHTML =
       '<p class="cart-label">選擇的酒款與數量</p>' +
       '<ul class="cart-items">' + items + "</ul>" +
+      t.gifts.map(function (g) { return '<div class="cart-gift"><span>🎁 贈品：' + esc(g.item) + "</span><span>× " + g.count + "</span></div>"; }).join("") +
+      (t.discount ? '<div class="cart-discount"><span>組合優惠（加勒維多任選 2 瓶 NT$1,500）</span><span>−' + money(t.discount) + "</span></div>" : "") +
       '<div class="cart-subtotal"><span>共 ' + t.kinds + " 款 · " + t.bottles + ' 件</span><span>酒展價小計 <strong>' + money(t.sum) + "</strong></span></div>" +
       '<p class="cart-note">實際金額與運費，以專人回覆的報價為準。</p>' +
+      shipNoticeHtml("cart") +
       '<p class="cart-label">聯絡資料</p>' +
       '<form class="form-card" novalidate data-form>' +
         '<div class="field" data-f="name"><label for="f-name">姓名 <span class="req">*</span></label><input id="f-name" name="name" type="text" autocomplete="name" maxlength="40" value="' + esc(form.name) + '"><p class="field-err">請填寫姓名</p></div>' +
@@ -340,7 +416,7 @@
       $("[data-remove]", li).addEventListener("click", function () {
         delete cart[id];
         saveCart(); keepScroll(renderCart);
-        if (currentVendor) renderVendor(currentVendor);
+        if (currentVendor) { renderVendor(currentVendor); fitOneLine($("#view-vendor")); }
       });
     });
 
@@ -407,6 +483,8 @@
         return { id: id, vendor: (vendorById[p.vendor] || {}).name || "", name: p.name, nameEn: p.nameEn, qty: cart[id], price: p.price, expoPrice: p.expoPrice };
       }),
       total: t.sum,
+      discount: t.discount,
+      gifts: t.gifts.map(function (g) { return g.item + ' ×' + g.count; }).join('、'),
       page: location.href,
       ua: navigator.userAgent
     };
@@ -420,7 +498,7 @@
       saveCart();
       form.note = "";
       showDone(res.id, res.demo);
-      if (currentVendor) renderVendor(currentVendor);
+      if (currentVendor) { renderVendor(currentVendor); fitOneLine($("#view-vendor")); }
     }).catch(function () {
       sending = false;
       keepScroll(renderCart);
@@ -484,9 +562,15 @@
       if (from !== currentVendor) { $$(".rv", $("#view-vendor")).forEach(function (el) { el.classList.toggle("rv", false); el.classList.toggle("is-in", false); }); }
       setTimeout(reveal, 0);
       home.hidden = true; vendor.hidden = false;
+      fitOneLine($("#view-vendor"));
       var pName = currentProduct ? productById[currentProduct].name + "｜" : "";
       document.title = pName + vendorById[currentVendor].name + "｜" + C.brand + " " + C.title;
-      if (from !== currentVendor) {
+      if (currentProduct) {
+        setTimeout(function () {
+          var gd = $("[data-product-grid]");
+          window.scrollTo(0, Math.max(0, gd.getBoundingClientRect().top + window.pageYOffset - 76));
+        }, 0);
+      } else if (from !== currentVendor) {
         window.scrollTo(0, 0);
       } else {
         var g = $("[data-product-grid]");
@@ -569,6 +653,7 @@
   $$("[data-service-hours]").forEach(function (el) { el.textContent = C.serviceHours || ""; });
   renderVendors();
   renderHeroVendors();
+  var hs = $("[data-ship-hero]"); if (hs) hs.innerHTML = shipNoticeHtml("hero");
   updateBadges(false);
   route();
   reveal();

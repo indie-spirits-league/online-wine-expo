@@ -13,7 +13,7 @@ var NOTIFY_EMAIL = '';
 var ORDER_SHEET = '詢價單';
 var ITEM_SHEET = '詢價明細';
 
-var ORDER_HEADERS = ['單號', '時間', '處理狀態', '姓名', '電話', 'LINE 名稱', '收件地址', '酒展買過', '品項摘要', '總件數', '酒展價小計', '其他需求', '負責人', '內部備註'];
+var ORDER_HEADERS = ['單號', '時間', '處理狀態', '姓名', '電話', 'LINE 名稱', '收件地址', '酒展買過', '品項摘要', '總件數', '組合優惠', '酒展價小計', '其他需求', '負責人', '內部備註'];
 var ITEM_HEADERS = ['單號', '時間', '廠商', '品名', '英文品名', '數量', '原價', '酒展價', '小計'];
 
 /** 第一次使用：手動執行一次，建立分頁與標題列 */
@@ -71,20 +71,23 @@ function doPost(e) {
     var now = new Date();
     var id = 'CNY' + ('000' + orders.getLastRow()).slice(-4); // CNY0001、CNY0002…
     var total = items.reduce(function (s, it) { return s + it.sub; }, 0);
+    var gross = total;
+    var discount = Math.max(0, Math.min(gross, Math.round(Number(d.discount) || 0)));
+    total = gross - discount;
     var count = items.reduce(function (s, it) { return s + it.qty; }, 0);
     var summary = items.map(function (it) { return it.name + ' ×' + it.qty; }).join('\n');
 
     var row = {
       address: clean_(d.address, 120),
-      line: clean_(d.line, 40), note: clean_(d.note, 500), attended: d.attended ? '是' : '否'
+      line: clean_(d.line, 40), note: (clean_(d.gifts, 120) ? '【贈品】' + clean_(d.gifts, 120) + '\n' : '') + clean_(d.note, 500), attended: d.attended ? '是' : '否'
     };
 
-    orders.appendRow([id, now, '待處理', name, "'" + phone, row.line, row.address, row.attended, summary, count, total, row.note, '', '']);
+    orders.appendRow([id, now, '待處理', name, "'" + phone, row.line, row.address, row.attended, summary, count, discount, total, row.note, '', '']);
     detail.getRange(detail.getLastRow() + 1, 1, items.length, ITEM_HEADERS.length).setValues(items.map(function (it) {
       return [id, now, it.vendor, it.name, it.nameEn, it.qty, it.price, it.expoPrice, it.sub];
     }));
 
-    notify_(id, now, name, phone, row, items, count, total, ss.getUrl());
+    notify_(id, now, name, phone, row, items, count, total, ss.getUrl(), discount);
     return json_({ ok: true, id: id });
   } catch (err) {
     console.error(err);
@@ -94,7 +97,7 @@ function doPost(e) {
   }
 }
 
-function notify_(id, now, name, phone, row, items, count, total, sheetUrl) {
+function notify_(id, now, name, phone, row, items, count, total, sheetUrl, discount) {
   var to = NOTIFY_EMAIL || Session.getEffectiveUser().getEmail();
   if (!to) return;
   var money = function (n) { return 'NT$' + Number(n).toLocaleString('en-US'); };
@@ -115,6 +118,7 @@ function notify_(id, now, name, phone, row, items, count, total, sheetUrl) {
     '<table style="border-collapse:collapse;width:100%;max-width:560px"><tr style="background:#F3ECE1">' +
     '<th style="padding:6px 8px;text-align:left">廠商</th><th style="padding:6px 8px;text-align:left">品名</th><th style="padding:6px 8px">數量</th><th style="padding:6px 8px;text-align:right">酒展價小計</th></tr>' +
     rows + '</table>' +
+    (discount ? '<p style="margin:12px 0 0">組合優惠：−' + money(discount) + '</p>' : '') +
     '<p style="margin:12px 0"><b>共 ' + count + ' 件，酒展價小計 ' + money(total) + '</b></p>' +
     '<p><a href="' + sheetUrl + '">打開詢價單試算表</a></p></div>';
   MailApp.sendEmail({ to: to, subject: '【線上酒展】新詢價單 ' + id + '｜' + name, htmlBody: html, name: '小酒商聯盟 線上酒展' });
