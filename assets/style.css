@@ -1072,3 +1072,13 @@ main#app::before { display: none; }
 .hero .eyebrow { font-size: 15px; }
 @media (min-width: 768px) { .logo-text { font-size: 24px; } .hero .eyebrow { font-size: 17px; } }
 @media (max-width: 767px) { .hero .eyebrow { letter-spacing: .14em; } }
+/* 說明文字：依語意斷行 */
+.hero-lead .ll { display: inline-block; white-space: nowrap; }
+.hero-lead { max-width: none; text-wrap: balance; }
+@media (max-width: 767px) { .hero-lead .ll { display: block; } .hero-lead br { display: none; } }
+/* 手機：說明文字跟電腦一樣兩行，字自動縮到剛好放得下 */
+@media (max-width: 767px) {
+  .hero-lead .ll { display: inline; }
+  .hero-lead br { display: inline; }
+  .hero-lead { white-space: nowrap; font-size: min(17px, calc((100vw - 64px) / 23.2)); line-height: 1.9; letter-spacing: 0; }
+}
