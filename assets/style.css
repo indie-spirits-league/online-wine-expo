@@ -1422,3 +1422,139 @@ main#app::before { display: none; }
 .pm-toprow .gr-circle img.gr-img {
   width: 100%; height: 100%; margin: 0; object-fit: cover; object-position: 50% 62%; filter: none; background: #fff;
 }
+/* 縮圖：原價劃掉＋展價 */
+.sc-tprice { display: flex; align-items: baseline; gap: 6px; white-space: nowrap; }
+.sc-tprice .st-old { font-size: 11px; font-weight: 400; color: var(--muted); text-decoration: line-through; }
+
+/* 主視覺流程小卡：金色線條 icon */
+.steps .st-ico { width: 30px; height: 30px; color: var(--gold-light); margin-bottom: 6px; }
+.hero .steps li { padding-top: 14px; }
+.hero .steps span { font-size: 13px; letter-spacing: .1em; opacity: .85; }
+@media (min-width: 768px) { .steps .st-ico { width: 34px; height: 34px; } }
+
+/* 流程小卡：數字在上、icon 在中、文字在下 */
+.steps .st-ico { margin: 4px 0 6px; }
+
+/* 流程小卡：數字放大 */
+.hero .steps span { font-size: 22px; line-height: 1.1; letter-spacing: .06em; opacity: 1; }
+@media (min-width: 768px) { .hero .steps span { font-size: 24px; } }
+
+/* ---------- 一次看所有酒款 ---------- */
+.all-link {
+  display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; padding: 10px 22px; border-radius: 999px;
+  background: linear-gradient(180deg, #A32C28, #8F211F); color: #FFF4DC; font-weight: 700; font-size: 15px; letter-spacing: .06em;
+  text-decoration: none; border: 1px solid #E2B866; box-shadow: 0 8px 18px -10px rgba(90,20,15,.7); transition: transform .2s;
+}
+.all-link:hover { transform: translateY(-2px); }
+.all-head { display: block; }
+.all-group + .all-group { margin-top: 44px; }
+.all-vendor {
+  display: flex; align-items: center; gap: 14px; margin-bottom: 16px; padding-bottom: 12px;
+  border-bottom: 1px solid rgba(212,162,76,.5); color: inherit; text-decoration: none;
+}
+.all-vendor .vendor-logo { width: 52px; height: 52px; flex: none; }
+.av-text { display: flex; flex-direction: column; min-width: 0; }
+.av-name { font-family: var(--serif); font-size: 20px; font-weight: 700; color: var(--ink, #2b1a14); }
+.av-count { font-size: 13px; color: var(--muted); }
+.av-more { margin-left: auto; font-size: 14px; color: var(--red); white-space: nowrap; }
+.all-empty { color: var(--muted); text-align: center; }
+@media (max-width: 767px) {
+  .all-vendor .vendor-logo { width: 44px; height: 44px; }
+  .av-name { font-size: 17px; }
+  .av-more { font-size: 13px; }
+}
+
+/* ---------- 廠商頁介紹：重新排列 ---------- */
+.vendor-hero-inner { gap: 14px; }
+.vendor-hero-inner .vh-text { gap: 0; }
+.vendor-hero-inner h1 { line-height: 1.25; }
+.vendor-hero-inner .vendor-en { margin: 6px 0 0; font-size: 14px; letter-spacing: .08em; }
+.vh-rule { display: flex; align-items: center; gap: 10px; margin: 16px auto 14px; }
+.vh-rule i { display: block; width: 46px; height: 1px; background: linear-gradient(90deg, transparent, #E2B866); }
+.vh-rule i:last-child { transform: scaleX(-1); }
+.vh-rule b { display: block; width: 7px; height: 7px; background: #E2B866; transform: rotate(45deg); }
+.vendor-hero-inner p.vh-intro {
+  margin: 0 auto; max-width: 27em; font-size: 16px; line-height: 1.9; letter-spacing: .03em;
+  text-wrap: balance;
+}
+.vendor-hero-inner p.vh-meta { display: flex; justify-content: center; gap: 8px; margin: 16px 0 0; }
+.vh-meta span {
+  font-size: 13px; letter-spacing: .08em; padding: 3px 14px; border-radius: 999px;
+  border: 1px solid rgba(226,184,102,.7); color: #F6DA9C; background: rgba(90,10,10,.35);
+}
+@media (min-width: 768px) {
+  .vendor-hero-inner p.vh-intro { font-size: 17px; }
+  .vh-rule i { width: 70px; }
+}
+@media (max-width: 767px) {
+  .vendor-hero-inner p.vh-intro { font-size: 15px; line-height: 1.85; }
+  .vh-rule { margin: 12px auto 10px; }
+}
+/* 「一次看所有酒款」放在酒商卡片下方 */
+.all-link-row { display: flex; justify-content: center; margin-top: 36px; }
+.all-link-row .all-link { margin-top: 0; padding: 12px 30px; font-size: 16px; }
+
+/* ---------- 浮動「回上一頁」 ---------- */
+.float-back {
+  position: fixed; z-index: 60; left: 14px; top: calc(var(--topbar-h, 64px) + 12px);
+  display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px 8px 13px; border-radius: 999px;
+  font: inherit; font-size: 14px; font-weight: 700; letter-spacing: .04em; cursor: pointer;
+  color: #FFF4DC; background: rgba(143,33,31,.94); border: 1px solid #E2B866;
+  box-shadow: 0 8px 18px -8px rgba(60,8,6,.6); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+  opacity: 0; transform: translateY(-8px); transition: opacity .2s, transform .2s;
+}
+.float-back.is-on { opacity: 1; transform: none; }
+.float-back:hover { background: #8F211F; }
+@media (min-width: 1024px) { .float-back { left: max(20px, calc((100vw - 1200px) / 2)); } }
+/* 浮動返回：半透明白色紙條＋紅字 */
+.float-back {
+  left: 0; padding: 8px 22px 8px 16px; border-radius: 0 4px 4px 0;
+  color: #8F211F; background: rgba(255,252,246,.86); border: 0;
+  border-top: 1px solid rgba(143,33,31,.18); border-bottom: 1px solid rgba(143,33,31,.18);
+  box-shadow: 0 6px 14px -6px rgba(60,8,6,.35);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 8px) 50%, 100% 100%, 0 100%);
+}
+.float-back:hover { background: rgba(255,252,246,.97); }
+@media (min-width: 1024px) { .float-back { left: 0; } }
+.float-back {
+  clip-path: none; border-left: 4px solid #8F211F; border-radius: 0 6px 6px 0;
+  box-shadow: 0 6px 16px -4px rgba(60,8,6,.28), 0 0 0 1px rgba(143,33,31,.08);
+}
+/* 浮動返回：橫跨整個頁面的半透明白色紙條 */
+.float-back {
+  left: 0; right: 0; top: var(--topbar-h, 64px); width: 100%; justify-content: flex-start;
+  padding: 10px max(20px, calc((100vw - 1200px) / 2 + 24px)); border-radius: 0;
+  border: 0; border-bottom: 1px solid rgba(143,33,31,.15);
+  background: rgba(255,252,246,.88); box-shadow: 0 6px 14px -8px rgba(60,8,6,.3);
+}
+@media (min-width: 1024px) { .float-back { left: 0; } }
+/* 頁尾說明：依語意斷行，客服時間獨立一行 */
+.footer-note { line-height: 1.8; }
+.footer-note .fn-line { display: inline-block; }
+.footer-note.fn-hours { margin-top: -4px; letter-spacing: .04em; color: rgba(247,238,223,.85); }
+/* 所有酒款頁：酒商 logo 放大、加金色外圈 */
+.all-vendor { gap: 16px; padding-bottom: 14px; }
+.all-vendor .vendor-logo {
+  width: 84px; height: 84px; background: #fff;
+  box-shadow: 0 0 0 3px #fff, 0 0 0 5px rgba(212,162,76,.75), 0 8px 18px -6px rgba(90,20,15,.45);
+}
+.av-name { font-size: 22px; }
+@media (max-width: 767px) {
+  .all-vendor { gap: 14px; }
+  .all-vendor .vendor-logo { width: 68px; height: 68px; }
+  .av-name { font-size: 18px; }
+}
+.all-vendor .vendor-logo { box-shadow: 0 6px 16px -6px rgba(90,20,15,.35); border: 0; }
+/* 首頁酒商卡片：文字整理 */
+.vendor-card h3 { line-height: 1.3; }
+.vendor-card .vendor-en { margin: 4px 0 0; letter-spacing: .06em; }
+.vc-rule { margin: 14px auto 12px; }
+.vc-rule i { width: 38px; }
+.vendor-card .vendor-intro {
+  margin: 0 0 18px; line-height: 1.85; letter-spacing: .02em; text-wrap: balance; max-width: 22em;
+}
+.vendor-card .vendor-more { padding-top: 12px; }
+@media (min-width: 1024px) {
+  .vendor-card .vc-body { padding-left: 18px; padding-right: 18px; }
+  .vendor-card .vendor-intro { font-size: 14px; line-height: 1.8; }
+}

@@ -183,6 +183,7 @@
         vcTop(v, motifs) + '<div class="vc-body">' +
         "<h3>" + esc(v.name) + "</h3>" +
         '<p class="vendor-en">' + esc(v.nameEn) + "</p>" +
+        '<span class="vh-rule vc-rule" aria-hidden="true"><i></i><b></b><i></i></span>' +
         '<p class="vendor-intro">' + esc(v.intro) + "</p>" +
         '<div class="vendor-more"><span>' + count + " 款酒品</span><span>查看酒款 →</span></div>" +
         "</div></a>";
@@ -190,6 +191,7 @@
   }
 
   // ---------- 廠商頁：酒品列表 ----------
+  function fromAll() { return /[?&]from=all/.test(location.hash); }
   function splitName(n) {
     var i = n.indexOf("・");
     return i > 0 ? [n.slice(0, i), n.slice(i + 1)] : [n, ""];
@@ -207,23 +209,7 @@
     });
   }
   window.addEventListener("resize", function () { fitOneLine(document); });
-  function renderVendor(id) {
-    var v = vendorById[id];
-    $("[data-vendor-head]").innerHTML = vendorLogo(v) +
-      "<div><h1>" + esc(v.name) + '</h1><p class="vendor-en">' + esc(v.nameEn) + "</p><p>" + esc(v.intro) + "</p></div>";
-
-    var list = PRODUCTS.filter(function (p) { return p.vendor === id; });
-    var promoBox = $("[data-vendor-promos]");
-    if (promoBox) promoBox.innerHTML = (v.promos || []).map(function (t) {
-      return '<div class="vendor-promo"><img class="vp-orn" src="images/ornaments/medallion.png" alt=""><span class="vp-tag">好禮</span><p>' + esc(t) + "</p></div>";
-    }).join("");
-    var grid = $("[data-product-grid]");
-    var detail = currentProduct && productById[currentProduct] && productById[currentProduct].vendor === id;
-    grid.className = detail ? "product-detail" : "product-grid";
-    if (!list.length) {
-      grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:var(--muted)">酒款即將上架，敬請期待。</p>';
-    } else if (!detail) {
-      grid.innerHTML = list.map(function (p) {
+  function productCardHtml(p) {
         var inCart = cart[p.id] ? '<span class="in-cart-dot">已加入 ' + cart[p.id] + "</span>" : "";
         return '<button class="product-card" type="button" data-product="' + esc(p.id) + '">' +
           '<div class="product-img">' + productImg(p) + '<span class="product-tag">' + esc(p.type) + "</span>" + inCart +
@@ -237,7 +223,41 @@
           '<p class="product-en">' + esc(p.nameEn) + "</p>" +
           '<div class="price-row">' + priceHtml(p, true) + "</div></div>" +
           "</button>";
-      }).join("");
+  }
+  var onAll = false;
+  function renderAll() {
+    $("[data-all-sub]").textContent = "共 " + VENDORS.length + " 家酒商・" + PRODUCTS.length + " 款酒品，點選酒款看完整介紹";
+    $("[data-all-list]").innerHTML = VENDORS.map(function (v) {
+      var list = PRODUCTS.filter(function (p) { return p.vendor === v.id; });
+      return '<div class="all-group">' +
+        '<a class="all-vendor" href="#/v/' + esc(v.id) + '">' + vendorLogo(v) +
+          '<span class="av-text"><span class="av-name">' + esc(v.name) + '</span><span class="av-count">' + list.length + " 款酒品</span></span>" +
+          '<span class="av-more">查看酒商 →</span></a>' +
+        (list.length ? '<div class="product-grid">' + list.map(productCardHtml).join("") + "</div>"
+          : '<p class="all-empty">酒款即將上架，敬請期待。</p>') +
+        "</div>";
+    }).join("");
+  }
+  function renderVendor(id) {
+    var v = vendorById[id];
+    var list = PRODUCTS.filter(function (p) { return p.vendor === id; });
+    $("[data-vendor-head]").innerHTML = vendorLogo(v) +
+      '<div class="vh-text"><h1>' + esc(v.name) + '</h1><p class="vendor-en">' + esc(v.nameEn) + "</p>" +
+      '<span class="vh-rule" aria-hidden="true"><i></i><b></b><i></i></span>' +
+      '<p class="vh-intro">' + esc(v.intro) + "</p>" +
+      '<p class="vh-meta"><span>' + list.length + " 款酒品</span><span>酒展優惠價</span></p></div>";
+
+    var promoBox = $("[data-vendor-promos]");
+    if (promoBox) promoBox.innerHTML = (v.promos || []).map(function (t) {
+      return '<div class="vendor-promo"><img class="vp-orn" src="images/ornaments/medallion.png" alt=""><span class="vp-tag">好禮</span><p>' + esc(t) + "</p></div>";
+    }).join("");
+    var grid = $("[data-product-grid]");
+    var detail = currentProduct && productById[currentProduct] && productById[currentProduct].vendor === id;
+    grid.className = detail ? "product-detail" : "product-grid";
+    if (!list.length) {
+      grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:var(--muted)">酒款即將上架，敬請期待。</p>';
+    } else if (!detail) {
+      grid.innerHTML = list.map(productCardHtml).join("");
     } else {
       selected[id] = currentProduct;
       var thumbs = list.map(function (p) {
@@ -246,10 +266,10 @@
         return '<button class="sc-thumb' + on + '" type="button" data-sc="' + esc(p.id) + '" aria-label="' + esc(p.name) + '">' +
           '<span class="sc-timg">' + productImg(p, "") + inCart + "</span>" +
           '<span class="sc-tname"><span class="st-b">' + esc(splitName(p.name)[0]) + '</span><span class="st-v">' + (splitName(p.name)[1] ? esc(splitName(p.name)[1]) : "&nbsp;") + "</span></span>" +
-          '<span class="sc-tprice">' + money(p.expoPrice) + "</span>" +
+          '<span class="sc-tprice">' + (p.price && p.price > p.expoPrice ? '<s class="st-old">' + money(p.price) + "</s>" : "") + "<span>" + money(p.expoPrice) + "</span></span>" +
           "</button>";
       }).join("");
-      grid.innerHTML = '<a class="sc-back" href="#/v/' + esc(id) + '">← 返回所有酒款</a>' +
+      grid.innerHTML = (fromAll() ? '<a class="sc-back" href="#/all">← 返回所有酒款</a>' : '<a class="sc-back" href="#/v/' + esc(id) + '">← 返回所有酒款</a>') +
         '<div class="showcase"><div class="sc-main" data-sc-main></div>' +
         '<div class="sc-strip"><p class="sc-count">共 ' + list.length + ' 款・點選切換</p><div class="sc-thumbs">' + thumbs + "</div></div></div>";
       buildProduct(productById[selected[id]], $("[data-sc-main]"), true);
@@ -267,7 +287,7 @@
     var card = e.target.closest("[data-product]");
     if (card) {
       var pp = productById[card.getAttribute("data-product")];
-      if (pp) location.hash = "#/v/" + pp.vendor + "/p/" + pp.id;
+      if (pp) location.hash = "#/v/" + pp.vendor + "/p/" + pp.id + (onAll ? "?from=all" : "");
     }
   });
 
@@ -277,7 +297,7 @@
     if (!t || !currentVendor) return;
     selected[currentVendor] = t.getAttribute("data-sc");
     currentProduct = selected[currentVendor];
-    if (history.replaceState) history.replaceState(null, "", "#/v/" + currentVendor + "/p/" + currentProduct);
+    if (history.replaceState) history.replaceState(null, "", "#/v/" + currentVendor + "/p/" + currentProduct + (fromAll() ? "?from=all" : ""));
     $$(".sc-thumb").forEach(function (b) { b.classList.toggle("is-on", b === t); });
     var main = $("[data-sc-main]");
     buildProduct(productById[selected[currentVendor]], main, true);
@@ -334,6 +354,7 @@
       saveCart();
       if (!inline) closeOverlay("product");
       if (currentVendor) { renderVendor(currentVendor); fitOneLine($("#view-vendor")); }
+      if (onAll) { renderAll(); fitOneLine($("#view-all")); }
       toast("已加入詢價單：" + p.name + " × " + qty);
     });
   }
@@ -417,6 +438,7 @@
         delete cart[id];
         saveCart(); keepScroll(renderCart);
         if (currentVendor) { renderVendor(currentVendor); fitOneLine($("#view-vendor")); }
+      if (onAll) { renderAll(); fitOneLine($("#view-all")); }
       });
     });
 
@@ -499,6 +521,7 @@
       form.note = "";
       showDone(res.id, res.demo);
       if (currentVendor) { renderVendor(currentVendor); fitOneLine($("#view-vendor")); }
+      if (onAll) { renderAll(); fitOneLine($("#view-all")); }
     }).catch(function () {
       sending = false;
       keepScroll(renderCart);
@@ -549,11 +572,30 @@
   var scrollBtn = $("[data-scroll-vendors]");
   if (scrollBtn) scrollBtn.addEventListener("click", scrollToVendors);
 
-  var currentProduct = null;
+  var currentProduct = null, allScrollY = null, lastHash = location.hash;
   function route() {
     var m = location.hash.match(/^#\/v\/([\w-]+)(?:\/p\/([\w-]+))?/);
-    var home = $("#view-home"), vendor = $("#view-vendor");
+    var home = $("#view-home"), vendor = $("#view-vendor"), all = $("#view-all");
     closeOverlay("product");
+    var wasAll = onAll;
+    if (wasAll) allScrollY = window.pageYOffset;
+    onAll = /^#\/all/.test(location.hash);
+    all.hidden = !onAll;
+    if (onAll) {
+      currentVendor = null; currentProduct = null;
+      home.hidden = true; vendor.hidden = true;
+      renderAll();
+      fitOneLine(all);
+      setTimeout(reveal, 0);
+      document.title = "所有酒款｜" + C.brand + " " + C.title;
+      if (!wasAll) {
+        var backFromWine = allScrollY != null && /[?&]from=all/.test(lastHash);
+        var y = backFromWine ? allScrollY : 0;
+        setTimeout(function () { window.scrollTo(0, y); }, 0);
+      }
+      lastHash = location.hash;
+      return;
+    }
     if (m && vendorById[m[1]]) {
       var from = currentVendor, fromProduct = currentProduct;
       currentVendor = m[1];
@@ -582,10 +624,37 @@
       currentVendor = null; currentProduct = null;
       home.hidden = false; vendor.hidden = true;
       document.title = C.brand + "｜" + C.title;
-      if (wasVendor) setTimeout(function () { var el = $("#vendors"); window.scrollTo(0, el.getBoundingClientRect().top + window.pageYOffset - 72); }, 0);
+      if (wasVendor || wasAll) setTimeout(function () { var el = $("#vendors"); window.scrollTo(0, el.getBoundingClientRect().top + window.pageYOffset - 72); }, 0);
     }
   }
   window.addEventListener("hashchange", route);
+  window.addEventListener("hashchange", function () { lastHash = location.hash; });
+
+  // ---------- 浮動「回上一頁」：往下滑後出現 ----------
+  function backTarget() {
+    var m = location.hash.match(/^#\/v\/([\w-]+)(\/p\/)?/);
+    if (m && m[2]) return fromAll() ? { href: "#/all", label: "返回所有酒款" } : { href: "#/v/" + m[1], label: "返回所有酒款" };
+    if (m || /^#\/all/.test(location.hash)) return { href: "#/", label: "返回參展酒商" };
+    return null;
+  }
+  var fb = $("[data-float-back]");
+  function updateFloatBack() {
+    if (!fb) return;
+    var t = backTarget();
+    var show = !!t && window.pageYOffset > 260;
+    if (t) $("[data-float-back-label]").textContent = t.label;
+    if (show) { fb.hidden = false; requestAnimationFrame(function () { fb.classList.add("is-on"); }); }
+    else { fb.classList.remove("is-on"); fb.hidden = true; }
+  }
+  if (fb) {
+    fb.addEventListener("click", function () {
+      var t = backTarget();
+      if (t) location.hash = t.href;
+    });
+    window.addEventListener("scroll", updateFloatBack, { passive: true });
+    window.addEventListener("hashchange", function () { setTimeout(updateFloatBack, 50); });
+    updateFloatBack();
+  }
 
   // ---------- 年齡確認 ----------
   function ageGate() {

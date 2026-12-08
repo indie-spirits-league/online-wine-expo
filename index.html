@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/style.css?v=146">
+  <link rel="stylesheet" href="assets/style.css?v=164">
 </head>
 <body>
 
@@ -26,6 +26,8 @@
       </button>
     </div>
   </header>
+
+  <button class="float-back" type="button" data-float-back hidden><span aria-hidden="true">←</span><span data-float-back-label>上一頁</span></button>
 
   <main id="app">
     <!-- 首頁 -->
@@ -49,9 +51,9 @@
             <div data-ship-hero></div>
             <div class="hero-vendors" aria-label="參展酒商"><p class="hv-title">參展酒商</p><div class="hv-list" data-hero-vendors></div></div>
             <ol class="steps">
-              <li><span>01</span>挑選酒款</li>
-              <li><span>02</span>加入詢價單</li>
-              <li><span>03</span>專人聯繫報價</li>
+              <li><span>01</span><svg class="st-ico" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 3h5M14 3v6.2c0 1-.6 1.6-1.6 2.4C10.9 12.8 10 14.3 10 16.4V27a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V16.4c0-2.1-.9-3.6-2.4-4.8-1-.8-1.6-1.4-1.6-2.4V3"/><path d="M10 18h12M10 24h12"/></svg>挑選酒款</li>
+              <li><span>02</span><svg class="st-ico" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="5" width="18" height="24" rx="2.5"/><path d="M12 5V3.5h8V5"/><path d="M11 12h10M11 17h6"/><path d="M20 21.5v5M17.5 24h5"/></svg>加入詢價單</li>
+              <li><span>03</span><svg class="st-ico" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 5.5h5l2 5-3 2a14 14 0 0 0 9 9l2-3 5 2v5a2 2 0 0 1-2 2C14.3 27.5 4.5 17.7 4.5 7.5a2 2 0 0 1 2-2z"/><path d="M19 4.5a8.5 8.5 0 0 1 8.5 8.5M19 9a4 4 0 0 1 4 4"/></svg>專人聯繫報價</li>
             </ol>
           </div>
         </div>
@@ -65,7 +67,20 @@
           <p class="section-sub">點選酒商，查看完整酒款與酒展價格</p>
         </div>
         <div class="vendor-grid" data-vendor-grid></div>
+        <div class="all-link-row"><a class="all-link" href="#/all">一次看所有酒款 <span aria-hidden="true">→</span></a></div>
       </section>
+    </section>
+
+    <!-- 所有酒款 -->
+    <section id="view-all" hidden>
+      <div class="vendor-hero">
+        <div class="wrap">
+          <a class="back-link" href="#/">← 回到首頁</a>
+          <div class="vendor-hero-inner all-head"><div><h1>所有酒款</h1><p class="vendor-en">ALL WINES &amp; SPIRITS</p><p data-all-sub></p></div></div>
+        </div>
+        <svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 44 C 240 4 480 4 720 34 S 1200 70 1440 24 V80 H0 Z"/></svg>
+      </div>
+      <section class="section wrap" data-all-list></section>
     </section>
 
     <!-- 廠商頁 -->
@@ -90,7 +105,8 @@
     <div class="wrap">
       <div class="footer-orn" aria-hidden="true"><i class="fo-line"></i><i class="fo-dot"></i><img class="fo-m fo-s" src="images/ornaments/sparkle.png" alt=""><img class="fo-m fo-main" src="images/ornaments/medallion.png" alt=""><img class="fo-m fo-s" src="images/ornaments/sparkle.png" alt=""><i class="fo-dot"></i><i class="fo-line r"></i></div>
       <p class="warning">禁止酒駕　｜　飲酒過量，有害健康　｜　未滿十八歲禁止飲酒</p>
-      <p class="footer-note">本網站僅提供詢價，送出後由專人於客服時間（<span data-service-hours></span>）與您聯繫確認。</p>
+      <p class="footer-note"><span class="fn-line">本網站僅提供詢價，</span><span class="fn-line">送出後由專人與您聯繫確認。</span></p>
+      <p class="footer-note fn-hours">客服時間｜<span data-service-hours></span></p>
       <p class="footer-copy">© 2027 小酒商聯盟</p>
     </div>
   </footer>
@@ -203,7 +219,7 @@
 
   <div class="toast" data-toast role="status" aria-live="polite"></div>
 
-  <script src="assets/data.js?v=146"></script>
-  <script src="assets/app.js?v=146"></script>
+  <script src="assets/data.js?v=164"></script>
+  <script src="assets/app.js?v=164"></script>
 </body>
 </html>
