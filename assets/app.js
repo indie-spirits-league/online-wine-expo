@@ -48,7 +48,8 @@
     var deal = (p.deal && !noDeal) ? '<span class="price-deal">' + esc(p.deal.label) + "</span>" : "";
     if (p.gift && !noDeal && !noGift) deal += '<span class="gift-wrap"><span class="price-deal price-gift">' + esc(p.gift.label) + "</span>" +
       (p.gift.image ? '<img class="gift-img" src="' + esc(p.gift.image) + '" alt="' + esc(p.gift.item) + '" title="' + esc(p.gift.item) + '">' : "") + "</span>";
-    return old + '<span class="price-new">' + money(p.expoPrice) + "</span>" + deal;
+    var tag = old ? '<span class="price-tag">展場價</span>' : "";
+    return old + '<span class="price-new">' + money(p.expoPrice) + "</span>" + tag + deal;
   }
 
   // ---------- 詢價單資料 ----------
@@ -333,7 +334,7 @@
         (specs ? '<dl class="specs">' + specs + "</dl>" : "") +
         (p.desc ? '<p class="pm-desc">' + esc(p.desc) + "</p>" : "") +
         ((notes || p.flavor) ? '<div class="flavor"><p class="flavor-title">風味</p>' + (p.flavor ? '<p class="flavor-text">' + esc(p.flavor) + "</p>" : "") + (notes ? '<div class="notes">' + notes + "</div>" : "") + "</div>" : "") +
-        '<div class="pm-buy"><div class="pm-price">' + (p.price > p.expoPrice ? '<span class="price-label">酒展價</span>' : "") + priceHtml(p, false, true) + "</div>" +
+        '<div class="pm-buy"><div class="pm-price">' + priceHtml(p, false, true) + "</div>" +
         '<div class="pm-actions">' +
           '<div class="stepper"><button type="button" data-q="-1" aria-label="減少" disabled>−</button><output>1</output><button type="button" data-q="1" aria-label="增加">+</button></div>' +
           '<button class="btn btn-primary" type="button" data-add>加入詢價單</button>' +
