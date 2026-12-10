@@ -56,7 +56,7 @@ window.EXPO_VENDORS = [
     name: "台樹股份有限公司",
     nameEn: "TAIRUS Corporation",
     logo: "images/vendors/v4.png",
-    intro: "1993 年創立，深耕俄羅斯貿易三十多年，引進道地俄羅斯伏特加與西伯利亞天然特色食品。"
+    intro: "台樹股份有限公司創立於 1993 年，深耕俄羅斯進口貿易，專營優質伏特加及特色食品，致力於將俄羅斯經典酒品與飲食文化引進台灣。"
   }
 ];
 
@@ -103,15 +103,15 @@ window.EXPO_PRODUCTS = [
   { id: "p15", vendor: "v3", name: "金門 高粱 58度", nameEn: "Kinmen Kaoliang 58%", type: "高粱酒", origin: "台灣 金門", volume: "600ml", abv: "58%", price: 780, expoPrice: 650, image: "images/products/p15.jpg",
     desc: "香氣純正、入喉暢快，過年團圓桌上的經典。", notes: ["高粱", "穀物"] },
 
-  // ── 麥田精釀 ──
-  { id: "p16", vendor: "v4", name: "春日 小麥啤酒（6入）", nameEn: "Spring Day Wheat Beer ×6", type: "精釀啤酒", origin: "台灣 宜蘭", volume: "330ml × 6", abv: "5%", price: 780, expoPrice: 620, image: "images/products/p16.jpg",
-    desc: "香蕉與丁香香氣，口感綿密，冰涼暢飲最對味。", notes: ["香蕉", "丁香"] },
-  { id: "p17", vendor: "v4", name: "金橘 IPA（6入）", nameEn: "Kumquat IPA ×6", type: "精釀啤酒", origin: "台灣 宜蘭", volume: "330ml × 6", abv: "6.2%", price: 900, expoPrice: 720, image: "images/products/p17.jpg",
-    desc: "加入宜蘭金棗，柑橘香氣與啤酒花苦韻平衡，年節限定風味。", notes: ["金棗", "柑橘", "啤酒花"] },
-  { id: "p18", vendor: "v4", name: "黑糖 司陶特（6入）", nameEn: "Brown Sugar Stout ×6", type: "精釀啤酒", origin: "台灣 台中", volume: "330ml × 6", abv: "7%", price: 960, expoPrice: 780, image: "images/products/p18.jpg",
-    desc: "咖啡、黑巧克力與黑糖香，口感滑順，適合慢慢品嚐。", notes: ["咖啡", "黑巧克力", "黑糖"] },
-  { id: "p19", vendor: "v4", name: "蘋果西打 氣泡蘋果酒", nameEn: "Orchard Hard Cider", type: "蘋果酒", origin: "台灣 台中", volume: "500ml", abv: "4.5%", price: 380, expoPrice: 300, image: "images/products/p19.jpg",
-    desc: "新鮮蘋果發酵，酸甜清爽、氣泡細緻，低酒精度好入口。", notes: ["蘋果", "梨"] },
-  { id: "p20", vendor: "v4", name: "新春 綜合禮盒（12入）", nameEn: "New Year Gift Box ×12", type: "禮盒", origin: "台灣", volume: "330ml × 12", abv: "4.5–7%", price: 1880, expoPrice: 1480, image: "images/products/p20.jpg",
-    desc: "四種人氣酒款各三瓶，附新春禮盒包裝，拜年送禮最方便。", notes: ["綜合", "禮盒"] }
+  // ── 台樹股份有限公司（2026/12/10 廠商上架表）──
+  { id: "t01", vendor: "v4", name: "洋可夫經典伏特加", nameEn: "Yankov Classic Vodka", type: "伏特加", origin: "俄羅斯", volume: "700ml", abv: "40%", price: 1200, expoPrice: 1100, fit: "contain", image: "images/products/tairus-yankov-classic.jpg",
+    desc: "承襲俄羅斯十八世紀經典製酒配方，嚴選優質原料，結合傳統蒸餾與過濾工藝，融入雲杉及百里香的細緻氣息。酒體晶瑩透澈，入口純淨柔順，呈現俄羅斯伏特加的經典風格。", notes: ["純淨柔順", "草本清香", "清冽"] },
+  { id: "t02", vendor: "v4", name: "緋紅凱薩琳伏特加", nameEn: "Yankov Caesar's Ruby", type: "伏特加", origin: "俄羅斯", volume: "700ml", abv: "40%", price: 1980, expoPrice: 1800, fit: "contain", image: "images/products/tairus-yankov-caesars-ruby.jpg",
+    desc: "融合俄羅斯伏特加工藝與台灣特色茶文化，嚴選台東紅烏龍茶，以重焙茶葉直接浸泡於伏特加中，經反覆測試與靜置熟成，呈現迷人的琥珀色澤、濃郁焙茶香氣及細緻悠長的尾韻，展現台俄文化交融的獨特風味。", notes: ["紅烏龍茶香", "焙火香氣", "醇厚回甘"] },
+  { id: "t03", vendor: "v4", name: "老莫斯科伏特加", nameEn: "Staraya Moskva Vodka", type: "伏特加", origin: "俄羅斯", volume: "500ml", abv: "40%", price: 1000, expoPrice: 900, fit: "contain", image: "images/products/tairus-staraya-moskva.jpg",
+    desc: "以俄羅斯傳統伏特加文化為核心，呈現經典而純粹的烈酒風格。酒體清澈，口感俐落，展現不加過多修飾的伏特加特色，適合冰凍純飲、搭配俄式料理。", notes: ["經典純淨", "俐落", "醇厚"] },
+  { id: "t04", vendor: "v4", name: "冬季之路伏特加", nameEn: "Winter Road Vodka", type: "伏特加", origin: "俄羅斯", volume: "500ml", abv: "40%", price: 1000, expoPrice: 900, fit: "contain", image: "images/products/tairus-winter-road.jpg",
+    desc: "以俄羅斯北國冬季意象為靈感，展現傳統伏特加清澈純粹的特色。酒款風格簡潔，適合冰鎮後細細品味，感受俄羅斯獨特的飲酒文化，亦可搭配各式餐點或運用於調酒創作。", notes: ["清冽", "純粹", "清爽"] },
+  { id: "t05", vendor: "v4", name: "多戈祿基伏特加", nameEn: "Yuri Dolgoruki Vodka", type: "伏特加", origin: "俄羅斯", volume: "750ml", abv: "40%", price: 3800, expoPrice: 3500, fit: "contain", image: "images/products/tairus-yuri-dolgoruki.jpg",
+    desc: "多戈祿基伏特加為紀念 1997 年莫斯科建城 850 週年而推出，以莫斯科奠基者尤里・多戈祿基大公命名。融合俄羅斯傳統製酒工藝與典雅瓶身設計，承載深厚的歷史文化底蘊，兼具品飲、紀念與收藏價值。", notes: ["純淨", "細緻", "醇厚"] }
 ];

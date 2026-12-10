@@ -1558,3 +1558,52 @@ main#app::before { display: none; }
   .vendor-card .vc-body { padding-left: 18px; padding-right: 18px; }
   .vendor-card .vendor-intro { font-size: 14px; line-height: 1.8; }
 }
+/* 手機：兩句各佔一行，字級依最長那句自動縮放 */
+@media (max-width: 767px) {
+  .hero-lead .ll { display: block; }
+  .hero-lead { white-space: nowrap; font-size: min(18px, calc((100vw - 56px) / 14.4)); line-height: 1.85; }
+}
+
+/* ---------- 年齡確認後的過場動畫 ---------- */
+.overlay-age.age-leaving { animation: age-bg-out 1.3s cubic-bezier(.4,0,.2,1) forwards; pointer-events: none; }
+.overlay-age.age-leaving .age-box { animation: age-box-out .6s cubic-bezier(.4,0,.2,1) forwards; }
+@keyframes age-box-out {
+  0%   { opacity: 1; transform: none; filter: none; }
+  100% { opacity: 0; transform: translateY(-10px) scale(1.06); filter: blur(4px); }
+}
+@keyframes age-bg-out {
+  0%, 30% { opacity: 1; }
+  100%    { opacity: 0; }
+}
+/* 主視覺：背景由暗轉亮、輕微拉近；文字由上而下依序浮現 */
+.intro-play .hero { animation: intro-hero 2.2s cubic-bezier(.22,.61,.36,1) both; }
+@keyframes intro-hero {
+  0%   { filter: brightness(.55) saturate(.8); }
+  100% { filter: none; }
+}
+.intro-play .hero-text > * { animation: intro-rise 1.1s cubic-bezier(.22,.61,.36,1) both; }
+.intro-play .hero-text > :nth-child(1) { animation-delay: .45s; }
+.intro-play .hero-text > :nth-child(2) { animation-delay: .6s; }
+.intro-play .hero-text > :nth-child(3) { animation-delay: .8s; }
+.intro-play .hero-text > :nth-child(4) { animation-delay: .95s; }
+.intro-play .hero-text > :nth-child(5) { animation-delay: 1.05s; }
+.intro-play .hero-text > :nth-child(6) { animation-delay: 1.15s; }
+.intro-play .hero-text > :nth-child(7) { animation-delay: 1.3s; }
+@keyframes intro-rise {
+  0%   { opacity: 0; transform: translateY(18px); filter: blur(6px); }
+  100% { opacity: 1; transform: none; filter: none; }
+}
+.intro-play .topbar { animation: intro-fade .9s ease .3s both; }
+@keyframes intro-fade { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .intro-play .hero, .intro-play .hero-text > *, .intro-play .topbar { animation: none; }
+}
+/* 過場播完後，主視覺不再重播原本的淡入 */
+.intro-done .hero, .intro-done .hero-text > * { animation: none; }
+/* 白底單瓶照（如台樹）：詳細頁完整顯示整支酒瓶，不裁切 */
+.pm-media img.whole { object-fit: contain; background: #fff; }
+.pm-media:has(img.whole) { background: #fff; }
+/* 沒有贈品吊牌的酒款，商品名稱不用預留右側空間 */
+.pm-body:not(.has-gift) .pm-toprow,
+.pm-body:not(.has-gift) .pm-name,
+.pm-body:not(.has-gift) .pm-en { padding-right: 0; }

@@ -35,7 +35,7 @@
   function productImg(p, alt) {
     var ph = placeholder(p.type + " " + p.name);
     var src = p.image || ph;
-    var cls = /\.png$/i.test(src) ? ' class="cutout"' : "";
+    var cls = /\.png$/i.test(src) ? ' class="cutout"' : (p.fit === "contain" ? ' class="whole"' : "");
     return '<img' + cls + ' src="' + esc(src) + '" data-ph="' + ph + '" alt="' + esc(alt || p.name) + '" loading="lazy" onerror="this.onerror=null;this.src=this.dataset.ph">';
   }
   function vendorLogo(v) {
@@ -320,7 +320,7 @@
     body.innerHTML = '<div class="pm' + (inline ? " pm-inline" : "") + '">' +
       '<div class="pm-media">' + productImg(p) +
       "</div>" +
-      '<div class="pm-body">' +
+      '<div class="pm-body' + (p.gift ? " has-gift" : "") + '">' +
         '<div class="pm-toprow"><p class="pm-vendor">' + esc(v.name) + "</p>" +
         (p.gift ? '<div class="pm-giftrow">' +
           (p.gift.badge || p.gift.image ? '<span class="gr-circle"><img class="gr-img" src="' + esc(p.gift.badge || p.gift.image) + '" alt="' + esc(p.gift.item) + '"></span>' : "") +
@@ -662,7 +662,15 @@
     openOverlay("age");
     $("[data-age-yes]").addEventListener("click", function () {
       store.set("expo-age-ok", true);
-      closeOverlay("age");
+      var o = $('[data-overlay="age"]');
+      var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (calm || !o) { closeOverlay("age"); return; }
+      // 過場：確認卡片淡出放大 → 背景慢慢退去 → 主視覺依序浮現
+      o.classList.add("age-leaving");
+      document.body.classList.add("intro-play");
+      setTimeout(function () { closeOverlay("age"); o.classList.remove("age-leaving"); }, 1300);
+      // 動畫結束後關掉主視覺的進場動畫，避免原本的淡入又播一次
+      setTimeout(function () { document.body.classList.add("intro-done"); document.body.classList.remove("intro-play"); }, 2900);
     });
     $("[data-age-no]").addEventListener("click", function () { $("[data-age-msg]").hidden = false; });
   }
