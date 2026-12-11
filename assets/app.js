@@ -41,7 +41,7 @@
   function vendorLogo(v) {
     var initial = esc((v.name || "").charAt(0));
     if (!v.logo) return '<div class="vendor-logo">' + initial + "</div>";
-    return '<div class="vendor-logo"><img src="' + esc(v.logo) + '" alt="" loading="lazy" onerror="this.parentNode.textContent=\'' + initial + '\'"></div>';
+    return '<div class="vendor-logo"><img src="' + esc(v.logo) + '" alt="" decoding="async" onerror="this.parentNode.textContent=\'' + initial + '\'"></div>';
   }
   function priceHtml(p, noDeal, noGift) {
     var old = p.price && p.price > p.expoPrice ? '<span class="price-old">' + money(p.price) + "</span>" : "";
@@ -245,8 +245,7 @@
     $("[data-vendor-head]").innerHTML = vendorLogo(v) +
       '<div class="vh-text"><h1>' + esc(v.name) + '</h1><p class="vendor-en">' + esc(v.nameEn) + "</p>" +
       '<span class="vh-rule" aria-hidden="true"><i></i><b></b><i></i></span>' +
-      '<p class="vh-intro">' + esc(v.intro) + "</p>" +
-      '<p class="vh-meta"><span>' + list.length + " 款酒品</span><span>酒展優惠價</span></p></div>";
+      '<p class="vh-intro">' + esc(v.intro) + "</p></div>";
 
     var promoBox = $("[data-vendor-promos]");
     if (promoBox) promoBox.innerHTML = (v.promos || []).map(function (t) {
@@ -288,7 +287,7 @@
     var card = e.target.closest("[data-product]");
     if (card) {
       var pp = productById[card.getAttribute("data-product")];
-      if (pp) location.hash = "#/v/" + pp.vendor + "/p/" + pp.id + (onAll ? "?from=all" : "");
+      if (pp) go("#/v/" + pp.vendor + "/p/" + pp.id + (onAll ? "?from=all" : ""));
     }
   });
 
@@ -299,6 +298,7 @@
     selected[currentVendor] = t.getAttribute("data-sc");
     currentProduct = selected[currentVendor];
     if (history.replaceState) history.replaceState(null, "", "#/v/" + currentVendor + "/p/" + currentProduct + (fromAll() ? "?from=all" : ""));
+    if (typeof navStack !== "undefined") navStack[navStack.length - 1] = normHash(location.hash);
     $$(".sc-thumb").forEach(function (b) { b.classList.toggle("is-on", b === t); });
     var main = $("[data-sc-main]");
     buildProduct(productById[selected[currentVendor]], main, true);
@@ -575,6 +575,8 @@
 
   var currentProduct = null, allScrollY = null, lastHash = location.hash;
   function route() {
+    if (document.body.getAttribute("data-veil") === "1") document.body.removeAttribute("data-veil");
+    else document.body.classList.remove("veil-enter");
     var m = location.hash.match(/^#\/v\/([\w-]+)(?:\/p\/([\w-]+))?/);
     var home = $("#view-home"), vendor = $("#view-vendor"), all = $("#view-all");
     closeOverlay("product");
@@ -625,9 +627,30 @@
       currentVendor = null; currentProduct = null;
       home.hidden = false; vendor.hidden = true;
       document.title = C.brand + "｜" + C.title;
-      if (wasVendor || wasAll) setTimeout(function () { var el = $("#vendors"); window.scrollTo(0, el.getBoundingClientRect().top + window.pageYOffset - 72); }, 0);
+      // 從廠商頁或所有酒款頁回到首頁：直接回到最上方
+      if (wasVendor || wasAll) { window.scrollTo(0, 0); setTimeout(function () { window.scrollTo(0, 0); }, 0); }
     }
   }
+  // ---------- 站內返回：目標是上一頁時，用瀏覽器的「上一頁」，不再新增一筆紀錄 ----------
+  function normHash(h) { h = h || ""; return (h === "" || h === "#" || h === "#/") ? "#/" : h; }
+  var navStack = [normHash(location.hash)];
+  window.addEventListener("hashchange", function () {
+    var h = normHash(location.hash);
+    if (navStack.length > 1 && navStack[navStack.length - 2] === h) navStack.pop();
+    else if (navStack[navStack.length - 1] !== h) navStack.push(h);
+  });
+  function isBackTo(href) { return navStack.length > 1 && navStack[navStack.length - 2] === normHash(href); }
+  function go(href) { if (isBackTo(href)) history.back(); else location.hash = href; }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest('a[href^="#"]');
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    var href = a.getAttribute("href");
+    if (!isBackTo(href)) return;
+    if (veilEligible(href)) return; // 廠商連結交給過場動畫處理（動畫後再返回）
+    e.preventDefault();
+    history.back();
+  }, true);
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   window.addEventListener("hashchange", route);
   window.addEventListener("hashchange", function () { lastHash = location.hash; });
 
@@ -650,7 +673,7 @@
   if (fb) {
     fb.addEventListener("click", function () {
       var t = backTarget();
-      if (t) location.hash = t.href;
+      if (t) go(t.href);
     });
     window.addEventListener("scroll", updateFloatBack, { passive: true });
     window.addEventListener("hashchange", function () { setTimeout(updateFloatBack, 50); });
@@ -687,7 +710,7 @@
       revealIO.unobserve(e.target);
     });
   }, { rootMargin: "0px 0px -6% 0px", threshold: 0.12 }) : null;
-  var REVEAL_SEL = ".section-head, .vendor-card, .product-card, .product-row, .showcase, .vendor-nav, .vendor-hero-inner, .footer .wrap > *";
+  var REVEAL_SEL = ".section-head, .vendor-card, .product-card, .product-row, .showcase, .vendor-nav, .footer .wrap > *";
   function reveal() {
     if (!revealIO) return;
     $$(REVEAL_SEL).forEach(function (el) {
@@ -735,5 +758,162 @@
   updateBadges(false);
   route();
   reveal();
+  // ---------- 點進廠商的過場：logo 從點擊處滑到中央 → 再滑到廠商頁 logo 位置 ----------
+  var veil = document.createElement("div");
+  veil.className = "vveil";
+  veil.hidden = true;
+  veil.setAttribute("aria-hidden", "true");
+  document.body.appendChild(veil);
+  var veilBusy = false;
+  VENDORS.forEach(function (v) {
+    if (!v.logo) return;
+    var im = new Image();
+    im.src = v.logo;
+    if (im.decode) im.decode().catch(function () {});
+  });
+  function veilEligible(href) {
+    var m = (href || "").match(/^#\/v\/([\w-]+)$/);
+    if (!m || !vendorById[m[1]] || m[1] === currentVendor) return null;
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return null;
+    return m[1];
+  }
+  // 過場用的 logo 以向量圖繪製：圓形、金邊、裁切都畫在圖裡，iPhone 移動中也一定是圓的
+  // 版面：viewBox 132（圓本體直徑 120，外圈金色光暈 4，留邊 2）
+  var VEIL_R = 120 / 132;
+  function veilLogoSvg(v) {
+    var gold = (getComputedStyle(document.documentElement).getPropertyValue("--gold") || "#C9A04E").trim() || "#C9A04E";
+    var cid = "vvc" + Date.now();
+    var inner = v.logo
+      ? '<image href="' + esc(v.logo) + '" x="23.19" y="23.19" width="85.63" height="85.63" preserveAspectRatio="xMidYMid meet" clip-path="url(#' + cid + ')"/>'
+      : '<text x="66" y="78" text-anchor="middle" font-size="36" font-weight="900" fill="#9A2522">' + esc((v.name || "").charAt(0)) + "</text>";
+    return '<div class="vveil-logo"><svg viewBox="0 0 132 132" aria-hidden="true">' +
+      '<defs><clipPath id="' + cid + '"><circle cx="66" cy="66" r="58"/></clipPath></defs>' +
+      '<circle class="vl-ring" cx="66" cy="66" r="62" fill="none" stroke="rgba(226,184,102,.55)" stroke-width="4"/>' +
+      '<circle cx="66" cy="66" r="59" fill="#fff" stroke="' + gold + '" stroke-width="2"/>' + inner + "</svg></div>";
+  }
+  function centerShift(fromRect, toRect) {
+    return {
+      x: (fromRect.left + fromRect.width / 2) - (toRect.left + toRect.width / 2),
+      y: (fromRect.top + fromRect.height / 2) - (toRect.top + toRect.height / 2),
+      s: fromRect.width / toRect.width
+    };
+  }
+  // 事先算出「廠商頁 logo 會出現在哪裡」（回到頁面頂端時的畫面座標），讓 logo 一次就飛到正確位置
+  function estimateVendorLogo(id) {
+    var view = $("#view-vendor"), app = $("#app");
+    var wasHidden = view.hidden;
+    if (wasHidden) {
+      renderVendor(id);
+      document.body.classList.add("veil-measure");
+      view.style.visibility = "hidden";
+      view.hidden = false;
+    }
+    var lg = $(".vendor-hero-inner .vendor-logo"), vr = view.getBoundingClientRect(), lr = lg.getBoundingClientRect();
+    var est = {
+      x: (app.getBoundingClientRect().left) + (lr.left - vr.left) + lr.width / 2,
+      y: (app.getBoundingClientRect().top + window.pageYOffset) + (lr.top - vr.top) + lr.height / 2,
+      w: lr.width
+    };
+    if (wasHidden) {
+      view.hidden = true;
+      view.style.visibility = "";
+      document.body.classList.remove("veil-measure");
+    }
+    return est;
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest('a[href^="#/v/"]');
+    if (!a || e.defaultPrevented || veilBusy || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    var href = a.getAttribute("href");
+    var id = veilEligible(href);
+    if (!id) return;
+    e.preventDefault();
+    var v = vendorById[id];
+    var goingBack = isBackTo(href);
+    veilBusy = true;
+
+    var src = a.querySelector(".vendor-logo");
+    var srcRect = src && src.getBoundingClientRect();
+    var hasSrc = !!(srcRect && srcRect.width && srcRect.bottom > 0 && srcRect.top < window.innerHeight);
+    var est = estimateVendorLogo(id);
+
+    veil.innerHTML = veilLogoSvg(v);
+    veil.classList.remove("is-in", "is-fly");
+    veil.hidden = false;
+    var logo = $(".vveil .vveil-logo");
+    var wf = est.w / VEIL_R;                       // 飛行中 logo 的固定尺寸（圓本體＝廠商頁 logo）
+    logo.style.width = logo.style.height = wf + "px";
+    var start = hasSrc
+      ? { x: srcRect.left + srcRect.width / 2, y: srcRect.top + srcRect.height / 2, d: srcRect.width, o: 1 }
+      : { x: est.x, y: est.y, d: est.w * .7, o: 0 };
+    function place(x, y, d, o) {
+      logo.style.transform = "translate3d(" + (x - wf / 2).toFixed(2) + "px," + (y - wf / 2).toFixed(2) + "px,0) scale(" + (d / est.w).toFixed(4) + ")";
+      logo.style.opacity = o.toFixed(3);
+    }
+    place(start.x, start.y, start.d, start.o);
+    if (hasSrc) {
+      src.style.opacity = "0";
+      var rp = document.createElement("div");
+      rp.className = "vveil-ripple";
+      rp.style.left = start.x + "px";
+      rp.style.top = start.y + "px";
+      rp.style.width = rp.style.height = srcRect.width + "px";
+      rp.innerHTML = '<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="none" stroke="#F6DA9C" stroke-width="3"/></svg>';
+      veil.appendChild(rp);
+    }
+    requestAnimationFrame(function () { veil.classList.add("is-in"); });
+
+    // 在點擊當下就寫入瀏覽紀錄（手機瀏覽器會略過延遲才加入的紀錄，導致返回鍵失靈）
+    if (!goingBack && history.pushState) history.pushState(null, "", href);
+
+    var to = null, ROUTE_AT = 380, DUR = 1050, t0 = performance.now();
+    function routed() {
+      to = $(".vendor-hero-inner .vendor-logo");
+      if (to) to.style.opacity = "0";
+      logo.classList.add("is-landing");
+      veil.classList.add("is-fly");
+    }
+    setTimeout(function () {
+      if (src) src.style.opacity = "";
+      document.body.classList.add("veil-enter");
+      document.body.setAttribute("data-veil", "1");
+      if (goingBack) {
+        window.addEventListener("hashchange", function once() {
+          window.removeEventListener("hashchange", once);
+          routed();
+        });
+        history.back();
+      } else {
+        if (history.pushState) window.dispatchEvent(new HashChangeEvent("hashchange"));
+        else location.hash = href;
+        routed();
+      }
+    }, ROUTE_AT);
+
+    // 一段式飛行：從點擊處直接飛到廠商頁 logo 的位置；換頁後改用實際位置（每一格重新量）
+    function ease(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+    function step(now) {
+      var t = Math.min(1, (now - t0) / DUR), e = ease(t);
+      var tx = est.x, ty = est.y, td = est.w;
+      if (to && to.isConnected) {
+        var tr = to.getBoundingClientRect();
+        tx = tr.left + tr.width / 2; ty = tr.top + tr.height / 2; td = tr.width;
+      }
+      var op = start.o + (1 - start.o) * Math.min(1, t * 3);
+      place(start.x + (tx - start.x) * e, start.y + (ty - start.y) * e, start.d + (td - start.d) * e, op);
+      if (t < 1) requestAnimationFrame(step);
+      else finish();
+    }
+    requestAnimationFrame(step);
+    function finish() {
+      if (!to) routed();
+      if (to) to.style.opacity = "";
+      veil.hidden = true;
+      veil.classList.remove("is-in", "is-fly");
+      veil.innerHTML = "";
+      veilBusy = false;
+    }
+  });
+
   ageGate();
 })();

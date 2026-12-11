@@ -1619,3 +1619,147 @@ main#app::before { display: none; }
   .product-info .price-row .price-old { flex-basis: 100%; line-height: 1.3; }
   .product-info .price-tag { font-size: 10px; padding: 3px 6px; }
 }
+
+/* ---------- 點進廠商的過場幕布 ---------- */
+.vveil {
+  position: fixed; inset: 0; z-index: 95; display: grid; place-items: center;
+  background: radial-gradient(700px 500px at 50% 45%, #A32C28, #8F211F 55%, #6E1715);
+  opacity: 0; transition: opacity .45s cubic-bezier(.4,0,.2,1); pointer-events: none;
+}
+.vveil.is-in { opacity: 1; pointer-events: auto; }
+.vveil.is-out { opacity: 0; transition-duration: .6s; }
+.vveil-in { display: flex; flex-direction: column; align-items: center; gap: 16px;
+  opacity: 0; transform: scale(.9); filter: blur(4px);
+  transition: opacity .5s ease .1s, transform .7s cubic-bezier(.22,.61,.36,1) .1s, filter .5s ease .1s; }
+.vveil.is-in .vveil-in { opacity: 1; transform: none; filter: none; }
+.vveil.is-out .vveil-in { opacity: 0; transform: scale(1.06); filter: blur(3px); transition-delay: 0s; }
+.vveil .vendor-logo { width: 120px; height: 120px; background: #fff;
+  box-shadow: 0 0 0 4px rgba(226,184,102,.55), 0 14px 30px rgba(30,4,4,.45); }
+.vveil-name { margin: 0; font-family: var(--serif); font-size: 22px; font-weight: 700; letter-spacing: .1em; color: #F6DA9C; }
+@media (max-width: 767px) {
+  .vveil .vendor-logo { width: 100px; height: 100px; }
+  .vveil-name { font-size: 19px; }
+}
+/* logo 圖檔已裁成置中的正方形：所有圓框內一律置中 */
+.vendor-logo { display: grid; place-items: center; }
+.vendor-logo img { display: block; width: 84%; height: 84%; object-fit: contain; object-position: 50% 50%; margin: 0; }
+.vendor-logo img { width: 74%; height: 74%; }
+/* 廠商頁：logo 圓框不能套用文字區的直排設定，維持置中 */
+.vendor-hero-inner > .vendor-logo { display: grid; place-items: center; flex-direction: initial; justify-content: center; align-items: center; }
+
+/* ---------- 點進廠商：logo 從幕布飛到廠商頁，資料接著出現 ---------- */
+.vveil { background: none !important; opacity: 1 !important; transition: none; pointer-events: none; }
+.vveil::before {
+  content: ""; position: absolute; inset: 0;
+  background: radial-gradient(700px 500px at 50% 45%, #A32C28, #8F211F 55%, #6E1715);
+  opacity: 0; transition: opacity .45s cubic-bezier(.4,0,.2,1);
+}
+.vveil.is-in::before { opacity: 1; }
+.vveil.is-fly::before { opacity: 0; transition: opacity .7s cubic-bezier(.4,0,.2,1); }
+.vveil-in { position: relative; }
+.vveil .vendor-logo { position: relative; z-index: 1; transition: transform .72s cubic-bezier(.65,0,.35,1); will-change: transform; }
+.vveil.is-fly .vveil-name { opacity: 0; transform: translateY(6px); transition: opacity .25s ease, transform .25s ease; }
+.vveil.is-fly .vveil-in { opacity: 1 !important; transform: none !important; filter: none !important; }
+
+/* 廠商頁一般進場（直接打開或返回時） */
+.vendor-hero-inner > .vendor-logo { animation: vh-rise .7s cubic-bezier(.22,.61,.36,1) both; }
+.vh-text > * { animation: vh-rise .7s cubic-bezier(.22,.61,.36,1) both; }
+.vh-text > :nth-child(1) { animation-delay: .08s; }
+.vh-text > :nth-child(2) { animation-delay: .14s; }
+.vh-text > :nth-child(3) { animation-delay: .2s; }
+.vh-text > :nth-child(4) { animation-delay: .26s; }
+.vh-text > :nth-child(5) { animation-delay: .32s; }
+@keyframes vh-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+/* 從過場進來：logo 已經在位置上，不再做進場；名稱、介紹在 logo 落定後依序浮現 */
+.veil-enter .vendor-hero-inner > .vendor-logo { animation: none; }
+.veil-enter .vh-text > * { animation: vh-rise .7s cubic-bezier(.22,.61,.36,1) both; }
+.veil-enter .vh-text > :nth-child(1) { animation-delay: .55s; }
+.veil-enter .vh-text > :nth-child(2) { animation-delay: .66s; }
+.veil-enter .vh-text > :nth-child(3) { animation-delay: .76s; }
+.veil-enter .vh-text > :nth-child(4) { animation-delay: .86s; }
+.veil-enter .vh-text > :nth-child(5) { animation-delay: .98s; }
+.veil-enter #view-vendor .back-link { animation: vh-fade .6s ease 1s both; }
+.veil-enter #view-vendor > .section { animation: vh-rise .8s cubic-bezier(.22,.61,.36,1) 1.05s both; }
+@keyframes vh-fade { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .vendor-hero-inner > .vendor-logo, .vh-text > *, .veil-enter #view-vendor .back-link, .veil-enter #view-vendor > .section { animation: none !important; }
+}
+
+/* 過場：logo 從被點的位置滑出來時，logo 不淡入，只有名稱稍後浮現 */
+.vveil.from-src .vveil-in { opacity: 1; transform: none; filter: none; transition: none; }
+.vveil.from-src .vveil-name { opacity: 0; transform: translateY(8px); transition: opacity .4s ease .45s, transform .4s ease .45s; }
+.vveil.from-src.is-in .vveil-name { opacity: 1; transform: none; }
+.vveil.from-src.is-fly .vveil-name { opacity: 0; transition: opacity .25s ease; transition-delay: 0s; }
+/* 過場幕布：名稱改成掛在 logo 下方（不佔版面），logo 縮放時中心點不會跟著移動 */
+.vveil-in { display: block; position: relative; }
+.vveil-name { position: absolute; left: 50%; top: 100%; margin-top: 16px; transform: translateX(-50%); white-space: nowrap; }
+.vveil.from-src .vveil-name { transform: translate(-50%, 8px); }
+.vveil.from-src.is-in .vveil-name { transform: translateX(-50%); }
+.vveil.is-fly .vveil-name { transform: translate(-50%, 6px); }
+.vveil .vendor-logo { backface-visibility: hidden; }
+/* 過場 logo 以固定高度定位，不隨手機網址列伸縮而跳動 */
+.vveil { display: block !important; }
+.vveil-in { position: absolute; left: 50%; top: var(--vy, 50vh); translate: -50% -50%; }
+/* iPhone Safari 移動中有時不裁切圓框：logo 圖本身也裁成圓形（半徑＝圓框內緣），避免短暫變成正方形 */
+.vveil .vendor-logo { backface-visibility: visible; }
+
+/* 過場向量 logo */
+.vveil-logo { position: relative; z-index: 1; width: 132px; height: 132px; transform-origin: 50% 50%;
+  filter: drop-shadow(0 12px 16px rgba(30,4,4,.38)); will-change: transform; }
+.vveil-logo svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.vveil-logo .vl-ring { transition: stroke .76s ease; }
+.vveil-logo.is-landing { filter: drop-shadow(0 6px 9px rgba(40,4,4,.3)); transition: filter .76s ease; }
+.vveil-logo.is-landing .vl-ring { stroke: rgba(226,184,102,.35); }
+.vveil-name { margin-top: 10px; }
+@media (max-width: 767px) { .vveil-logo { width: 112px; height: 112px; } }
+/* 關掉 iPhone 點擊時的灰色方形高亮（點 logo 時看起來像 logo 變成正方形） */
+html { -webkit-tap-highlight-color: transparent; }
+a, button, [role="button"], .vendor-card, .hv-item, .product-card { -webkit-tap-highlight-color: rgba(0,0,0,0); }
+
+/* iPhone：廠商頁 logo 用淡入淡出交接（不切換 visibility，避免 Safari 只重畫圖片、漏畫白圓和金框） */
+.vendor-hero-inner > .vendor-logo { -webkit-transform: translateZ(0); transform: translateZ(0); }
+/* 過場尺寸統一：酒商卡片 logo、過場中央、廠商頁 logo 都是 112px，移動時不會先縮再放 */
+.vendor-hero-inner .vendor-logo, .vendor-hero-inner > .vendor-logo { width: 112px; height: 112px; }
+.vveil-logo { width: 123.2px; height: 123.2px; }
+@media (max-width: 767px) {
+  .vendor-hero-inner .vendor-logo, .vendor-hero-inner > .vendor-logo { width: 112px; height: 112px; }
+  .vveil-logo { width: 123.2px; height: 123.2px; }
+}
+/* 年齡確認後的進場：不用 filter（iPhone 會在大範圍 filter 邊緣出現彩色細線），改用淡出的暗色遮罩＋不模糊的浮現 */
+.intro-play .hero { animation: none; }
+.hero { position: relative; }
+.intro-play .hero::after {
+  content: ""; position: absolute; inset: 0; z-index: 5; pointer-events: none;
+  background: #2a0606; animation: intro-dim 2.2s cubic-bezier(.22,.61,.36,1) both;
+}
+@keyframes intro-dim { from { opacity: .45; } to { opacity: 0; } }
+@keyframes intro-rise {
+  0%   { opacity: 0; transform: translateY(18px); }
+  100% { opacity: 1; transform: none; }
+}
+
+/* 點擊 logo 時的金色漣漪 */
+.vveil-ripple { position: absolute; z-index: 2; translate: -50% -50%; pointer-events: none;
+  animation: vveil-ripple .75s cubic-bezier(.22,.61,.36,1) forwards; }
+.vveil-ripple svg { display: block; width: 100%; height: 100%; overflow: visible; }
+@keyframes vveil-ripple { from { transform: scale(1); opacity: .95; } to { transform: scale(2.1); opacity: 0; } }
+
+/* 主視覺上方四個小 logo：輕觸回饋與光暈 */
+.hv-item .vendor-logo { transition: transform .25s cubic-bezier(.34,1.4,.5,1), box-shadow .3s ease; }
+.hv-item:hover .vendor-logo { box-shadow: 0 0 0 3px rgba(246,218,156,.7), 0 0 18px rgba(246,218,156,.45), 0 8px 16px rgba(40,4,4,.4); }
+.hv-item:active .vendor-logo { transform: scale(.92); transition-duration: .1s; }
+.hv-item:hover { transform: none; }
+.hv-item .hv-name { transition: color .25s ease; }
+.hv-item:hover .hv-name { color: #F6DA9C; }
+
+/* 一段式過場：logo 直接以畫面座標定位，由點擊處一路飛到廠商頁 */
+.vveil-logo { position: absolute !important; left: 0; top: 0; transform-origin: 50% 50%; }
+.vveil::before { transition-duration: .35s; }
+.veil-measure .vendor-hero-inner > .vendor-logo { animation: none !important; }
+/* 文字在 logo 快落地時才依序出現 */
+.veil-enter .vh-text > :nth-child(1) { animation-delay: .5s; }
+.veil-enter .vh-text > :nth-child(2) { animation-delay: .6s; }
+.veil-enter .vh-text > :nth-child(3) { animation-delay: .7s; }
+.veil-enter .vh-text > :nth-child(4) { animation-delay: .8s; }
+.veil-enter .vh-text > :nth-child(5) { animation-delay: .92s; }

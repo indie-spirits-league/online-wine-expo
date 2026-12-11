@@ -29,7 +29,7 @@ window.EXPO_VENDORS = [
     id: "v1",
     name: "鳳林國際有限公司",
     nameEn: "Fonlin International Co., Ltd.",
-    logo: "images/vendors/v1.png",
+    logo: "images/vendors/v1.jpg",
     // 主推酒款：卡片上方會顯示這款酒的照片（填酒款 id，留空就用插畫）
     featured: "f01",
     // 廠商頁上方的活動公告（可以放多則）
@@ -48,14 +48,14 @@ window.EXPO_VENDORS = [
     id: "v3",
     name: "英勃特有限公司",
     nameEn: "Importer Co., Ltd.",
-    logo: "images/vendors/v3.png",
+    logo: "images/vendors/v3.jpg",
     intro: "2012 年成立的專業酒類代理商，引進 Hayman's 海曼琴酒、Planteray 普雷森蘭姆酒、Giffard 吉法香甜酒等國際品牌，推動台灣調酒文化。"
   },
   {
     id: "v4",
     name: "台樹股份有限公司",
     nameEn: "TAIRUS Corporation",
-    logo: "images/vendors/v4.png",
+    logo: "images/vendors/v4.jpg",
     intro: "台樹股份有限公司創立於 1993 年，深耕俄羅斯進口貿易，專營優質伏特加及特色食品，致力於將俄羅斯經典酒品與飲食文化引進台灣。"
   }
 ];
