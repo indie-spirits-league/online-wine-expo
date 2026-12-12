@@ -1763,3 +1763,6 @@ a, button, [role="button"], .vendor-card, .hv-item, .product-card { -webkit-tap-
 .veil-enter .vh-text > :nth-child(3) { animation-delay: .7s; }
 .veil-enter .vh-text > :nth-child(4) { animation-delay: .8s; }
 .veil-enter .vh-text > :nth-child(5) { animation-delay: .92s; }
+/* logo 圓框改用 flex 置中：Chrome 在 grid 置中時會把百分比尺寸的圖片多縮一次（廠商頁 logo 圖案變小） */
+.vendor-logo, .vendor-hero-inner > .vendor-logo { display: flex !important; align-items: center; justify-content: center; }
+.vendor-logo img { flex: none; width: 74%; height: 74%; }
