@@ -275,11 +275,13 @@
       buildProduct(productById[selected[id]], $("[data-sc-main]"), true);
     }
 
-    var i = VENDORS.indexOf(v);
-    var prev = VENDORS[(i - 1 + VENDORS.length) % VENDORS.length];
-    var next = VENDORS[(i + 1) % VENDORS.length];
-    $("[data-vendor-nav]").innerHTML = VENDORS.length > 1
-      ? '<a href="#/v/' + esc(prev.id) + '">← ' + esc(prev.name) + '</a><a href="#/v/' + esc(next.id) + '">' + esc(next.name) + " →</a>"
+    // 頁面最下方：其他參展酒商的 logo，點了直接進該廠商頁
+    var others = VENDORS.filter(function (o) { return o !== v; });
+    $("[data-vendor-nav]").innerHTML = others.length
+      ? '<p class="vn-title">其他參展酒商</p><div class="vn-list">' + others.map(function (o) {
+          return '<a class="vn-item" href="#/v/' + esc(o.id) + '">' + vendorLogo(o) +
+            '<span class="vn-name">' + esc(o.name.replace(/(股份)?有限公司$/, "")) + "</span></a>";
+        }).join("") + "</div>"
       : "";
   }
 

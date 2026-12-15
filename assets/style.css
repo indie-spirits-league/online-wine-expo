@@ -1771,3 +1771,22 @@ a, button, [role="button"], .vendor-card, .hv-item, .product-card { -webkit-tap-
 .pi-deal, .pi-deal.pi-gift, .price-deal, .price-deal.price-gift {
   background: var(--red); color: #fff; box-shadow: none; border: 0; border-radius: 4px; letter-spacing: .04em;
 }
+/* 卡片左上角酒類標籤：字改白色 */
+.product-tag { color: #fff; }
+/* 廠商頁最下方：其他參展酒商 logo（取代原本的上一家／下一家） */
+.vendor-nav { display: flex; flex-direction: column; align-items: center; gap: 18px; justify-content: center; }
+.vn-title { margin: 0; display: flex; align-items: center; gap: 10px; font-family: var(--serif); font-size: 15px; font-weight: 700; letter-spacing: .3em; color: var(--red-dark); }
+.vn-title::before, .vn-title::after { content: ""; width: 34px; height: 1px; background: linear-gradient(90deg, rgba(212,162,76,0), var(--gold)); }
+.vn-title::after { background: linear-gradient(90deg, var(--gold), rgba(212,162,76,0)); }
+.vn-list { display: flex; justify-content: center; gap: 32px; flex-wrap: wrap; }
+.vn-item { display: flex; flex-direction: column; align-items: center; gap: 8px; text-decoration: none; transition: transform .25s ease; }
+.vn-item:hover { transform: translateY(-3px); }
+.vn-item:active { transform: scale(.94); }
+.vn-item .vendor-logo { width: 84px; height: 84px; background: #fff; border-radius: 50%; border: 2px solid var(--gold); box-shadow: 0 0 0 3px rgba(226,184,102,.25); }
+.vn-name { font-size: 13px; color: var(--ink-2); letter-spacing: .04em; white-space: nowrap; }
+.vn-item:hover .vn-name { color: var(--red); }
+@media (max-width: 767px) {
+  .vn-list { gap: 14px; flex-wrap: nowrap; }
+  .vn-item .vendor-logo { width: 72px; height: 72px; }
+  .vn-name { font-size: 12px; }
+}
