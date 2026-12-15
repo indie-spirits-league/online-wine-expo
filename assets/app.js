@@ -371,7 +371,7 @@
   }
 
   // ---------- 詢價單 pop up ----------
-  var form = { name: "", phone: "", address: "", line: "", note: "", attended: true, adult: false };
+  var form = { name: "", phone: "", address: "", line: "", note: "", adult: false };
   var sending = false;
 
   function openCart() { renderCart(); openOverlay("cart"); }
@@ -418,8 +418,7 @@
         '<div class="field"><label for="f-address">收件地址</label><input id="f-address" name="address" type="text" autocomplete="street-address" maxlength="120" value="' + esc(form.address) + '"></div>' +
         '<div class="field"><label for="f-line">LINE 名稱（方便我們在 LINE 上回覆你）</label><input id="f-line" name="line" type="text" maxlength="40" value="' + esc(form.line) + '"></div>' +
         '<div class="field"><label for="f-note">其他需求或問題</label><textarea id="f-note" name="note" maxlength="500">' + esc(form.note) + "</textarea></div>" +
-        '<div class="field"><label class="check"><input type="checkbox" name="attended"' + (form.attended ? " checked" : "") + '>我在酒展購買過</label>' +
-        '<label class="check" data-f="adult"><input type="checkbox" name="adult"' + (form.adult ? " checked" : "") + '>我已年滿 18 歲 <span class="req">*</span></label></div>' +
+        '<div class="field"><label class="check" data-f="adult"><input type="checkbox" name="adult"' + (form.adult ? " checked" : "") + '>我已年滿 18 歲 <span class="req">*</span></label></div>' +
         '<div class="hp" aria-hidden="true"><label>網站<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>' +
         '<p class="form-error" data-form-error hidden></p>' +
       "</form>" +
@@ -461,7 +460,6 @@
 
   function readForm(f) {
     ["name", "phone", "address", "line", "note"].forEach(function (k) { form[k] = f.elements[k].value; });
-    form.attended = f.elements.attended.checked;
     form.adult = f.elements.adult.checked;
     ["name", "phone", "adult"].forEach(function (k) {
       var el = f.querySelector('[data-f="' + k + '"]');
@@ -501,7 +499,6 @@
       address: form.address.trim(),
       line: form.line.trim(),
       note: form.note.trim(),
-      attended: form.attended,
       adult: form.adult,
       items: cartIds().map(function (id) {
         var p = productById[id];

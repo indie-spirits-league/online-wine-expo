@@ -13,7 +13,7 @@ var NOTIFY_EMAIL = '';
 var ORDER_SHEET = '詢價單';
 var ITEM_SHEET = '詢價明細';
 
-var ORDER_HEADERS = ['單號', '時間', '處理狀態', '姓名', '電話', 'LINE 名稱', '收件地址', '酒展買過', '品項摘要', '總件數', '組合優惠', '酒展價小計', '其他需求', '負責人', '內部備註'];
+var ORDER_HEADERS = ['單號', '時間', '處理狀態', '姓名', '電話', 'LINE 名稱', '收件地址', '品項摘要', '總件數', '組合優惠', '酒展價小計', '其他需求', '負責人', '內部備註'];
 var ITEM_HEADERS = ['單號', '時間', '廠商', '品名', '英文品名', '數量', '原價', '酒展價', '小計'];
 
 /** 第一次使用：手動執行一次，建立分頁與標題列 */
@@ -79,10 +79,10 @@ function doPost(e) {
 
     var row = {
       address: clean_(d.address, 120),
-      line: clean_(d.line, 40), note: (clean_(d.gifts, 120) ? '【贈品】' + clean_(d.gifts, 120) + '\n' : '') + clean_(d.note, 500), attended: d.attended ? '是' : '否'
+      line: clean_(d.line, 40), note: (clean_(d.gifts, 120) ? '【贈品】' + clean_(d.gifts, 120) + '\n' : '') + clean_(d.note, 500)
     };
 
-    orders.appendRow([id, now, '待處理', name, "'" + phone, row.line, row.address, row.attended, summary, count, discount, total, row.note, '', '']);
+    orders.appendRow([id, now, '待處理', name, "'" + phone, row.line, row.address, summary, count, discount, total, row.note, '', '']);
     detail.getRange(detail.getLastRow() + 1, 1, items.length, ITEM_HEADERS.length).setValues(items.map(function (it) {
       return [id, now, it.vendor, it.name, it.nameEn, it.qty, it.price, it.expoPrice, it.sub];
     }));
@@ -112,7 +112,7 @@ function notify_(id, now, name, phone, row, items, count, total, sheetUrl, disco
     '<h2 style="color:#A8322D;margin:0 0 12px">新詢價單 ' + id + '</h2>' +
     '<p style="margin:0 0 4px">時間：' + Utilities.formatDate(now, 'Asia/Taipei', 'yyyy/MM/dd HH:mm') + '</p>' +
     '<p style="margin:0 0 4px">姓名：' + h_(name) + '　電話：' + h_(phone) + '</p>' +
-    '<p style="margin:0 0 4px">LINE：' + h_(row.line || '—') + '　酒展買過：' + row.attended + '</p>' +
+    '<p style="margin:0 0 4px">LINE：' + h_(row.line || '—') + '</p>' +
     '<p style="margin:0 0 4px">地址：' + h_(row.address || '—') + '</p>' +
     '<p style="margin:0 0 12px">其他需求：' + h_(row.note || '—') + '</p>' +
     '<table style="border-collapse:collapse;width:100%;max-width:560px"><tr style="background:#F3ECE1">' +
