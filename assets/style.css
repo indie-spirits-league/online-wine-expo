@@ -1790,3 +1790,22 @@ a, button, [role="button"], .vendor-card, .hv-item, .product-card { -webkit-tap-
   .vn-item .vendor-logo { width: 72px; height: 72px; }
   .vn-name { font-size: 12px; }
 }
+
+/* ---------- LINE 官方帳號 ---------- */
+.line-ico { width: 20px; height: 20px; flex: none; }
+.btn-line { background: #06C755; color: #fff; display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; }
+.btn-line:hover { background: #05B34C; }
+.done-line { margin: 4px 0 16px; padding: 16px 14px 18px; border-radius: 12px; background: #EEF9F1; border: 1px solid #BFE8CD; }
+.done-line .dl-tip { margin: 0 !important; font-size: 13px !important; color: #2F6B44 !important; line-height: 1.6; }
+.done-line .dl-tip:first-child { font-weight: 700; font-size: 15px !important; color: #1F5434 !important; }
+.done-line .btn-line { margin-top: 12px; width: 100%; max-width: 300px; font-size: 16px; }
+.footer-line { margin: 14px 0 6px; text-align: center; }
+.footer-line .fl-btn { display: inline-flex; align-items: center; gap: 8px; padding: 9px 18px; border-radius: 999px; background: #06C755; color: #fff; font-size: 14px; font-weight: 700; text-decoration: none; letter-spacing: .04em; }
+.footer-line .fl-btn:hover { background: #05B34C; }
+.footer-line .fl-id { font-weight: 400; opacity: .9; }
+
+.cart-foot [data-submit] { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.cart-foot [data-submit]:not(:disabled) .line-ico { color: #fff; }
+
+.dl-qrbox { width: 260px; max-width: 100%; margin: 12px auto 0; padding: 8px; background: #fff; border-radius: 10px; border: 1px solid #BFE8CD; }
+.dl-qrbox svg { display: block; width: 100%; height: auto; }

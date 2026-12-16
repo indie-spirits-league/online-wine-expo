@@ -69,7 +69,9 @@ function doPost(e) {
     var detail = prepSheet_(ss, ITEM_SHEET, ITEM_HEADERS);
 
     var now = new Date();
-    var id = 'CNY' + ('000' + orders.getLastRow()).slice(-4); // CNY0001、CNY0002…
+    // 網站會先產生單號（例如 CNY0115-K7Q），LINE 訊息裡也是這個單號；格式不對才自己編號
+    var ref = String(d.ref || '');
+    var id = /^CNY\d{4}-[A-Z0-9]{3}$/.test(ref) ? ref : 'CNY' + ('000' + orders.getLastRow()).slice(-4);
     var total = items.reduce(function (s, it) { return s + it.sub; }, 0);
     var gross = total;
     var discount = Math.max(0, Math.min(gross, Math.round(Number(d.discount) || 0)));

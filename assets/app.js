@@ -425,7 +425,7 @@
       '<p class="form-legal">未滿十八歲請勿飲酒</p>';
 
     foot.innerHTML = '<div class="sum">已選 ' + t.kinds + " 款<strong>" + money(t.sum) + "</strong></div>" +
-      '<button class="btn btn-primary" type="button" data-submit' + (sending ? " disabled" : "") + ">" + (sending ? "送出中…" : "送出詢價") + "</button>";
+      '<button class="btn btn-primary" type="button" data-submit' + (sending ? " disabled" : "") + ">" + (sending ? "送出中…" : (C.lineId ? LINE_ICON + "送出並用 LINE 傳送" : "送出詢價")) + "</button>";
 
     // 數量與移除
     $$(".cart-item", body).forEach(function (li) {
@@ -511,6 +511,23 @@
       ua: navigator.userAgent
     };
 
+    if (C.lineId) {
+      // 有 LINE 官方帳號：在這次點擊裡直接打開 LINE（內容已填好），資料在背景送進後台
+      var ref = makeRef();
+      payload.ref = ref;
+      var lineUrl = lineMsgUrl(inquiryLineText(ref, payload));
+      send(payload, true).catch(function () {});
+      cart = {};
+      saveCart();
+      form.note = "";
+      var mobile = isMobileDevice();
+      showDone(ref, !C.appsScriptUrl, payload, mobile ? "auto" : "qr");
+      if (currentVendor) { renderVendor(currentVendor); fitOneLine($("#view-vendor")); }
+      if (onAll) { renderAll(); fitOneLine($("#view-all")); }
+      if (mobile) location.href = lineUrl;
+      return;
+    }
+
     sending = true;
     keepScroll(renderCart);
 
@@ -519,7 +536,7 @@
       cart = {};
       saveCart();
       form.note = "";
-      showDone(res.id, res.demo);
+      showDone(res.id, res.demo, payload);
       if (currentVendor) { renderVendor(currentVendor); fitOneLine($("#view-vendor")); }
       if (onAll) { renderAll(); fitOneLine($("#view-all")); }
     }).catch(function () {
@@ -531,7 +548,34 @@
     });
   }
 
-  function send(payload) {
+  // 網站自己產生詢價單號（LINE 訊息要先帶單號），例如 CNY0115-K7Q
+  function makeRef() {
+    var d = new Date(), abc = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789", r = "";
+    for (var i = 0; i < 3; i++) r += abc.charAt(Math.floor(Math.random() * abc.length));
+    return "CNY" + ("0" + (d.getMonth() + 1)).slice(-2) + ("0" + d.getDate()).slice(-2) + "-" + r;
+  }
+  // 手機在同一頁打開 LINE（直接跳到 LINE App）。電腦上 LINE 的傳訊連結打不開，改顯示 QR code 讓客人用手機掃
+  function isMobileDevice() {
+    return /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) ||
+      (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent)); // iPad 桌面模式
+  }
+  function qrSvg(text) {
+    if (!window.qrcode) return "";
+    try {
+      var q = window.qrcode(0, "L");
+      q.addData(text);
+      q.make();
+      return q.createSvgTag({ cellSize: 4, margin: 4, scalable: true });
+    } catch (e) { return ""; }
+  }
+  function send(payload, background) {
+    if (background && C.appsScriptUrl) {
+      return fetch(C.appsScriptUrl, {
+        method: "POST", mode: "no-cors", keepalive: true,
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+    }
     if (!C.appsScriptUrl) {
       // 示範模式：尚未連接 Google 後台
       return new Promise(function (resolve) {
@@ -548,15 +592,47 @@
     });
   }
 
-  function showDone(id, demo) {
+  // LINE 官方帳號連結：加好友、開啟對話並預先填好文字
+  function lineAddUrl() { return C.lineId ? "https://line.me/R/ti/p/" + encodeURIComponent(C.lineId) : ""; }
+  function lineMsgUrl(text) { return C.lineId ? "https://line.me/R/oaMessage/" + encodeURIComponent(C.lineId) + "/?" + encodeURIComponent(text) : ""; }
+  var LINE_ICON = '<svg class="line-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.6 1.1-.5 5.9-3.5 8-6C21.4 14.3 22 12.7 22 11c0-4.4-4.5-8-10-8z"/></svg>';
+  // LINE 訊息用的短品名：手機聊天泡泡一行約 14 個字，太長會一直換行
+  // 例：「加勒維多皮斯可・特濃情葡萄（黃）」→「加勒維多 特濃情（黃）」
+  function lineShortName(it) {
+    var p = productById[it.id] || {}, parts = splitName(it.name);
+    if (!parts[1]) return it.name;
+    var brand = p.type ? parts[0].replace(p.type, "") : parts[0];
+    return (brand || parts[0]) + " " + parts[1].replace("葡萄", "");
+  }
+  function inquiryLineText(id, payload) {
+    var lines = ["【線上酒展詢價】", "單號 " + id];
+    if (payload) {
+      if (payload.name) lines.push("姓名 " + payload.name);
+      lines.push("－－－－－－");
+      payload.items.forEach(function (it) { lines.push(lineShortName(it) + " ×" + it.qty); });
+      if (payload.gifts) lines.push("贈品 " + payload.gifts.replace(/ ×/g, "×"));
+      lines.push("－－－－－－");
+      lines.push("小計 " + money(payload.total));
+    }
+    return lines.join("\n");
+  }
+  function showDone(id, demo, payload, lineMode) {
     $("[data-cart-foot]").hidden = true;
     var body = $("[data-cart-body]");
+    var lineUrl = lineMsgUrl(inquiryLineText(id, payload));
     body.innerHTML = '<div class="done">' +
       '<div class="done-icon"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>' +
       "<h3>詢價單已送出</h3>" +
       "<p>謝謝您！我們會在客服時間</p><p>（" + esc(C.serviceHours) + "）</p><p>以電話或 LINE 與您聯繫報價。</p>" +
       '<div class="done-id">詢價單號 ' + esc(id) + "</div>" +
-      '<div><button class="btn btn-primary" type="button" data-close>完成</button></div>' +
+      (lineUrl && lineMode === "qr" && qrSvg(lineUrl)
+        ? '<div class="done-line dl-qr"><p class="dl-tip">最後一步：用手機掃描 QR code</p><p class="dl-tip">LINE 會打開並填好詢價內容，按「傳送」就完成</p>' +
+          '<div class="dl-qrbox">' + qrSvg(lineUrl) + "</div></div>"
+        : lineUrl ? (lineMode === "auto"
+          ? '<div class="done-line"><p class="dl-tip">請在 LINE 按「傳送」完成詢價</p><p class="dl-tip">沒有自動打開 LINE？請按下方按鈕</p>'
+          : '<div class="done-line"><p class="dl-tip">想更快收到報價？</p><p class="dl-tip">用 LINE 把詢價單傳給我們，按「傳送」就好</p>') +
+          '<a class="btn btn-line" href="' + esc(lineUrl) + '" rel="noopener">' + LINE_ICON + (lineMode === "auto" ? "打開 LINE 傳送詢價單" : "用 LINE 傳送詢價單") + "</a></div>" : "") +
+      '<div><button class="btn ' + (lineUrl ? "btn-ghost" : "btn-primary") + '" type="button" data-close>完成</button></div>' +
       (demo ? '<p class="done-demo">（目前為示範模式，尚未連接 Google 後台，資料沒有真的送出）</p>' : "") +
       "</div>";
     body.scrollTop = 0;
@@ -751,6 +827,11 @@
 
   // ---------- 啟動 ----------
   $$("[data-service-hours]").forEach(function (el) { el.textContent = C.serviceHours || ""; });
+  $$("[data-line-add]").forEach(function (el) {
+    if (!C.lineId) { el.hidden = true; return; }
+    var a = el.querySelector("a"); a.href = lineAddUrl();
+    var idEl = el.querySelector("[data-line-id]"); if (idEl) idEl.textContent = C.lineId;
+  });
   renderVendors();
   renderHeroVendors();
   var hs = $("[data-ship-hero]"); if (hs) hs.innerHTML = shipNoticeHtml("hero");
