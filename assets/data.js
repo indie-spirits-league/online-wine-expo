@@ -12,7 +12,7 @@ window.EXPO_CONFIG = {
   title: "羊年新春線上酒展",
   serviceHours: "週一至週五 09:00–21:00",
   // Google 後台網址（Apps Script 部署後貼在這裡）。留空 = 示範模式，不會真的送出。
-  appsScriptUrl: "",
+  appsScriptUrl: "https://script.google.com/macros/s/AKfycbxDACBfaq_7eNyPP5jredopEnv9Js3yZwZD3WM2fLXHvTLTSl4ndz0eTLA_MYemwLfr/exec",
   // LINE 官方帳號 ID（@ 開頭）。送出詢價單後的「用 LINE 傳送」按鈕和頁尾的加好友連結會用到
   lineId: "@710gggwt",
   // 活動期間（顯示在首頁和詢價單；留空就不顯示）

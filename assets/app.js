@@ -550,9 +550,10 @@
 
   // 網站自己產生詢價單號（LINE 訊息要先帶單號），例如 CNY0115-K7Q
   function makeRef() {
-    var d = new Date(), abc = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789", r = "";
+    // 用台灣時間的日期（不管客人電腦設在哪個時區）
+    var d = new Date(Date.now() + 8 * 3600 * 1000), abc = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789", r = "";
     for (var i = 0; i < 3; i++) r += abc.charAt(Math.floor(Math.random() * abc.length));
-    return "CNY" + ("0" + (d.getMonth() + 1)).slice(-2) + ("0" + d.getDate()).slice(-2) + "-" + r;
+    return "CNY" + ("0" + (d.getUTCMonth() + 1)).slice(-2) + ("0" + d.getUTCDate()).slice(-2) + "-" + r;
   }
   // 手機在同一頁打開 LINE（直接跳到 LINE App）。電腦上 LINE 的傳訊連結打不開，改顯示 QR code 讓客人用手機掃
   function isMobileDevice() {
