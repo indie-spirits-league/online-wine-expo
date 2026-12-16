@@ -44,7 +44,7 @@ window.EXPO_VENDORS = [
     name: "布法羅洋行有限公司",
     nameEn: "BFLO & Co., Ltd.",
     logo: "images/vendors/v2.jpg",
-    intro: "2014 年成立，代理澳洲 Four Pillars 四柱琴酒等世界各地的優質烈酒與飲品，長期供應餐廳、飯店與酒吧。"
+    intro: "成立於 2014 年，專注於代理進口全球高品質烈酒、利口酒、苦精、無酒精烈酒及氣泡飲品。深耕台灣飯店、餐酒館與專業酒吧通路，並積極舉辦大師講堂與調酒賽事，致力推廣精緻品飲與調酒文化。"
   },
   {
     id: "v3",
@@ -81,29 +81,35 @@ window.EXPO_PRODUCTS = [
   { id: "f09", vendor: "v1", name: "秘魯村丘族苦精", nameEn: "Amargo Chuncho Bitters", type: "苦精", origin: "秘魯", volume: "75ml", abv: "40%", price: 480, expoPrice: 420, image: "images/products/fonlin-chuncho.jpg",
     desc: "秘魯經典苦精，Pisco Sour 的傳統必備材料。", notes: ["八角", "肉桂"], flavor: "聞起來甜甜的，味道卻有八角與肉桂香。" },
 
-  // ── 南緯葡萄酒窖 ──
-  { id: "p06", vendor: "v2", name: "安地斯 卡本內蘇維濃 2021", nameEn: "Andes Cabernet Sauvignon 2021", type: "紅酒", origin: "智利 麥坡谷", volume: "750ml", abv: "14%", price: 1280, expoPrice: 990, image: "images/products/p06.jpg",
-    desc: "黑醋栗與雪松香氣，單寧細緻，搭配紅燒肉、烤肉都很合適。", notes: ["黑醋栗", "雪松", "可可"] },
-  { id: "p07", vendor: "v2", name: "門多薩 馬爾貝克 2022", nameEn: "Mendoza Malbec 2022", type: "紅酒", origin: "阿根廷 門多薩", volume: "750ml", abv: "13.5%", price: 1080, expoPrice: 850, image: "images/products/p07.jpg",
-    desc: "李子與紫羅蘭香氣，口感圓潤飽滿，是聚餐時大家都會喜歡的紅酒。", notes: ["李子", "紫羅蘭"] },
-  { id: "p08", vendor: "v2", name: "海角 白梢楠 2023", nameEn: "Cape Chenin Blanc 2023", type: "白酒", origin: "南非 斯泰倫博斯", volume: "750ml", abv: "13%", price: 980, expoPrice: 760, image: "images/products/p08.jpg",
-    desc: "鳳梨與蜂蜜香氣，酸度清爽，搭配海鮮與白肉料理。", notes: ["鳳梨", "蜂蜜", "柑橘"] },
-  { id: "p09", vendor: "v2", name: "巴羅莎 希哈 2020", nameEn: "Barossa Shiraz 2020", type: "紅酒", origin: "澳洲 巴羅莎谷", volume: "750ml", abv: "14.5%", price: 1680, expoPrice: 1350, image: "images/products/p09.jpg",
-    desc: "濃郁的黑莓與黑胡椒香，酒體厚實，適合搭配燉煮與燒烤。", notes: ["黑莓", "黑胡椒", "香草"] },
-  { id: "p10", vendor: "v2", name: "南十字 氣泡酒", nameEn: "Southern Cross Brut", type: "氣泡酒", origin: "澳洲 塔斯馬尼亞", volume: "750ml", abv: "12%", price: 1380, expoPrice: 1080, image: "images/products/p10.jpg",
-    desc: "細緻氣泡、青蘋果與烤麵包香氣，除夕舉杯的好選擇。", notes: ["青蘋果", "烤麵包"] },
+  // ── 布法羅洋行有限公司（2026/12/15 廠商上架表）──
+  { id: "b01", vendor: "v2", name: "黃金之城蘭姆酒・21年", nameEn: "El Dorado 21y Old Demerara Rum", type: "蘭姆酒", origin: "蓋亞那", volume: "750ml", abv: "40%", price: 5880, expoPrice: 5280, image: "images/products/bflo-eldorado-21.jpg",
+    desc: "產自南美洲蓋亞那，由知名 DDL 酒廠調和至少陳年 21 年的橡木桶原酒而成。酒體融合三座古董蒸餾器工藝，散發濃郁摩卡咖啡、太妃糖、黑巧克力與熱帶果乾香氣，口感飽滿絲滑、尾韻悠長溫暖，適合純飲或搭配雪茄品鑑。", notes: ["摩卡咖啡", "黑巧克力", "深邃橡木"] },
+  { id: "b02", vendor: "v2", name: "黃金之城蘭姆酒・15年", nameEn: "El Dorado 15y Old Demerara Rum", type: "蘭姆酒", origin: "蓋亞那", volume: "750ml", abv: "40%", price: 2380, expoPrice: 2140, image: "images/products/bflo-eldorado-15.jpg",
+    desc: "產自蓋亞那 DDL 酒廠，調和至少波本桶陳年 15 年的古董蒸餾器原酒。散發黑咖啡、糖漬橙皮、太妃糖與暖香料氣息，口感厚實柔順，展現熱帶果乾與黑巧克力甜韻，純飲或調製經典調酒皆宜。", notes: ["黑咖啡", "太妃糖", "熱帶果乾"] },
+  { id: "b03", vendor: "v2", name: "黃金之城蘭姆酒・12年", nameEn: "El Dorado 12y Old Demerara Rum", type: "蘭姆酒", origin: "蓋亞那", volume: "750ml", abv: "40%", price: 1580, expoPrice: 1420, image: "images/products/bflo-eldorado-12.jpg",
+    desc: "源自蓋亞那知名酒廠，運用傳統木製與金屬連續式蒸餾器釀造並經木桶熟陳 12 年。擁有濃郁熱帶水果、蜂蜜、黑糖與太妃糖香氣，口感飽滿圓潤且尾韻優雅乾爽，是純飲佐餐與調酒的經典之選。", notes: ["蜂蜜", "黑糖", "熱帶熟果"] },
+  { id: "b04", vendor: "v2", name: "安格式蘭姆酒・1787 15年", nameEn: "Angostura 1787 15Y Super Premium Rum", type: "蘭姆酒", origin: "千里達及托巴哥", volume: "700ml", abv: "40%", price: 3280, expoPrice: 2950, image: "images/products/bflo-angostura-1787.jpg",
+    desc: "為紀念千里達首座糖廠建立而釀，精選於重度烘烤美國橡木桶陳年至少 15 年的原酒調和。散發迷人蜂蜜與香草芬芳，入口平衡優雅，揉合黑巧克力、暖香料與深邃木質調，尾韻綿長醇厚。", notes: ["黑巧克力", "暖香料", "醇厚橡木"] },
+  { id: "b05", vendor: "v2", name: "安格式蘭姆酒・1824 12年", nameEn: "Angostura 1824 12Y Premium Rum", type: "蘭姆酒", origin: "千里達及托巴哥", volume: "700ml", abv: "40%", price: 2580, expoPrice: 2320, image: "images/products/bflo-angostura-1824.jpg",
+    desc: "紀念品牌創立兩百週年的頂級力作，精選陳年 12 年以上波本桶原酒手工二次調和過桶。香氣融合焦糖布丁、可樂糖與糖漬李子果香，口感滑順並帶薄荷與辛香料層次，適合純飲或搭配雪茄品鑑。", notes: ["焦糖布丁", "糖漬李子", "薄荷辛香"] },
+  { id: "b06", vendor: "v2", name: "安格式蘭姆酒・1919 特級", nameEn: "Angostura 1919 Premium Gold Rum", type: "蘭姆酒", origin: "千里達及托巴哥", volume: "700ml", abv: "40%", price: 1580, expoPrice: 1420, image: "images/products/bflo-angostura-1919.jpg",
+    desc: "調和多種陳年 5 至 14 年的千里達蘭姆酒，復刻歷史大火中倖存的傳奇風味。充滿香草、卡士達醬、烤堅果與蜂蜜甜香，伴隨溫潤橡木與成熟香蕉氣息，酒體絲滑柔順，深受甜點與調酒愛好者青睞。", notes: ["卡士達香草", "烤堅果", "蜂蜜"] },
+  { id: "b07", vendor: "v2", name: "米亨塔龍舌蘭・Reposado", nameEn: "Mijenta Tequila Reposado", type: "龍舌蘭", origin: "墨西哥", volume: "700ml", abv: "40%", price: 2880, expoPrice: 2580, image: "images/products/bflo-mijenta-reposado.jpg",
+    desc: "選用墨西哥哈利斯科高地 100% 藍色龍舌蘭，於美國白橡木、法國橡木與相思木桶熟成 6 至 8 個月。堅持無添加工藝，散發烘焙龍舌蘭、香草、蜂蜜與柑橘花香，口感圓潤飽滿且尾韻悠長。", notes: ["烘焙龍舌蘭", "野花蜂蜜", "香草"] },
+  { id: "b08", vendor: "v2", name: "米亨塔龍舌蘭・Cristalino Reposado", nameEn: "Mijenta Tequila Cristalino Reposado", type: "龍舌蘭", origin: "墨西哥", volume: "700ml", abv: "40%", price: 4380, expoPrice: 3940, image: "images/products/bflo-mijenta-cristalino.jpg",
+    desc: "以高地優質藍色龍舌蘭釀造並經橡木桶陳年，再透過精密活性碳過濾工藝呈現晶瑩剔透酒液。完美結合新鮮龍舌蘭的柑橘清香與桶陳帶來的香草、椰子、焦糖甜韻，口感純淨細膩。", notes: ["清新柑橘", "烤椰子", "香草"] },
+  { id: "b09", vendor: "v2", name: "波門崎純麥調和威士忌", nameEn: "Hatozaki Pure Malt Whisky", type: "威士忌", origin: "日本", volume: "700ml", abv: "46%", price: 1680, expoPrice: 1500, image: "images/products/bflo-hatozaki.jpg",
+    desc: "波門崎純麥威士忌由日本兵庫縣明石酒造小批量打造，調和 5 至 6 年熟成的 100% 純麥威士忌，並經過波本桶、雪莉桶與日本水楢桶熟成。無泥煤味，散發濃郁麥芽與果乾甜香，伴隨細緻煙燻與蜂蜜尾韻。", notes: ["雪莉果乾", "麥芽蜂蜜", "水楢木香"] },
+  { id: "b10", vendor: "v2", name: "創界威士忌", nameEn: "Otherside Subcontinental Whiskey", type: "威士忌", origin: "印度", volume: "700ml", abv: "41.8%", price: 1300, expoPrice: 1150, image: "images/products/bflo-otherside.jpg",
+    desc: "來自印度果阿精釀酒廠的調和威士忌，採用索雷拉系統於炙燒波本桶中歷經熱帶季風氣候熟成。融合溫和煙燻、野花蜂蜜、蘋果派與烤栗子香氣，酒體滑順且具獨特南亞風土層次。", notes: ["肉桂蘋果派", "烤栗子", "溫和煙燻"] },
+  { id: "b11", vendor: "v2", name: "史坦霍普・美國裸麥威士忌", nameEn: "Stanhope Kentucky Straight Rye Whiskey", type: "威士忌", origin: "美國 肯塔基州", volume: "750ml", abv: "45.2%", price: 2420, expoPrice: 2180,
+    desc: "源自美國肯塔基州，採用高達 95% 裸麥與 5% 發芽大麥配方，於重度炙燒全新美國白橡木桶熟成。散發新鮮裸麥麵包、黑胡椒、肉桂與薄荷草本氣息，伴隨焦糖與黑巧克力微苦甜韻，口感辛香有勁。", notes: ["黑胡椒", "薄荷草本", "焦糖"] },
+  { id: "b12", vendor: "v2", name: "史坦霍普・美國波本威士忌", nameEn: "Stanhope Kentucky Straight Bourbon Whiskey", type: "威士忌", origin: "美國 肯塔基州", volume: "750ml", abv: "44.8%", price: 2380, expoPrice: 2140,
+    desc: "美國肯塔基州純正波本威士忌，以 70% 玉米搭配 21% 裸麥及 9% 大麥釀製，經重炙燒全新白橡木桶熟陳。富含焦糖鳳梨、楓糖蜂蜜、烘烤堅果與煙燻橡木香氣，酒體飽滿經典。", notes: ["焦糖鳳梨", "楓糖堅果", "煙燻橡木"] },
 
-  // ── 北海岸烈酒 ──
-  { id: "p11", vendor: "v3", name: "高地 12年 單一麥芽威士忌", nameEn: "Highland 12 Year Single Malt", type: "威士忌", origin: "蘇格蘭 高地", volume: "700ml", abv: "40%", price: 2280, expoPrice: 1880, image: "images/products/p11.jpg",
-    desc: "蜂蜜、香草與淡淡橡木香，口感平順，送禮自飲兩相宜。", notes: ["蜂蜜", "香草", "橡木"] },
-  { id: "p12", vendor: "v3", name: "島嶼 泥煤威士忌", nameEn: "Island Peated Whisky", type: "威士忌", origin: "蘇格蘭 艾雷島", volume: "700ml", abv: "46%", price: 2680, expoPrice: 2200, image: "images/products/p12.jpg",
-    desc: "明顯的煙燻泥煤味，帶海鹽與柑橘，喜歡重口味的朋友不能錯過。", notes: ["泥煤", "海鹽", "柑橘"] },
-  { id: "p13", vendor: "v3", name: "海霧 倫敦琴酒", nameEn: "Sea Mist London Dry Gin", type: "琴酒", origin: "英國 倫敦", volume: "700ml", abv: "43%", price: 1380, expoPrice: 1080, image: "images/products/p13.jpg",
-    desc: "杜松子為主，帶柑橘與香料，做琴通寧清爽又好喝。", notes: ["杜松子", "檸檬皮", "芫荽籽"] },
-  { id: "p14", vendor: "v3", name: "加勒比 陳年蘭姆酒", nameEn: "Caribbean Aged Rum", type: "蘭姆酒", origin: "巴貝多", volume: "700ml", abv: "40%", price: 1580, expoPrice: 1280, image: "images/products/p14.jpg",
-    desc: "焦糖、香蕉與香料氣息，可純飲，也適合調製經典調酒。", notes: ["焦糖", "香蕉", "肉桂"] },
-  { id: "p15", vendor: "v3", name: "金門 高粱 58度", nameEn: "Kinmen Kaoliang 58%", type: "高粱酒", origin: "台灣 金門", volume: "600ml", abv: "58%", price: 780, expoPrice: 650, image: "images/products/p15.jpg",
-    desc: "香氣純正、入喉暢快，過年團圓桌上的經典。", notes: ["高粱", "穀物"] },
+  // ── 英勃特有限公司（2026/12/16 廠商上架表，其他酒款待補）──
+  { id: "i01", vendor: "v3", name: "Lolea 蘿莉亞花香氣泡酒", nameEn: "Lolea Floral Spritz", type: "氣泡酒", origin: "西班牙", volume: "750ml", abv: "8%", price: 750, expoPrice: 650,
+    desc: "以 Charmat 自然二次發酵工法釀製，細緻氣泡來自葡萄天然果糖，無額外添加糖分。血橙的鮮活果香與橙花柔美花香融為一體，搭配西班牙粉紅葡萄酒清雅的酸度，口感輕盈圓潤，是地中海生活風格的最佳詮釋。", notes: ["血橙", "橙花", "西班牙粉紅葡萄酒"] },
 
   // ── 台樹股份有限公司（2026/12/10 廠商上架表）──
   { id: "t01", vendor: "v4", name: "洋可夫經典伏特加", nameEn: "Yankov Classic Vodka", type: "伏特加", origin: "俄羅斯", volume: "700ml", abv: "40%", price: 1200, expoPrice: 1100, fit: "contain", image: "images/products/tairus-yankov-classic.jpg",

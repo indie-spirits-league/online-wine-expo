@@ -23,7 +23,7 @@ function setup() {
   prepSheet_(ss, ITEM_SHEET, ITEM_HEADERS);
   // 「處理狀態」下拉選單
   var rule = SpreadsheetApp.newDataValidation()
-    .requireValueInList(['待處理', '已聯繫', '已報價', '已成交', '取消'], true).build();
+    .requireValueInList(['待處理', '已聯繫', '已出貨'], true).build();
   ss.getSheetByName(ORDER_SHEET).getRange('C2:C').setDataValidation(rule);
 }
 
