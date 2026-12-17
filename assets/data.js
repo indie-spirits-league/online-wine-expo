@@ -107,9 +107,27 @@ window.EXPO_PRODUCTS = [
   { id: "b12", vendor: "v2", name: "史坦霍普・美國波本威士忌", nameEn: "Stanhope Kentucky Straight Bourbon Whiskey", type: "威士忌", origin: "美國 肯塔基州", volume: "750ml", abv: "44.8%", price: 2380, expoPrice: 2140,
     desc: "美國肯塔基州純正波本威士忌，以 70% 玉米搭配 21% 裸麥及 9% 大麥釀製，經重炙燒全新白橡木桶熟陳。富含焦糖鳳梨、楓糖蜂蜜、烘烤堅果與煙燻橡木香氣，酒體飽滿經典。", notes: ["焦糖鳳梨", "楓糖堅果", "煙燻橡木"] },
 
-  // ── 英勃特有限公司（2026/12/16 廠商上架表，其他酒款待補）──
-  { id: "i01", vendor: "v3", name: "Lolea 蘿莉亞花香氣泡酒", nameEn: "Lolea Floral Spritz", type: "氣泡酒", origin: "西班牙", volume: "750ml", abv: "8%", price: 750, expoPrice: 650,
+  // ── 英勃特有限公司（2026/12/16 廠商上架表，共 10 款）──
+  { id: "i01", vendor: "v3", name: "Lolea 蘿莉亞花香氣泡酒", nameEn: "Lolea Floral Spritz", type: "氣泡酒", origin: "西班牙", volume: "750ml", abv: "8%", price: 750, expoPrice: 650, image: "images/products/imp-lolea-floral.jpg",
     desc: "以 Charmat 自然二次發酵工法釀製，細緻氣泡來自葡萄天然果糖，無額外添加糖分。血橙的鮮活果香與橙花柔美花香融為一體，搭配西班牙粉紅葡萄酒清雅的酸度，口感輕盈圓潤，是地中海生活風格的最佳詮釋。", notes: ["血橙", "橙花", "西班牙粉紅葡萄酒"] },
+  { id: "i02", vendor: "v3", name: "Lolea 蘿莉亞柑橘氣泡酒", nameEn: "Lolea Citrus Spritz", type: "氣泡酒", origin: "西班牙", volume: "750ml", abv: "8%", price: 750, expoPrice: 650, image: "images/products/imp-lolea-citrus.jpg",
+    desc: "以 Charmat 自然二次發酵工法釀製，細緻氣泡完全來自葡萄天然果糖，無額外添加糖分。清爽的柑橘酸度搭配佛手柑的芳香與羅勒的草本韻味，融合西班牙白葡萄酒的清脆底蘊，口感輕盈活潑，是夏日地中海的清新詮釋。", notes: ["佛手柑", "羅勒", "西班牙白葡萄酒"] },
+  { id: "i03", vendor: "v3", name: "Indri 印德里三桶單一麥芽威士忌", nameEn: "Indri Trini Single Indian Malt Whisky", type: "威士忌", origin: "印度", volume: "700ml", abv: "46%", price: 1300, expoPrice: 1150, image: "images/products/imp-indri-trini.jpg",
+    desc: "100% 印度六稜大麥，以波本桶、紅酒桶和 PX 雪莉桶三桶勾兌，非冷凝過濾、自然酒色。聞香有葡萄乾、杏桃果乾、奶油與些許木質香氣；口感帶柑橘、葡萄乾、香辛料和香草，平衡有層次；尾韻是橡木與柔美單寧。", notes: ["柑橘", "果香", "橡木"] },
+  { id: "i04", vendor: "v3", name: "Indri 印德里 DRU 波本桶單一麥芽威士忌原酒", nameEn: "Indri DRU Single Indian Malt Whisky", type: "威士忌", origin: "印度", volume: "700ml", abv: "57.2%", price: 1800, expoPrice: 1600, image: "images/products/imp-indri-dru.jpg",
+    desc: "100% 印度六稜大麥，精選波本桶原酒，非冷凝過濾、自然酒色。聞香有香草、柑橘、巧克力、蜂蜜與溫和的香辛料；口感是甜美柔順的水果甜香、香草、巧克力和橡木；尾韻帶綜合水果、橡木及葡萄乾。", notes: ["柑橘", "香草", "巧克力"] },
+  { id: "i05", vendor: "v3", name: "布魯克 7 年美國波本威士忌", nameEn: "Ezra Brooks 7 yrs Straight Bourbon", type: "威士忌", origin: "美國", volume: "750ml", abv: "58.5%", price: 1400, expoPrice: 1200, image: "images/products/imp-ezra-brooks-7.jpg",
+    desc: "獨特的 Mash Bill（78% 玉米、10% 裸麥、12% 麥芽），前段是甜美的奶油焦糖香氣，後段展現裸麥的辛香料氣息。採酸麥芽漿（Sour Mash）製程，以全新炙烤美國白橡木桶熟陳 7 年，原桶強度裝瓶，裝瓶前經炭過濾，口感滑順柔美。", notes: ["香草", "堅果", "焦糖布丁"] },
+  { id: "i06", vendor: "v3", name: "普雷森 Spain 2012/2024 單桶蘭姆酒「紅中」", nameEn: "Planteray Single Cask Rum – Spain 2012/2024", type: "蘭姆酒", origin: "西班牙", volume: "700ml", abv: "42.6%", price: 2400, expoPrice: 2100, image: "images/products/imp-planteray-spain.jpg",
+    desc: "聞香是香草與煙燻氣息，佐以木質與辛香料、太妃糖、肉桂和肉荳蔻等複雜香氣；口感有濃郁的奶油糖果和菸草風味；尾韻是悠長爽口的煙燻糖蜜和飽滿的咖啡香氣。", notes: ["香草", "太妃糖", "糖蜜"] },
+  { id: "i07", vendor: "v3", name: "普雷森 Fiji 2004/2024 單桶蘭姆酒「青發」", nameEn: "Planteray Single Cask Rum – Fiji Islands 2004/2024", type: "蘭姆酒", origin: "斐濟", volume: "700ml", abv: "48.5%", price: 3000, expoPrice: 2600, image: "images/products/imp-planteray-fiji.jpg",
+    desc: "香氣是豐富深沉的梅子與李子，多層次的焦糖甜香增添高雅甘美；口感溫暖柔滑，梅子、香蕉、柑橘和椰子交織著香草與木質辛香料；尾韻綿延著可可、烤堅果和杏桃甜香。", notes: ["梅子", "柑橘", "巧克力"] },
+  { id: "i08", vendor: "v3", name: "普雷森 Barbados 2018/2024 單桶蘭姆酒「白皮」", nameEn: "Planteray Single Cask Rum – Barbados 2018/2024", type: "蘭姆酒", origin: "巴貝多", volume: "700ml", abv: "50.6%", price: 1700, expoPrice: 1500, image: "images/products/imp-planteray-barbados.jpg",
+    desc: "香氣是優雅的果香與礦物感，橡木、杏仁、焦糖與肉桂層層堆疊；口感先是熱帶水果，接著皮革、菸草與辛香料，層次複雜；尾韻悠長，帶奶油糖、雪松木和百里香蜜。", notes: ["果香", "焦糖", "雪松木"] },
+  { id: "i09", vendor: "v3", name: "普雷森鳳梨蘭姆酒", nameEn: "Planteray Stiggins' Fancy Pineapple", type: "蘭姆酒", origin: "法國", volume: "700ml", abv: "40%", price: 1200, expoPrice: 1000, image: "images/products/imp-planteray-pineapple.jpg",
+    desc: "選用留尼旺島 Victoria 種鳳梨，果皮及果心浸泡於普雷森三星蘭姆酒後以夏朗德壺式蒸餾器蒸餾；果肉則浸泡於普雷森黑蘭姆酒三個月。兩者勾兌後再入橡木桶熟陳三個月，造就這款令人驚艷的鳳梨蘭姆酒。", notes: ["鳳梨", "香草", "巧克力"] },
+  { id: "i10", vendor: "v3", name: "普雷森 20 週年典藏 XO 巴貝多蘭姆酒", nameEn: "Planteray 20th Anni. XO Barbados Rum", type: "蘭姆酒", origin: "巴貝多", volume: "700ml", abv: "40%", price: 2300, expoPrice: 2000, image: "images/products/imp-planteray-xo20.jpg",
+    desc: "在巴貝多以波本桶熟陳 12 至 20 年的珍稀原酒，再換至干邑白蘭地小桶，於法國干邑區酒窖熟陳 1～2 年，由干邑調酒大師精心勾兌，完美呈現普雷森特有的雙熟陳（Double Aging）。香氣飽滿豐富、口感柔美滑順，打破你對蘭姆酒的印象。", notes: ["熟果", "焦糖", "雪松木"] },
 
   // ── 台樹股份有限公司（2026/12/10 廠商上架表）──
   { id: "t01", vendor: "v4", name: "洋可夫經典伏特加", nameEn: "Yankov Classic Vodka", type: "伏特加", origin: "俄羅斯", volume: "700ml", abv: "40%", price: 1200, expoPrice: 1100, fit: "contain", image: "images/products/tairus-yankov-classic.jpg",

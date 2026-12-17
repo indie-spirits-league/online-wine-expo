@@ -1809,3 +1809,11 @@ a, button, [role="button"], .vendor-card, .hv-item, .product-card { -webkit-tap-
 
 .dl-qrbox { width: 260px; max-width: 100%; margin: 12px auto 0; padding: 8px; background: #fff; border-radius: 10px; border: 1px solid #BFE8CD; }
 .dl-qrbox svg { display: block; width: 100%; height: auto; }
+/* 產品詳細頁：照片一律完整顯示原始比例，不裁切 */
+.pm-media { aspect-ratio: auto !important; height: auto !important; min-height: 0 !important; max-height: none !important; display: flex; align-items: center; justify-content: center; background: #fff; }
+.pm-media > img, .pm-media > img.cutout, .pm-media > img.whole {
+  position: static; inset: auto; display: block; width: 100%; height: auto; max-height: 78vh; object-fit: contain !important; object-position: 50% 50%;
+}
+@media (min-width: 768px) {
+  .pm-inline { align-items: center; }
+}
