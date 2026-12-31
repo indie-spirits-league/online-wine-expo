@@ -6,6 +6,8 @@
  *   1. 寫入「詢價單」分頁（一張單一列）
  *   2. 寫入「詢價明細」分頁（一款酒一列，方便統計）
  *   3. 寄 Email 通知你
+ *   4. 寄 Email 給各家酒商，每家只看得到自己的酒款
+ *      （收件信箱填在各酒商分頁第 1 列「通知信箱」右邊那格，多個用逗號分隔；留空 = 不寄）
  */
 
 // 收通知信的信箱，多個用逗號分隔。留空 = 寄給部署這支程式的帳號
@@ -90,6 +92,8 @@ function doPost(e) {
     }));
 
     notify_(id, now, name, phone, row, items, count, total, ss.getUrl(), discount);
+    // 寄給酒商失敗時不影響詢價單本身
+    try { notifyVendors_(ss, id, now, name, phone, row.address, items, discount, d); } catch (e3) { console.error(e3); }
     return json_({ ok: true, id: id });
   } catch (err) {
     console.error(err);
@@ -124,6 +128,52 @@ function notify_(id, now, name, phone, row, items, count, total, sheetUrl, disco
     '<p style="margin:12px 0"><b>共 ' + count + ' 件，酒展價小計 ' + money(total) + '</b></p>' +
     '<p><a href="' + sheetUrl + '">打開詢價單試算表</a></p></div>';
   MailApp.sendEmail({ to: to, subject: '【線上酒展】新詢價單 ' + id + '｜' + name, htmlBody: html, name: '小酒商聯盟 線上酒展' });
+}
+
+/** 讀各酒商分頁第 1 列的設定（廠商、免運門檻、未滿運費、計入組合優惠、通知信箱） */
+function vendorSettings_(ss) {
+  return ss.getSheets().map(function (sh) {
+    var v = sh.getRange(1, 1, 1, 14).getValues()[0], o = {};
+    for (var i = 0; i < v.length - 1; i += 2) if (v[i]) o[String(v[i]).trim()] = v[i + 1];
+    return o;
+  }).filter(function (o) { return o['廠商'] && o['通知信箱']; });
+}
+
+/** 每家酒商各寄一封，只放自己的酒款、金額和運費 */
+function notifyVendors_(ss, id, now, name, phone, address, items, discount, d) {
+  var money = function (n) { return 'NT$' + Number(n).toLocaleString('en-US'); };
+  // 「其他需求」最前面的【運費】那行包含別家的資訊，不給酒商看
+  var note = clean_(String(d.note || '').replace(/^【運費】[^\n]*\n?/, ''), 500);
+  var td = '<td style="padding:6px 8px;border-bottom:1px solid #eee';
+  vendorSettings_(ss).forEach(function (v) {
+    var mine = items.filter(function (it) { return it.vendor === v['廠商']; });
+    if (!mine.length) return;
+    try {
+      var hasDeal = v['計入組合優惠'] === '是';
+      var off = hasDeal ? discount : 0;
+      var sum = mine.reduce(function (s, it) { return s + it.sub; }, 0) - off;
+      var ship = sum >= Number(v['免運門檻']) ? 0 : Number(v['未滿運費']);
+      var count = mine.reduce(function (s, it) { return s + it.qty; }, 0);
+      var gifts = hasDeal ? clean_(d.gifts, 120) : '';
+      var html =
+        '<div style="font-family:sans-serif;font-size:14px;color:#2A211E">' +
+        '<h2 style="color:#A8322D;margin:0 0 12px">新詢價單 ' + id + '</h2>' +
+        '<p style="margin:0 0 12px">' + h_(v['廠商']) + ' 您好，以下是客人詢價的貴公司酒款，請先確認庫存。<br><b>這不是出貨通知，請等收款後再安排出貨。</b></p>' +
+        '<p style="margin:0 0 4px">時間：' + Utilities.formatDate(now, 'Asia/Taipei', 'yyyy/MM/dd HH:mm') + '</p>' +
+        '<p style="margin:0 0 4px">姓名：' + h_(name) + '　電話：' + h_(phone) + '</p>' +
+        '<p style="margin:0 0 4px">地址：' + h_(address || '—') + '</p>' +
+        '<p style="margin:0 0 12px">其他需求：' + h_(note || '—') + '</p>' +
+        '<table style="border-collapse:collapse;width:100%;max-width:560px"><tr style="background:#F3ECE1">' +
+        '<th style="padding:6px 8px;text-align:left">品名</th><th style="padding:6px 8px">數量</th><th style="padding:6px 8px;text-align:right">酒展價小計</th></tr>' +
+        mine.map(function (it) {
+          return '<tr>' + td + '">' + h_(it.name) + '</td>' + td + ';text-align:center">' + it.qty + '</td>' + td + ';text-align:right">' + money(it.sub) + '</td></tr>';
+        }).join('') + '</table>' +
+        (gifts ? '<p style="margin:12px 0 0">贈品：' + h_(gifts) + '</p>' : '') +
+        (off ? '<p style="margin:12px 0 0">組合優惠：−' + money(off) + '</p>' : '') +
+        '<p style="margin:12px 0"><b>共 ' + count + ' 件，小計 ' + money(sum) + '，運費 ' + (ship ? money(ship) : '免運') + '，合計 ' + money(sum + ship) + '</b></p></div>';
+      MailApp.sendEmail({ to: String(v['通知信箱']), subject: '【線上酒展】新詢價單 ' + id + '｜' + v['廠商'], htmlBody: html, name: '小酒商聯盟 線上酒展' });
+    } catch (e) { console.error(v['廠商'], e); }
+  });
 }
 
 /** 清理文字：去空白、限制長度、避免被試算表當成公式 */

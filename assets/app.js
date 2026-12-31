@@ -661,7 +661,7 @@
       lines.push("小計 " + money(payload.total));
       lines.push("運費 " + (payload.shipping ? money(payload.shipping) : "免運"));
       lines.push("合計 " + money(payload.grand));
-      lines.push("－－－－－－", "※收到我們的回覆前，", "請先不要匯款。");
+      lines.push("－－－－－－", "※確認後將會提供匯款帳號");
     }
     return lines.join("\n");
   }
