@@ -295,7 +295,7 @@
         var inCart = cart[p.id] ? '<span class="sc-dot">' + cart[p.id] + "</span>" : "";
         return '<button class="sc-thumb' + on + '" type="button" data-sc="' + esc(p.id) + '" aria-label="' + esc(p.name) + '">' +
           '<span class="sc-timg">' + productImg(p, "") + inCart + "</span>" +
-          '<span class="sc-tname"><span class="st-b">' + esc(splitName(p.name)[0]) + '</span><span class="st-v">' + (splitName(p.name)[1] ? esc(splitName(p.name)[1]) : "&nbsp;") + "</span></span>" +
+          '<span class="sc-tname' + (splitName(p.name)[1] ? "" : " is-long") + '"><span class="st-b">' + esc(splitName(p.name)[0]) + "</span>" + (splitName(p.name)[1] ? '<span class="st-v">' + esc(splitName(p.name)[1]) + "</span>" : "") + "</span>" +
           '<span class="sc-tprice">' + (p.price && p.price > p.expoPrice ? '<s class="st-old">' + money(p.price) + "</s>" : "") + "<span>" + money(p.expoPrice) + "</span></span>" +
           "</button>";
       }).join("");

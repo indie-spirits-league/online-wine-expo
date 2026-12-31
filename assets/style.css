@@ -1845,3 +1845,11 @@ a, button, [role="button"], .vendor-card, .hv-item, .product-card { -webkit-tap-
 .cart-shiprule b { display: block; font-size: 15px; color: var(--red); }
 /* 詢價單：已符合條件 */
 .ci-met { display: block; margin-top: 6px; font-size: 13px; font-weight: 700; color: #2E7D43; }
+/* 商品頁下方縮圖：每格同寬，長酒名換行（最多 3 行），價格對齊底部 */
+.sc-thumb { min-width: 0; }
+.sc-thumb .sc-timg { flex: none; }
+.sc-thumb .sc-tprice { margin-top: auto; }
+.sc-tname.is-long .st-b { white-space: normal; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; line-height: 1.35; }
+@media (min-width: 1024px) {
+  .sc-thumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(124px, 1fr)); gap: 18px 14px; }
+}
