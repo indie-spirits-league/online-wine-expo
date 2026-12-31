@@ -401,7 +401,7 @@
   }
 
   // ---------- 詢價單 pop up ----------
-  var form = { name: "", phone: "", address: "", line: "", note: "", adult: false };
+  var form = { name: "", phone: "", address: "", note: "", adult: false };
   var sending = false;
 
   function openCart() { renderCart(); openOverlay("cart"); }
@@ -455,8 +455,7 @@
       '<form class="form-card" novalidate data-form>' +
         '<div class="field" data-f="name"><label for="f-name">姓名 <span class="req">*</span></label><input id="f-name" name="name" type="text" autocomplete="name" maxlength="40" value="' + esc(form.name) + '"><p class="field-err">請填寫姓名</p></div>' +
         '<div class="field" data-f="phone"><label for="f-phone">聯絡電話 <span class="req">*</span></label><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" value="' + esc(form.phone) + '"><p class="field-err">請填寫正確的電話號碼</p></div>' +
-        '<div class="field"><label for="f-address">收件地址</label><input id="f-address" name="address" type="text" autocomplete="street-address" maxlength="120" value="' + esc(form.address) + '"></div>' +
-        '<div class="field"><label for="f-line">LINE 名稱（方便我們在 LINE 上回覆你）</label><input id="f-line" name="line" type="text" maxlength="40" value="' + esc(form.line) + '"></div>' +
+        '<div class="field" data-f="address"><label for="f-address">收件地址 <span class="req">*</span></label><input id="f-address" name="address" type="text" autocomplete="street-address" maxlength="120" value="' + esc(form.address) + '"><p class="field-err">請填寫收件地址</p></div>' +
         '<div class="field"><label for="f-note">其他需求或問題</label><textarea id="f-note" name="note" maxlength="380">' + esc(form.note) + "</textarea></div>" +
         '<div class="field"><label class="check" data-f="adult"><input type="checkbox" name="adult"' + (form.adult ? " checked" : "") + '>我已年滿 18 歲 <span class="req">*</span></label></div>' +
         '<div class="hp" aria-hidden="true"><label>網站<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>' +
@@ -502,9 +501,9 @@
   }
 
   function readForm(f) {
-    ["name", "phone", "address", "line", "note"].forEach(function (k) { form[k] = f.elements[k].value; });
+    ["name", "phone", "address", "note"].forEach(function (k) { form[k] = f.elements[k].value; });
     form.adult = f.elements.adult.checked;
-    ["name", "phone", "adult"].forEach(function (k) {
+    ["name", "phone", "address", "adult"].forEach(function (k) {
       var el = f.querySelector('[data-f="' + k + '"]');
       if (el && el.classList.contains("invalid") && valid(k)) el.classList.remove("invalid");
     });
@@ -513,6 +512,7 @@
   function valid(k) {
     if (k === "name") return form.name.trim().length > 0;
     if (k === "phone") return /^[0-9+()\-#\s]{8,20}$/.test(form.phone.trim()) && form.phone.replace(/\D/g, "").length >= 8;
+    if (k === "address") return form.address.trim().length > 0;
     if (k === "adult") return form.adult;
     return true;
   }
@@ -522,7 +522,7 @@
     var f = $("[data-form]");
     if (!f) return;
     readForm(f);
-    var bad = ["name", "phone", "adult"].filter(function (k) { return !valid(k); });
+    var bad = ["name", "phone", "address", "adult"].filter(function (k) { return !valid(k); });
     bad.forEach(function (k) { f.querySelector('[data-f="' + k + '"]').classList.add("invalid"); });
     var err = $("[data-form-error]");
     if (bad.length) {
@@ -540,7 +540,6 @@
       name: form.name.trim(),
       phone: form.phone.trim(),
       address: form.address.trim(),
-      line: form.line.trim(),
       // 運費寫在「其他需求」最前面，試算表和通知信都看得到
       note: "【運費】" + t.vendors.map(function (g) { return g.name + " " + (g.ship ? money(g.ship) : "免運"); }).join("、") + "｜含運合計 " + money(t.grand) + (form.note.trim() ? "\n" + form.note.trim() : ""),
       adult: form.adult,
