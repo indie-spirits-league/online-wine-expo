@@ -1145,7 +1145,7 @@ main#app::before { display: none; }
 /* ---------- 組合價 ---------- */
 .price-deal { display: inline-block; margin-left: 2px; padding: 1px 8px; border-radius: 999px; font-size: 12px; font-weight: 700; color: #7E1A19; background: linear-gradient(180deg, #F6DA9C, #E2B866); white-space: nowrap; }
 .pm-price .price-deal { font-size: 13px; }
-.cart-discount { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; color: var(--red); margin: 6px 0 -2px; }
+.cart-discount { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; color: var(--red); margin: 10px 0 -2px; }
 /* 酒名下方註記（例：酒廠關閉・最後庫存） */
 .p-tagline { margin: 2px 0 2px; font-size: 13px; font-weight: 700; color: var(--red); letter-spacing: .02em; }
 .pm-body .p-tagline { font-size: 14px; margin: 4px 0 0; }
@@ -1204,7 +1204,7 @@ main#app::before { display: none; }
 .vp-tag { flex: none; font-size: 12px; font-weight: 700; padding: 2px 10px; border-radius: 999px; background: linear-gradient(180deg, #F6DA9C, #D9A452); color: #7E1A19; }
 .pi-gift { background: #fff; color: #8F211F; border: 1px solid #E2B866; }
 .price-gift { background: #fff; color: #8F211F; border: 1px solid #E2B866; }
-.cart-gift { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; color: #8F211F; font-weight: 700; margin: 6px 0 -2px; }
+.cart-gift { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; color: #8F211F; font-weight: 700; margin: 10px 0 -2px; }
 @media (max-width: 767px) { .vendor-promo { padding: 10px 12px; gap: 8px; } .vendor-promo p { font-size: 14px; } .vp-orn { width: 28px; height: 28px; } }
 .vendor-promos:empty { display: none; }
 /* 贈品小圖 */
@@ -1817,3 +1817,31 @@ a, button, [role="button"], .vendor-card, .hv-item, .product-card { -webkit-tap-
 @media (min-width: 768px) {
   .pm-inline { align-items: center; }
 }
+
+/* 詢價單：依酒商分組＋各家運費 */
+.cart-shiprule { margin: 0 0 12px; padding: 10px 12px; border-radius: 8px; background: var(--cream-2); font-size: 13px; line-height: 1.6; color: var(--ink-2); }
+.cart-group { margin: 0 0 14px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; }
+.cg-name { margin: 0; font-size: 14px; color: var(--red); }
+.cg-foot { display: flex; justify-content: space-between; padding-top: 10px; font-size: 14px; color: var(--ink-2); }
+.cg-ship.is-free { color: var(--red); font-weight: 700; }
+.cg-lack { margin: 4px 0 0; font-size: 12px; color: var(--red); text-align: right; }
+.cart-subtotal.cart-ship { padding-top: 6px; }
+.cart-subtotal.cart-grand { padding-top: 10px; margin-top: 10px; border-top: 1px solid var(--line); font-size: 16px; align-items: baseline; }
+.cart-grand strong { font-size: 20px; }
+.cg-name { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.cg-rule { font-size: 12px; font-weight: 400; color: var(--muted); }
+/* 廠商頁：免運門檻 */
+.vendor-hero-inner p.vh-ship { display: inline-block; margin: 16px 0 0; padding: 7px 18px; border: 1px solid rgba(246,218,156,.6); border-radius: 999px; font-size: 15px; line-height: 1.5; color: #FFF4DC; }
+.vh-ship b { color: #F6DA9C; font-weight: 700; }
+.vh-ship span { white-space: nowrap; }
+/* 詢價單分組後空間變窄：價格與贈品標籤可換行，不超出框線 */
+.cart-group .cart-item { grid-template-columns: 56px minmax(0, 1fr); }
+.cart-group .cart-item > div, .cart-group .ci-price { min-width: 0; }
+.cart-group .ci-bottom { flex-wrap: wrap; gap: 8px; }
+.cart-group .ci-price { margin-left: auto; max-width: 100%; }
+@media (max-width: 599px) {
+  .cart-group .gift-wrap .price-gift { font-size: 11px; padding-left: 6px; padding-right: 6px; }
+}
+.cart-shiprule b { display: block; font-size: 15px; color: var(--red); }
+/* 詢價單：已符合條件 */
+.ci-met { display: block; margin-top: 6px; font-size: 13px; font-weight: 700; color: #2E7D43; }

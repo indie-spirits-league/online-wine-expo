@@ -58,13 +58,21 @@
 
   function saveCart() { store.set("expo-cart", cart); updateBadges(true); }
   function cartIds() { return Object.keys(cart).filter(function (id) { return productById[id]; }); }
+  // 免運門檻：酒商有自己的就用自己的，沒有就用共同設定
+  function freeOverOf(v) { return v.freeShippingOver || C.freeShippingOver || 0; }
+  // 例：「鳳林國際滿 NT$2,000 免運，其他酒商滿 NT$3,000 免運，未滿運費各 NT$150」
+  function shipRuleText() {
+    var own = VENDORS.filter(function (v) { return v.freeShippingOver && v.freeShippingOver !== C.freeShippingOver; });
+    return own.map(function (v) { return esc(v.name.replace(/(股份)?有限公司$/, "")) + "滿 " + money(v.freeShippingOver) + " 免運，"; }).join("") +
+      (own.length ? "其他酒商" : "同一家") + "滿 " + money(C.freeShippingOver) + " 免運，未滿運費各 " + money(C.shippingFee);
+  }
   function cartTotals() {
     var kinds = 0, bottles = 0, gross = 0, groups = {};
     cartIds().forEach(function (id) {
       var p = productById[id], q = cart[id];
       kinds++; bottles += q; gross += q * p.expoPrice;
       if (p.deal) {
-        var g = groups[p.deal.group] || (groups[p.deal.group] = { deal: p.deal, qty: 0, unit: p.expoPrice });
+        var g = groups[p.deal.group] || (groups[p.deal.group] = { deal: p.deal, qty: 0, unit: p.expoPrice, vendor: p.vendor });
         g.qty += q;
       }
     });
@@ -85,7 +93,28 @@
       var gg = giftGroups[k], n = Math.floor(gg.qty / gg.gift.qty);
       if (n > 0) gifts.push({ item: gg.gift.item, count: n });
     });
-    return { kinds: kinds, bottles: bottles, gross: gross, discount: discount, sum: gross - discount, gifts: gifts };
+    // 運費：各家酒商分開出貨，用「扣掉組合優惠後的小計」判斷是否免運
+    var fee = C.shippingFee || 0, shipping = 0, vendors = [];
+    VENDORS.forEach(function (v) {
+      var ids = cartIds().filter(function (id) { return productById[id].vendor === v.id; });
+      if (!ids.length) return;
+      var sum = ids.reduce(function (s, id) { return s + cart[id] * productById[id].expoPrice; }, 0);
+      var off = 0;
+      Object.keys(groups).forEach(function (k) {
+        var g = groups[k];
+        if (g.vendor === v.id) off += Math.floor(g.qty / g.deal.qty) * (g.deal.qty * g.unit - g.deal.price);
+      });
+      sum -= off;
+      var freeOver = freeOverOf(v), ship = sum >= freeOver ? 0 : fee;
+      shipping += ship;
+      vendors.push({ id: v.id, name: v.name.replace(/(股份)?有限公司$/, ""), ids: ids, sum: sum, off: off, freeOver: freeOver, ship: ship, lack: ship ? freeOver - sum : 0 });
+    });
+    var sumAll = gross - discount;
+    // 已湊滿瓶數的優惠／贈品組別（詢價單標示「已符合條件」用）
+    var met = {};
+    Object.keys(groups).forEach(function (k) { if (groups[k].qty >= groups[k].deal.qty) met[k] = true; });
+    Object.keys(giftGroups).forEach(function (k) { if (giftGroups[k].qty >= giftGroups[k].gift.qty) met[k] = true; });
+    return { met: met, kinds: kinds, bottles: bottles, gross: gross, discount: discount, sum: sumAll, gifts: gifts, vendors: vendors, shipping: shipping, grand: sumAll + shipping };
   }
   function updateBadges(bump) {
     var n = cartTotals().kinds;
@@ -245,7 +274,8 @@
     $("[data-vendor-head]").innerHTML = vendorLogo(v) +
       '<div class="vh-text"><h1>' + esc(v.name) + '</h1><p class="vendor-en">' + esc(v.nameEn) + "</p>" +
       '<span class="vh-rule" aria-hidden="true"><i></i><b></b><i></i></span>' +
-      '<p class="vh-intro">' + esc(v.intro) + "</p></div>";
+      '<p class="vh-intro">' + esc(v.intro) + "</p>" +
+      '<p class="vh-ship"><b>滿 ' + money(freeOverOf(v)) + " 免運</b><span>（未滿運費 " + money(C.shippingFee) + "）</span></p>" + "</div>";
 
     var promoBox = $("[data-vendor-promos]");
     if (promoBox) promoBox.innerHTML = (v.promos || []).map(function (t) {
@@ -392,24 +422,34 @@
     }
     foot.hidden = false;
     var t = cartTotals();
-    var items = ids.map(function (id) {
-      var p = productById[id], v = vendorById[p.vendor] || {};
+    var itemHtml = function (id) {
+      var p = productById[id];
       return '<li class="cart-item" data-id="' + esc(id) + '">' + productImg(p, "") +
         "<div>" +
-          '<div class="ci-top"><div><div class="ci-name">' + esc(p.name) + '</div><div class="ci-vendor">' + esc(v.name) + "</div></div>" +
+          '<div class="ci-top"><div><div class="ci-name">' + esc(p.name) + "</div></div>" +
           '<button class="ci-remove" type="button" data-remove aria-label="移除 ' + esc(p.name) + '">移除</button></div>' +
           '<div class="ci-bottom"><div class="stepper sm"><button type="button" data-cq="-1" aria-label="減少"' + (cart[id] <= 1 ? " disabled" : "") + '>−</button><output>' + cart[id] + '</output><button type="button" data-cq="1" aria-label="增加">+</button></div>' +
-          '<div class="ci-price">' + priceHtml(p) + "</div></div>" +
+          '<div class="ci-price">' + priceHtml(p) +
+            ((p.deal && t.met[p.deal.group]) || (p.gift && t.met[p.gift.group]) ? '<span class="ci-met">✓ 已符合條件</span>' : "") + "</div></div>" +
         "</div></li>";
+    };
+    var groupsHtml = t.vendors.map(function (g) {
+      return '<section class="cart-group"><h4 class="cg-name">' + esc(g.name) + '<span class="cg-rule">滿 ' + money(g.freeOver) + " 免運</span></h4>" +
+        '<ul class="cart-items">' + g.ids.map(itemHtml).join("") + "</ul>" +
+        (g.off ? '<div class="cart-discount"><span>組合優惠（加勒維多任選 2 瓶 NT$1,500）</span><span>−' + money(g.off) + "</span></div>" : "") +
+        '<div class="cg-foot"><span>小計 ' + money(g.sum) + '</span><span class="cg-ship' + (g.ship ? "" : " is-free") + '">' + (g.ship ? "運費 " + money(g.ship) : "免運費") + "</span></div>" +
+        (g.lack ? '<p class="cg-lack">這家再選 ' + money(g.lack) + " 就免運費</p>" : "") + "</section>";
     }).join("");
 
     body.innerHTML =
       '<p class="cart-label">選擇的酒款與數量</p>' +
-      '<ul class="cart-items">' + items + "</ul>" +
+      '<p class="cart-shiprule"><b>各家運費分開計算</b>' + shipRuleText() + "</p>" +
+      groupsHtml +
       t.gifts.map(function (g) { return '<div class="cart-gift"><span>🎁 贈品：' + esc(g.item) + "</span><span>× " + g.count + "</span></div>"; }).join("") +
-      (t.discount ? '<div class="cart-discount"><span>組合優惠（加勒維多任選 2 瓶 NT$1,500）</span><span>−' + money(t.discount) + "</span></div>" : "") +
       '<div class="cart-subtotal"><span>共 ' + t.kinds + " 款 · " + t.bottles + ' 件</span><span>酒展價小計 <strong>' + money(t.sum) + "</strong></span></div>" +
-      '<p class="cart-note">實際金額與運費，以專人回覆的報價為準。</p>' +
+      '<div class="cart-subtotal cart-ship"><span>運費</span><span>' + (t.shipping ? money(t.shipping) : "免運費") + "</span></div>" +
+      '<div class="cart-subtotal cart-grand"><span>合計</span><strong>' + money(t.grand) + "</strong></div>" +
+      '<p class="cart-note">實際金額以專人回覆的報價為準。</p>' +
       shipNoticeHtml("cart") +
       '<p class="cart-label">聯絡資料</p>' +
       '<form class="form-card" novalidate data-form>' +
@@ -417,14 +457,14 @@
         '<div class="field" data-f="phone"><label for="f-phone">聯絡電話 <span class="req">*</span></label><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" value="' + esc(form.phone) + '"><p class="field-err">請填寫正確的電話號碼</p></div>' +
         '<div class="field"><label for="f-address">收件地址</label><input id="f-address" name="address" type="text" autocomplete="street-address" maxlength="120" value="' + esc(form.address) + '"></div>' +
         '<div class="field"><label for="f-line">LINE 名稱（方便我們在 LINE 上回覆你）</label><input id="f-line" name="line" type="text" maxlength="40" value="' + esc(form.line) + '"></div>' +
-        '<div class="field"><label for="f-note">其他需求或問題</label><textarea id="f-note" name="note" maxlength="500">' + esc(form.note) + "</textarea></div>" +
+        '<div class="field"><label for="f-note">其他需求或問題</label><textarea id="f-note" name="note" maxlength="380">' + esc(form.note) + "</textarea></div>" +
         '<div class="field"><label class="check" data-f="adult"><input type="checkbox" name="adult"' + (form.adult ? " checked" : "") + '>我已年滿 18 歲 <span class="req">*</span></label></div>' +
         '<div class="hp" aria-hidden="true"><label>網站<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>' +
         '<p class="form-error" data-form-error hidden></p>' +
       "</form>" +
       '<p class="form-legal">未滿十八歲請勿飲酒</p>';
 
-    foot.innerHTML = '<div class="sum">已選 ' + t.kinds + " 款<strong>" + money(t.sum) + "</strong></div>" +
+    foot.innerHTML = '<div class="sum">共 ' + t.kinds + " 款 · " + (t.shipping ? "含運" : "免運") + "<strong>" + money(t.grand) + "</strong></div>" +
       '<button class="btn btn-primary" type="button" data-submit' + (sending ? " disabled" : "") + ">" + (sending ? "送出中…" : (C.lineId ? LINE_ICON + "送出並用 LINE 傳送" : "送出詢價")) + "</button>";
 
     // 數量與移除
@@ -498,7 +538,8 @@
       phone: form.phone.trim(),
       address: form.address.trim(),
       line: form.line.trim(),
-      note: form.note.trim(),
+      // 運費寫在「其他需求」最前面，試算表和通知信都看得到
+      note: "【運費】" + t.vendors.map(function (g) { return g.name + " " + (g.ship ? money(g.ship) : "免運"); }).join("、") + "｜含運合計 " + money(t.grand) + (form.note.trim() ? "\n" + form.note.trim() : ""),
       adult: form.adult,
       items: cartIds().map(function (id) {
         var p = productById[id];
@@ -506,6 +547,8 @@
       }),
       total: t.sum,
       discount: t.discount,
+      shipping: t.shipping,
+      grand: t.grand,
       gifts: t.gifts.map(function (g) { return g.item + ' ×' + g.count; }).join('、'),
       page: location.href,
       ua: navigator.userAgent
@@ -614,6 +657,8 @@
       if (payload.gifts) lines.push("贈品 " + payload.gifts.replace(/ ×/g, "×"));
       lines.push("－－－－－－");
       lines.push("小計 " + money(payload.total));
+      lines.push("運費 " + (payload.shipping ? money(payload.shipping) : "免運"));
+      lines.push("合計 " + money(payload.grand));
     }
     return lines.join("\n");
   }

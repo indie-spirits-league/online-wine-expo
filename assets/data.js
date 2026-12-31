@@ -15,6 +15,10 @@ window.EXPO_CONFIG = {
   appsScriptUrl: "https://script.google.com/macros/s/AKfycbxDACBfaq_7eNyPP5jredopEnv9Js3yZwZD3WM2fLXHvTLTSl4ndz0eTLA_MYemwLfr/exec",
   // LINE 官方帳號 ID（@ 開頭）。送出詢價單後的「用 LINE 傳送」按鈕和頁尾的加好友連結會用到
   lineId: "@710gggwt",
+  // 運費：每家酒商各自出貨、分開計算。同一家滿 freeShippingOver 免運，未滿收 shippingFee
+  // （個別酒商門檻不同時，在下面該酒商的資料裡另外寫 freeShippingOver）
+  shippingFee: 150,
+  freeShippingOver: 3000,
   // 活動期間（顯示在首頁和詢價單；留空就不顯示）
   period: "2027/1/4（一）～ 2/20（六・元宵）",
   // 年節出貨公告（目前不顯示；之後要顯示再填日期，並把 showShipping 改成 true）
@@ -32,6 +36,7 @@ window.EXPO_VENDORS = [
     name: "鳳林國際有限公司",
     nameEn: "Fonlin International Co., Ltd.",
     logo: "images/vendors/v1.jpg",
+    freeShippingOver: 2000,
     // 主推酒款：卡片上方會顯示這款酒的照片（填酒款 id，留空就用插畫）
     featured: "f01",
     // 廠商頁上方的活動公告（可以放多則）
