@@ -428,7 +428,7 @@
         "<div>" +
           '<div class="ci-top"><div><div class="ci-name">' + esc(p.name) + "</div></div>" +
           '<button class="ci-remove" type="button" data-remove aria-label="移除 ' + esc(p.name) + '">移除</button></div>' +
-          '<div class="ci-bottom"><div class="stepper sm"><button type="button" data-cq="-1" aria-label="減少"' + (cart[id] <= 1 ? " disabled" : "") + '>−</button><output>' + cart[id] + '</output><button type="button" data-cq="1" aria-label="增加">+</button></div>' +
+          '<div class="ci-bottom"><div class="stepper sm"><button type="button" data-cq="-1" aria-label="' + (cart[id] <= 1 ? "移除 " + esc(p.name) : "減少") + '">−</button><output>' + cart[id] + '</output><button type="button" data-cq="1" aria-label="增加">+</button></div>' +
           '<div class="ci-price">' + priceHtml(p) +
             ((p.deal && t.met[p.deal.group]) || (p.gift && t.met[p.gift.group]) ? '<span class="ci-met">✓ 已符合條件</span>' : "") + "</div></div>" +
         "</div></li>";
@@ -470,18 +470,21 @@
     // 數量與移除
     $$(".cart-item", body).forEach(function (li) {
       var id = li.getAttribute("data-id");
+      var remove = function () {
+        delete cart[id];
+        saveCart(); keepScroll(renderCart);
+        if (currentVendor) { renderVendor(currentVendor); fitOneLine($("#view-vendor")); }
+        if (onAll) { renderAll(); fitOneLine($("#view-all")); }
+      };
       $$("[data-cq]", li).forEach(function (b) {
         b.addEventListener("click", function () {
+          // 數量是 1 時再按「−」＝移除這款酒
+          if (b.getAttribute("data-cq") === "-1" && cart[id] <= 1) { remove(); return; }
           cart[id] = Math.min(99, Math.max(1, cart[id] + Number(b.getAttribute("data-cq"))));
           saveCart(); keepScroll(renderCart);
         });
       });
-      $("[data-remove]", li).addEventListener("click", function () {
-        delete cart[id];
-        saveCart(); keepScroll(renderCart);
-        if (currentVendor) { renderVendor(currentVendor); fitOneLine($("#view-vendor")); }
-      if (onAll) { renderAll(); fitOneLine($("#view-all")); }
-      });
+      $("[data-remove]", li).addEventListener("click", remove);
     });
 
     // 表單內容即時保存
