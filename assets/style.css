@@ -1853,3 +1853,8 @@ a, button, [role="button"], .vendor-card, .hv-item, .product-card { -webkit-tap-
 @media (min-width: 1024px) {
   .sc-thumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(124px, 1fr)); gap: 18px 14px; }
 }
+/* 個資告知 */
+.form-privacy { margin: 12px 4px 0; font-size: 12px; line-height: 1.7; color: var(--muted); }
+/* 活動期間下方再放年節出貨 */
+.ship-notice + .ship-notice { margin-top: 10px; }
+@media (max-width: 400px) { .ship-hero.is-period b { font-size: 13.5px; letter-spacing: 0; } }

@@ -183,15 +183,13 @@
       vendorLogo(v) + "</div>";
   }
   function shipNoticeHtml(where) {
-    if (!C.showShipping) {
-      if (!C.period) return "";
-      return '<div class="ship-notice ship-' + where + ' is-period"><span class="sn-tag">活動期間</span><p><span class="sn-l"><b>' + esc(C.period) + "</b></span></p></div>";
-    }
+    var period = !C.period ? "" :
+      '<div class="ship-notice ship-' + where + ' is-period"><span class="sn-tag">活動期間</span><p><span class="sn-l"><b>' + esc(C.period) + "</b></span></p></div>";
     var sh = C.shipping || {};
-    if (!sh.inquiryDeadline) return "";
+    if (!C.showShipping || !sh.inquiryDeadline) return period;
     var main = "年前到貨：請於 <b>" + esc(sh.inquiryDeadline) + "</b> 前送出詢價，<b>" + esc(sh.lastShip) + "</b> 前出貨";
     var after = sh.resume ? "之後的詢價將於 <b>" + esc(sh.resume) + "</b> 起陸續出貨" : "";
-    return '<div class="ship-notice ship-' + where + '"><span class="sn-tag">年節出貨</span><p><span class="sn-l">' + main + '。</span>' +
+    return period + '<div class="ship-notice is-dates ship-' + where + '"><span class="sn-tag">年節出貨</span><p><span class="sn-l">' + main + '。</span>' +
       (after ? '<span class="sn-l">' + after + "。</span>" : "") + "</p></div>";
   }
   function renderHeroVendors() {
@@ -461,6 +459,7 @@
         '<div class="hp" aria-hidden="true"><label>網站<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>' +
         '<p class="form-error" data-form-error hidden></p>' +
       "</form>" +
+      '<p class="form-privacy">送出即表示同意小酒商聯盟蒐集您填寫的姓名、電話、地址，並提供給您選購的酒商，僅用於詢價聯繫、收款與出貨。如需查詢、更正或刪除，請透過 LINE 與我們聯繫。</p>' +
       '<p class="form-legal">未滿十八歲請勿飲酒</p>';
 
     foot.innerHTML = '<div class="sum">共 ' + t.kinds + " 款 · " + (t.shipping ? "含運" : "免運") + "<strong>" + money(t.grand) + "</strong></div>" +

@@ -1,7 +1,6 @@
 /* =========================================================
    網站設定與酒品資料
    ---------------------------------------------------------
-   ※ 目前的廠商與酒款都是「範例資料」，之後換成真實資料。
    ※ 照片：把檔案放進 images/products/，檔名對應下面的 image 欄位
      （例如 p01.jpg）。沒有照片時會自動顯示酒瓶示意圖。
    ※ 廠商 Logo：放進 images/vendors/（例如 v1.png）。
@@ -21,8 +20,8 @@ window.EXPO_CONFIG = {
   freeShippingOver: 3000,
   // 活動期間（顯示在首頁和詢價單；留空就不顯示）
   period: "2027/1/4（一）～ 2/20（六・元宵）",
-  // 年節出貨公告（目前不顯示；之後要顯示再填日期，並把 showShipping 改成 true）
-  showShipping: false,
+  // 年節出貨公告（不想顯示就把 showShipping 改成 false）
+  showShipping: true,
   shipping: {
     inquiryDeadline: "1/22（五）",   // 年前詢價截止
     lastShip: "1/26（二）",          // 年前最後出貨
@@ -38,7 +37,7 @@ window.EXPO_VENDORS = [
     logo: "images/vendors/v1.jpg",
     freeShippingOver: 2000,
     // 主推酒款：卡片上方會顯示這款酒的照片（填酒款 id，留空就用插畫）
-    featured: "f01",
+    featured: "",
     // 廠商頁上方的活動公告（可以放多則）
     promos: [],
     featuredLabel: "Pisco Portón 波頓皮斯可",
@@ -69,11 +68,11 @@ window.EXPO_VENDORS = [
 
 window.EXPO_PRODUCTS = [
   // ── 鳳林國際（資料來源：LINE 詢價頁）──
-  { id: "f01", vendor: "v1", name: "波頓皮斯可・義大利葡萄（綠）", nameEn: "Pisco Portón Italia", type: "皮斯可", origin: "秘魯", volume: "750ml", abv: "43%", price: 1480, expoPrice: 1280, gift: { group: "porton", qty: 2, item: "羊駝頭鑰匙圈", label: "任選 2 瓶送羊駝頭鑰匙圈", image: "images/ornaments/llama-head.png", cutout: "images/ornaments/llama-cut.png" }, image: "images/products/porton.jpg",
+  { id: "f01", vendor: "v1", name: "波頓皮斯可・義大利葡萄（綠）", nameEn: "Pisco Portón Italia", type: "皮斯可", origin: "秘魯", volume: "750ml", abv: "43%", price: 1480, expoPrice: 1280, gift: { group: "porton", qty: 2, item: "羊駝頭鑰匙圈", label: "任選 2 瓶送羊駝頭鑰匙圈", image: "images/ornaments/llama-head.png", cutout: "images/ornaments/llama-cut.png" }, fit: "contain", image: "images/products/porton-italia.jpg",
     desc: "Mosto Verde 半發酵皮斯可，以尚未完全發酵的葡萄汁蒸餾，香氣飽滿、口感圓潤。適合常溫純飲，或搭配氣泡做成長飲。", notes: ["葡萄柚", "柑橘", "白花"], flavor: "Italia 品種花香明亮，帶葡萄柚、柑橘與白花香氣。" },
-  { id: "f02", vendor: "v1", name: "波頓皮斯可・特濃情葡萄（橘）", nameEn: "Pisco Portón Torontel", type: "皮斯可", origin: "秘魯", volume: "750ml", abv: "43%", price: 1480, expoPrice: 1280, gift: { group: "porton", qty: 2, item: "羊駝頭鑰匙圈", label: "任選 2 瓶送羊駝頭鑰匙圈", image: "images/ornaments/llama-head.png", cutout: "images/ornaments/llama-cut.png" }, image: "images/products/porton.jpg",
+  { id: "f02", vendor: "v1", name: "波頓皮斯可・特濃情葡萄（橘）", nameEn: "Pisco Portón Torontel", type: "皮斯可", origin: "秘魯", volume: "750ml", abv: "43%", price: 1480, expoPrice: 1280, gift: { group: "porton", qty: 2, item: "羊駝頭鑰匙圈", label: "任選 2 瓶送羊駝頭鑰匙圈", image: "images/ornaments/llama-head.png", cutout: "images/ornaments/llama-cut.png" }, fit: "contain", image: "images/products/porton-torontel.jpg",
     desc: "Mosto Verde 半發酵皮斯可，以尚未完全發酵的葡萄汁蒸餾，香氣飽滿、口感圓潤。純飲或氣泡長飲都能展現它的香氣。", notes: ["熱帶水果", "花香", "圓潤"], flavor: "Torontel 是香氣最濃郁的品種之一，熱帶水果與花香奔放。" },
-  { id: "f03", vendor: "v1", name: "波頓皮斯可・綜合葡萄（銀）", nameEn: "Pisco Portón Acholado", type: "皮斯可", origin: "秘魯", volume: "750ml", abv: "43%", price: 1480, expoPrice: 1280, gift: { group: "porton", qty: 2, item: "羊駝頭鑰匙圈", label: "任選 2 瓶送羊駝頭鑰匙圈", image: "images/ornaments/llama-head.png", cutout: "images/ornaments/llama-cut.png" }, image: "images/products/porton.jpg",
+  { id: "f03", vendor: "v1", name: "波頓皮斯可・綜合葡萄（銀）", nameEn: "Pisco Portón Acholado", type: "皮斯可", origin: "秘魯", volume: "750ml", abv: "43%", price: 1480, expoPrice: 1280, gift: { group: "porton", qty: 2, item: "羊駝頭鑰匙圈", label: "任選 2 瓶送羊駝頭鑰匙圈", image: "images/ornaments/llama-head.png", cutout: "images/ornaments/llama-cut.png" }, fit: "contain", image: "images/products/porton-acholado.jpg",
     desc: "Mosto Verde 半發酵皮斯可，以尚未完全發酵的葡萄汁蒸餾，香氣飽滿、口感圓潤。Acholado 多品種混釀，純飲、Pisco Sour 或 Capitán 等經典調酒都很適合。", notes: ["花果香", "圓潤", "平衡"], flavor: "兼具結構與花果香氣，口感圓潤平衡。" },
   { id: "f04", vendor: "v1", name: "加勒維多皮斯可・特濃情葡萄（黃）", nameEn: "Pisco La Caravedo Torontel", type: "皮斯可", origin: "秘魯", volume: "750ml", abv: "41%", price: 880, expoPrice: 780, deal: { group: "caravedo", qty: 2, price: 1500, label: "任選 2 瓶 NT$1,500" }, image: "images/products/caravedo-torontel.jpg",
     desc: "Puro 全發酵皮斯可，以完全發酵的葡萄汁蒸餾，香氣明亮奔放。香氣在氣泡中最能展現，適合 Chilcano 等長飲調酒。", notes: ["熱帶水果", "花香"], flavor: "Torontel 品種熱帶水果與花香濃郁。" },
